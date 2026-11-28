@@ -52,7 +52,7 @@ function ScrollAndRevealManager() {
     // Thoda sa delay taake shuru mein page bilkul blank dikhe aur phir bari-bari elements aayein
     const startTimer = setTimeout(() => {
       targets.forEach((el) => observer.observe(el));
-    }, 180);
+    }, 50);
 
     return () => {
       clearTimeout(startTimer);

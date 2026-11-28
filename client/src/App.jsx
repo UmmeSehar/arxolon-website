@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import WhatsAppFloat from "./components/WhatsAppFloat";
+import LeftSocialBar from "./components/LeftSocialBar";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import About from "./pages/About";
@@ -26,7 +27,7 @@ function ScrollAndRevealManager() {
     ];
 
     targets.forEach((el, index) => {
-      if (el.closest("header") || el.closest(".floating-social-bar")) return;
+      if (el.closest("header") || el.closest(".fixed")) return;
 
       el.classList.remove(
         "arx-reveal",
@@ -56,7 +57,7 @@ function ScrollAndRevealManager() {
 
     const timer = setTimeout(() => {
       targets.forEach((el) => {
-        if (!el.closest("header") && !el.closest(".floating-social-bar")) {
+        if (!el.closest("header") && !el.closest(".fixed")) {
           observer.observe(el);
         }
       });
@@ -83,47 +84,6 @@ function ScrollAndRevealManager() {
         opacity: 1 !important;
         transform: translate(0, 0) !important;
       }
-
-      /* Right Side Compact Social Bar */
-      .floating-social-bar {
-        position: fixed;
-        right: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 999;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        align-items: center;
-      }
-      .floating-social-link {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 9999px;
-        color: #ffffff;
-        box-shadow: 0 4px 12px rgba(5, 24, 54, 0.25);
-        transition: transform 0.25s ease;
-      }
-      .floating-social-link:hover {
-        transform: translateX(-3px) scale(1.08);
-      }
-      @media (max-width: 640px) {
-        .floating-social-bar {
-          right: 6px;
-          gap: 6px;
-        }
-        .floating-social-link {
-          width: 30px;
-          height: 30px;
-        }
-        .floating-social-link svg {
-          width: 14px;
-          height: 14px;
-        }
-      }
     `}</style>
   );
 }
@@ -134,6 +94,7 @@ export default function App() {
       <ScrollAndRevealManager />
       <div className="flex flex-col min-h-screen font-sans bg-[#051836] overflow-x-hidden">
         <Navbar />
+        <LeftSocialBar />
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />

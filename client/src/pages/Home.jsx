@@ -1,14 +1,65 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plus, Minus, Sparkles, CheckCircle2, Star } from "lucide-react";
 
 const FALLBACK_MEDIA =
   "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80";
 
+// Reusable Scroll Reveal Component (Blank se start ho kar Left/Right/Up se chal kar center mein static hota hai)
+function RevealBox({ children, direction = "up", delay = 0, className = "" }) {
+  const [visible, setVisible] = useState(false);
+  const boxRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    if (boxRef.current) {
+      observer.observe(boxRef.current);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  let hiddenTransform = "translate-y-12";
+  if (direction === "left") hiddenTransform = "-translate-x-14";
+  if (direction === "right") hiddenTransform = "translate-x-14";
+  if (direction === "scale") hiddenTransform = "scale-95";
+
+  return (
+    <div
+      ref={boxRef}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out ${
+        visible
+          ? "opacity-100 translate-x-0 translate-y-0 scale-100"
+          : `opacity-0 ${hiddenTransform}`
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 export default function Home() {
   const [heroZoomed, setHeroZoomed] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [currentWork, setCurrentWork] = useState(0);
+  const [heroReady, setHeroReady] = useState(false);
+
+  // Page open hotay hi pehle blank aur phir bari-bari Hero elements chal kar aayenge
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setHeroReady(true);
+    }, 150);
+    return () => clearTimeout(timer);
+  }, []);
 
   const featuredWorks = [
     { title: "Website Development", img: "/separate_image_1.png" },
@@ -83,7 +134,7 @@ export default function Home() {
       img: "/brand-logo.jpg",
     },
   ];
-  
+
   const highlights = [
     {
       title: "Easy for Everyone",
@@ -188,11 +239,18 @@ export default function Home() {
   ];
 
   return (
-    <div>
-      {/* 1. HERO SECTION (Dark Blue) */}
+    <div className="overflow-x-hidden">
+      {/* 1. HERO SECTION (Blank se start ho kar Left se Text aur Right se Image chal kar aati hai) */}
       <section className="bg-gradient-to-br from-[#051836] via-[#09295B] to-[#0E3A7A] text-white pt-28 pb-24 lg:pt-36 lg:pb-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8 grid lg:grid-cols-12 gap-10 items-center">
+          {/* Left Text Block: Left se slide ho kar center mein static hota hai */}
+          <div
+            className={`lg:col-span-7 transition-all duration-700 ease-out delay-200 ${
+              heroReady
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 -translate-x-14"
+            }`}
+          >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-300/30 text-sky-200 text-xs sm:text-sm font-bold mb-5">
               <Sparkles className="w-4 h-4 text-sky-300" /> Arxolon Technologies
             </div>
@@ -203,7 +261,13 @@ export default function Home() {
             <p className="mt-5 text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl">
               We build modern websites and mobile apps, design standout logos, edit engaging videos, and manage your social media—all in simple, stress-free steps.
             </p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div
+              className={`mt-8 flex flex-wrap gap-4 transition-all duration-700 ease-out delay-500 ${
+                heroReady
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+            >
               <Link
                 to="/services"
                 className="px-7 py-3.5 rounded-full bg-sky-400 hover:bg-sky-300 text-[#051836] font-extrabold text-sm sm:text-base transition"
@@ -219,10 +283,17 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          {/* Right Hero Image: Right se slide ho kar apni jagah rukti hai */}
+          <div
+            className={`lg:col-span-5 transition-all duration-700 ease-out delay-300 ${
+              heroReady
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 translate-x-14"
+            }`}
+          >
             <div className="rounded-3xl overflow-visible border border-sky-300/25 shadow-2xl bg-[#07214A] p-2">
-             <img
-               src="https://img.magnific.com/free-photo/business-woman-talking-with-two-businessmen_1262-806.jpg?semt=ais_hybrid&w=740&q=80"
+              <img
+                src="https://img.magnific.com/free-photo/business-woman-talking-with-two-businessmen_1262-806.jpg?semt=ais_hybrid&w=740&q=80"
                 alt="Digital Workspace"
                 onError={handleImgError}
                 onClick={() => setHeroZoomed(!heroZoomed)}
@@ -235,11 +306,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. OUR SERVICES SECTION (Silver/Light-White Background + Bold Larger Heading + Blue Service Containers) */}
+      {/* 2. OUR SERVICES SECTION */}
       <section className="py-24 bg-[#F1F5F9] text-[#051836]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-14">
-            <span className="text-6xl sm:text-base font-extrabold uppercase tracking-widest text-[#0B5ED7] block">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
+          <RevealBox direction="left" className="max-w-3xl mb-14">
+            <span className="text-sm sm:text-base font-extrabold uppercase tracking-widest text-[#0B5ED7] block">
               Our Services
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[#051836] mt-2">
@@ -248,50 +319,55 @@ export default function Home() {
             <p className="text-slate-700 mt-3 text-base sm:text-lg leading-relaxed">
               Simple, practical solutions designed for easy understanding and steady business growth.
             </p>
-          </div>
+          </RevealBox>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
-            {services.map((srv, idx) => (
-              <div
-                key={idx}
-                className="bg-[#0B428A] text-white border border-sky-300/25 rounded-2xl overflow-hidden shadow-lg hover:border-sky-300 transition flex flex-col justify-between"
-              >
-                <div>
-                  <div className="overflow-hidden">
-                    <img
-                      src={srv.img}
-                      alt={srv.title}
-                      onError={handleImgError}
-                      className="w-full h-48 object-cover live-motion-img"
-                    />
+            {services.map((srv, idx) => {
+              const dir = idx % 3 === 0 ? "left" : idx % 3 === 2 ? "right" : "up";
+              return (
+                <RevealBox
+                  key={idx}
+                  direction={dir}
+                  delay={(idx % 3) * 120}
+                  className="bg-[#0B428A] text-white border border-sky-300/25 rounded-2xl overflow-hidden shadow-lg hover:border-sky-300 transition flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="overflow-hidden">
+                      <img
+                        src={srv.img}
+                        alt={srv.title}
+                        onError={handleImgError}
+                        className="w-full h-48 object-cover live-motion-img"
+                      />
+                    </div>
+                    <div className="p-6">
+                      <h3 className="text-xl font-extrabold text-white mb-2">
+                        {srv.title}
+                      </h3>
+                      <p className="text-sm text-blue-100 leading-relaxed">
+                        {srv.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div className="p-6">
-                    <h3 className="text-xl font-extrabold text-white mb-2">
-                      {srv.title}
-                    </h3>
-                    <p className="text-sm text-blue-100 leading-relaxed">
-                      {srv.desc}
-                    </p>
+                  <div className="px-6 pb-6">
+                    <Link
+                      to="/contact"
+                      className="inline-flex items-center gap-1.5 text-sm font-extrabold text-sky-300 hover:text-white"
+                    >
+                      Get Started <ArrowRight className="w-4 h-4" />
+                    </Link>
                   </div>
-                </div>
-                <div className="px-6 pb-6">
-                  <Link
-                    to="/contact"
-                    className="inline-flex items-center gap-1.5 text-sm font-extrabold text-sky-300 hover:text-white"
-                  >
-                    Get Started <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-            ))}
+                </RevealBox>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. HIGHLIGHTS SECTION (Light Blue Background + Heading + 5 Cards) */}
+      {/* 3. HIGHLIGHTS SECTION */}
       <section className="py-24 bg-[#DCEEFF] text-[#051836]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
+          <RevealBox direction="right" className="max-w-3xl mb-12">
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0B5ED7] block">
               Our Advantage
             </span>
@@ -301,12 +377,14 @@ export default function Home() {
             <p className="text-slate-700 mt-2 text-sm sm:text-base">
               Built around clarity, dependable delivery, and practical support at every stage.
             </p>
-          </div>
+          </RevealBox>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-            {highlights.map((item) => (
-              <div
+            {highlights.map((item, idx) => (
+              <RevealBox
                 key={item.title}
+                direction="up"
+                delay={idx * 100}
                 className="bg-white rounded-2xl p-6 border border-blue-200 shadow-sm flex flex-col justify-between"
               >
                 <div>
@@ -318,22 +396,26 @@ export default function Home() {
                     {item.desc}
                   </p>
                 </div>
-              </div>
+              </RevealBox>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. 5 STEPS SECTION (Dark Blue Background + Containers) */}
+      {/* 4. 5 STEPS SECTION */}
       <section className="py-24 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">
-            How We Work in 5 Steps
-          </h2>
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
+          <RevealBox direction="left">
+            <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">
+              How We Work in 5 Steps
+            </h2>
+          </RevealBox>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {steps.map((st) => (
-              <div
+            {steps.map((st, idx) => (
+              <RevealBox
                 key={st.num}
+                direction="up"
+                delay={idx * 110}
                 className="bg-white/10 border border-sky-300/20 rounded-2xl p-6"
               >
                 <span className="text-xl font-extrabold text-sky-300 block mb-2">
@@ -341,18 +423,16 @@ export default function Home() {
                 </span>
                 <h3 className="font-bold text-base text-white mb-1.5">{st.title}</h3>
                 <p className="text-xs sm:text-sm text-blue-100 leading-relaxed">{st.desc}</p>
-              </div>
+              </RevealBox>
             ))}
           </div>
         </div>
       </section>
 
-      {/* OUR CREATIVE SHOWCASE (Realistic Brick Wall + Right-to-Left Sliding with 2s Center Pause) */}
+      {/* OUR CREATIVE SHOWCASE */}
       <section className="min-h-screen flex flex-col justify-center items-center py-20 realistic-brick-wall relative overflow-hidden border-y border-slate-300/80">
-        {/* Realistic Wall Ambient Lighting & Wall Decor Chevrons */}
         <div className="absolute inset-0 bg-gradient-to-b from-white/50 via-transparent to-slate-200/60 pointer-events-none"></div>
 
-        {/* Left Wall Decorative Vertical Chevrons */}
         <div className="hidden sm:flex flex-col gap-1 text-sky-500/70 font-black text-2xl leading-none select-none absolute left-16 bottom-28 pointer-events-none">
           <span>⌄</span>
           <span>⌄</span>
@@ -361,7 +441,6 @@ export default function Home() {
           <span>⌄</span>
         </div>
 
-        {/* Right Wall Corner Accent Wave & Vertical Chevrons */}
         <div
           className="absolute bottom-0 right-0 w-72 sm:w-[440px] h-48 sm:h-72 bg-gradient-to-tl from-[#082A5E] via-[#0B428A] to-[#0284C7] pointer-events-none opacity-95"
           style={{ clipPath: "polygon(100% 15%, 15% 100%, 100% 100%)" }}
@@ -374,12 +453,13 @@ export default function Home() {
           <span>⌃</span>
         </div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 w-full">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#051836] tracking-tight mb-10 drop-shadow-sm">
-            Our Creative Showcase
-          </h2>
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8 text-center relative z-10 w-full">
+          <RevealBox direction="scale">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#051836] tracking-tight mb-10 drop-shadow-sm">
+              Our Creative Showcase
+            </h2>
+          </RevealBox>
 
-          {/* Horizontal Right-to-Left Conveyor Stage (Enters from Right -> Pauses 2s Center -> Exits Left) */}
           <div className="relative h-80 sm:h-[430px] md:h-[490px] w-full overflow-hidden flex items-center justify-center">
             {featuredWorks.map((work, index) => {
               const total = featuredWorks.length;
@@ -415,7 +495,6 @@ export default function Home() {
             })}
           </div>
 
-          {/* Slide Indicator Dots */}
           <div className="flex justify-center items-center gap-2.5 mt-8">
             {featuredWorks.map((_, idx) => (
               <button
@@ -434,10 +513,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 5. CLIENT FEEDBACK SECTION (6 Client Cards for Full, Balanced Page Length) */}
+      {/* 5. CLIENT FEEDBACK SECTION */}
       <section className="py-24 bg-white text-[#051836]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mb-12">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
+          <RevealBox direction="left" className="max-w-3xl mb-12">
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0B5ED7] block">
               Testimonials
             </span>
@@ -447,43 +526,55 @@ export default function Home() {
             <p className="text-slate-600 mt-2 text-sm sm:text-base">
               What business owners and founders say about working with Arxolon Technologies.
             </p>
-          </div>
+          </RevealBox>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {clientReviews.map((item, i) => (
-              <div
-                key={i}
-                className="bg-[#051836] text-white border border-sky-300/20 rounded-2xl p-7 shadow-md flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex gap-1 text-amber-400 mb-4">
-                    {[...Array(5)].map((_, s) => (
-                      <Star key={s} className="w-4 h-4 fill-current" />
-                    ))}
+            {clientReviews.map((item, i) => {
+              const dir = i % 3 === 0 ? "left" : i % 3 === 2 ? "right" : "up";
+              return (
+                <RevealBox
+                  key={i}
+                  direction={dir}
+                  delay={(i % 3) * 120}
+                  className="bg-[#051836] text-white border border-sky-300/20 rounded-2xl p-7 shadow-md flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex gap-1 text-amber-400 mb-4">
+                      {[...Array(5)].map((_, s) => (
+                        <Star key={s} className="w-4 h-4 fill-current" />
+                      ))}
+                    </div>
+                    <p className="text-sm sm:text-base text-blue-100 leading-relaxed mb-6">
+                      "{item.quote}"
+                    </p>
                   </div>
-                  <p className="text-sm sm:text-base text-blue-100 leading-relaxed mb-6">
-                    "{item.quote}"
-                  </p>
-                </div>
-                <div className="border-t border-white/10 pt-4">
-                  <p className="font-bold text-white text-sm">{item.name}</p>
-                  <p className="text-xs text-sky-300">{item.role}</p>
-                </div>
-              </div>
-            ))}
+                  <div className="border-t border-white/10 pt-4">
+                    <p className="font-bold text-white text-sm">{item.name}</p>
+                    <p className="text-xs text-sky-300">{item.role}</p>
+                  </div>
+                </RevealBox>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 6. COMMON QUESTIONS (Light Blue Background + Black Text) */}
+      {/* 6. COMMON QUESTIONS */}
       <section className="py-24 bg-gradient-to-b from-[#DCEEFF] to-[#CFE6FF] text-[#051836]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836] mb-6">
-            Common Questions
-          </h2>
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 pr-11 sm:pr-12">
+          <RevealBox direction="up">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836] mb-6">
+              Common Questions
+            </h2>
+          </RevealBox>
           <div className="space-y-3">
             {faqs.map((item, idx) => (
-              <div key={idx} className="bg-white rounded-xl border border-blue-200 overflow-hidden">
+              <RevealBox
+                key={idx}
+                direction={idx % 2 === 0 ? "left" : "right"}
+                delay={idx * 60}
+                className="bg-white rounded-xl border border-blue-200 overflow-hidden"
+              >
                 <button
                   type="button"
                   onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)}
@@ -501,31 +592,31 @@ export default function Home() {
                     {item.a}
                   </div>
                 )}
-              </div>
+              </RevealBox>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 7. PRE-FOOTER CALL TO ACTION (Full-Width Transparent PNG Visual Above + Wide Zynex-Style Card + Bold WhatsApp Box) */}
+      {/* 7. PRE-FOOTER CALL TO ACTION */}
       <section className="py-20 bg-gradient-to-b from-[#EBF4FF] via-[#F8FAFC] to-white text-[#051836] border-t border-blue-200/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Full-Width Transparent Visual Matching Card Width */}
-          <div className="w-full mb-8 flex justify-center">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
+          <RevealBox direction="up" className="w-full mb-8 flex justify-center">
             <img
               src="/cta-visual.png"
               alt="Trusted Business Partnership"
               onError={handleImgError}
               className="w-full max-h-80 sm:max-h-96 object-contain drop-shadow-[0_18px_24px_rgba(5,24,54,0.18)]"
             />
-          </div>
+          </RevealBox>
 
-          {/* Wide Zynex-Style Container Box */}
-          <div className="w-full rounded-3xl bg-gradient-to-r from-white via-[#F0F7FF] to-[#E0F2FE] border border-blue-200/90 shadow-xl p-8 sm:p-12 lg:px-14 lg:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
-            {/* Subtle Decorative Sparkle Accent */}
+          <RevealBox
+            direction="scale"
+            delay={150}
+            className="w-full rounded-3xl bg-gradient-to-r from-white via-[#F0F7FF] to-[#E0F2FE] border border-blue-200/90 shadow-xl p-8 sm:p-12 lg:px-14 lg:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden"
+          >
             <Sparkles className="hidden lg:block w-28 h-28 text-sky-300/35 absolute right-72 top-1/2 -translate-y-1/2 pointer-events-none" />
 
-            {/* Left Side: Persuasive Heading & Subtext */}
             <div className="max-w-2xl text-center lg:text-left relative z-10">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 text-xs sm:text-sm font-extrabold mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -540,7 +631,6 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Right Side: Bold App-Style WhatsApp Box Button */}
             <div className="shrink-0 relative z-10">
               <a
                 href="https://wa.me/923241282633?text=Hello%20Arxolon%20Technologies!%20I%20want%20to%20build%20a%20successful%20website%20and%20grow%20my%20business.%20Let%27s%20discuss!"
@@ -548,7 +638,6 @@ export default function Home() {
                 rel="noreferrer"
                 className="group flex items-center gap-4 px-7 py-5 rounded-2xl bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl shadow-emerald-500/30 hover:scale-105 transition-all duration-300 border-2 border-white/80"
               >
-                {/* Authentic WhatsApp App Icon Box */}
                 <div className="flex flex-col items-center justify-center bg-white text-[#25D366] px-3 py-2 rounded-xl shadow-sm">
                   <svg viewBox="0 0 32 32" className="w-7 h-7 fill-current">
                     <path d="M16.004 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.256.59 4.46 1.71 6.404L3.1 29.02l6.79-1.78a12.74 12.74 0 0 0 6.114 1.56h.005c7.058 0 12.796-5.74 12.796-12.8 0-3.42-1.332-6.635-3.75-9.053A12.715 12.715 0 0 0 16.004 3.2zm0 23.437h-.004a10.61 10.61 0 0 1-5.41-1.482l-.388-.23-4.03 1.057 1.076-3.928-.253-.403a10.596 10.596 0 0 1-1.627-5.65c0-5.864 4.772-10.636 10.64-10.636 2.84 0 5.51 1.107 7.518 3.116a10.566 10.566 0 0 1 3.114 7.523c0 5.865-4.773 10.633-10.636 10.633zm5.834-7.966c-.32-.16-1.892-.934-2.185-1.04-.293-.107-.506-.16-.72.16-.213.32-.826 1.04-1.012 1.253-.187.213-.373.24-.693.08-.32-.16-1.35-.498-2.572-1.587-.95-.848-1.592-1.895-1.778-2.215-.187-.32-.02-.493.14-.652.144-.143.32-.373.48-.56.16-.187.213-.32.32-.533.107-.213.053-.4-.027-.56-.08-.16-.72-1.733-.986-2.373-.26-.624-.524-.54-.72-.55h-.613c-.213 0-.56.08-.853.4-.293.32-1.12 1.093-1.12 2.667s1.146 3.093 1.306 3.307c.16.213 2.256 3.445 5.466 4.83.763.33 1.36.527 1.824.674.766.244 1.464.21 2.015.127.615-.092 1.892-.773 2.159-1.52.267-.747.267-1.387.187-1.52-.08-.133-.293-.213-.613-.373z" />
@@ -558,7 +647,6 @@ export default function Home() {
                   </span>
                 </div>
 
-                {/* Bold Call-to-Action Text */}
                 <div className="text-left">
                   <span className="block text-base sm:text-lg font-extrabold leading-snug">
                     Let’s Discuss About This
@@ -569,7 +657,7 @@ export default function Home() {
                 </div>
               </a>
             </div>
-          </div>
+          </RevealBox>
         </div>
       </section>
     </div>

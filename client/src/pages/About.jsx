@@ -114,7 +114,7 @@ export default function About() {
 
   return (
     <div className="pt-20 bg-[#DCEEFF] text-[#051836] min-h-screen">
-      {/* 1. ZYNEX-STYLE TRUST-BUILDING TOP HERO & STATS SECTION */}
+      {/* 1. TOP HERO & STATS SECTION (Centered) */}
       <section className="py-20 bg-gradient-to-b from-white via-[#F0F7FF] to-[#DCEEFF] text-[#051836] border-b border-blue-200/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B5ED7]/10 border border-[#0B5ED7]/25 text-[#0B5ED7] text-xs sm:text-sm font-extrabold mb-5">
@@ -131,9 +131,8 @@ export default function About() {
             <span className="font-extrabold text-[#051836]">Lahore, Pakistan</span>, we empower startups, retail brands, and growing businesses globally with custom websites, mobile apps, standout logos, video editing, and result-driven social media management.
           </p>
 
-          {/* 3 Trust Stat Cards */}
           <div className="grid sm:grid-cols-3 gap-6 mt-12">
-            <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md">
+            <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md text-center">
               <p className="text-3xl sm:text-4xl font-extrabold text-[#0B5ED7]">
                 50+
               </p>
@@ -142,7 +141,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md">
+            <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md text-center">
               <p className="text-3xl sm:text-4xl font-extrabold text-[#0B5ED7]">
                 9 Core
               </p>
@@ -151,7 +150,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md">
+            <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md text-center">
               <p className="text-3xl sm:text-4xl font-extrabold text-[#0B5ED7]">
                 100%
               </p>
@@ -163,10 +162,10 @@ export default function About() {
         </div>
       </section>
 
-      {/* 2. EXISTING SECTIONS (UNCHANGED) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-        <div className="grid md:grid-cols-2 gap-8 items-center bg-white rounded-2xl p-6 sm:p-8 border border-blue-200 shadow-sm">
-          <div>
+      {/* 2. APPROACH, MISSION, TRUST & PILLARS (Centered) */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <div className="flex flex-col items-center text-center bg-white rounded-2xl p-6 sm:p-10 border border-blue-200 shadow-sm">
+          <div className="max-w-2xl mx-auto mb-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836] mb-3">Our Approach</h2>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-3">
               Arxolon Technologies brings design, development, video editing, and social media handling together under one roof so business owners do not have to juggle disconnected vendors.
@@ -175,7 +174,7 @@ export default function About() {
               We focus on practical execution, clean presentation, and responsive support for everyday business growth.
             </p>
           </div>
-          <div className="overflow-hidden rounded-xl">
+          <div className="w-full max-w-xl overflow-hidden rounded-xl">
             <img
               src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80"
               alt="Our Approach"
@@ -185,14 +184,14 @@ export default function About() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 items-center bg-[#082A5E] text-white rounded-2xl p-6 sm:p-8 border border-sky-300/20">
-          <div>
+        <div className="flex flex-col items-center text-center bg-[#082A5E] text-white rounded-2xl p-6 sm:p-10 border border-sky-300/20">
+          <div className="max-w-2xl mx-auto mb-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-sky-300 mb-3">Our Mission</h2>
             <p className="text-sm sm:text-base text-blue-100 leading-relaxed">
               Our mission is to deliver clear, dependable digital work on time so business owners can grow smoothly without technical stress.
             </p>
           </div>
-          <div className="overflow-hidden rounded-xl">
+          <div className="w-full max-w-xl overflow-hidden rounded-xl">
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
               alt="Our Mission"
@@ -202,8 +201,14 @@ export default function About() {
           </div>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8 items-center bg-[#CFE6FF] text-[#051836] rounded-2xl p-6 sm:p-8 border border-blue-300">
-          <div className="overflow-hidden rounded-xl">
+        <div className="flex flex-col items-center text-center bg-[#CFE6FF] text-[#051836] rounded-2xl p-6 sm:p-10 border border-blue-300">
+          <div className="max-w-2xl mx-auto mb-6">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836] mb-3">Long-Term Trust</h2>
+            <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-4">
+              We focus on honest communication, timely delivery, and lasting working relationships. Contact our team to discuss additional advantages and custom details for your project.
+            </p>
+          </div>
+          <div className="w-full max-w-xl overflow-hidden rounded-xl mb-6">
             <img
               src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80"
               alt="Long Term Trust"
@@ -211,25 +216,19 @@ export default function About() {
               className="w-full h-64 object-cover rounded-xl live-motion-img"
             />
           </div>
-          <div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836] mb-3">Long-Term Trust</h2>
-            <p className="text-sm sm:text-base text-slate-800 leading-relaxed mb-4">
-              We focus on honest communication, timely delivery, and lasting working relationships. Contact our team to discuss additional advantages and custom details for your project.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm font-bold text-[#082A5E]">
-              {nineServices.map((srv) => (
-                <div key={srv} className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#0B5ED7] shrink-0" />
-                  <span>{srv}</span>
-                </div>
-              ))}
-            </div>
+          <div className="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-bold text-[#082A5E] text-left">
+            {nineServices.map((srv) => (
+              <div key={srv} className="flex items-center gap-1.5 bg-white/70 px-3.5 py-2 rounded-lg">
+                <CheckCircle2 className="w-4 h-4 text-[#0B5ED7] shrink-0" />
+                <span>{srv}</span>
+              </div>
+            ))}
           </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-6">
           {pillars.map((p) => (
-            <div key={p.title} className="bg-white rounded-2xl p-6 border border-blue-200 shadow-sm">
+            <div key={p.title} className="bg-white rounded-2xl p-6 border border-blue-200 shadow-sm text-center">
               <h3 className="text-lg font-extrabold text-[#051836] mb-2">{p.title}</h3>
               <p className="text-sm text-slate-700 leading-relaxed">{p.desc}</p>
             </div>
@@ -237,10 +236,22 @@ export default function About() {
         </div>
       </div>
 
-      {/* 3. EXISTING SECTION: WE ALWAYS STRIVE TO PROVIDE THE BEST SERVICE (UNCHANGED) */}
+      {/* 3. WHO WE ARE (Centered) */}
       <section className="py-20 bg-white text-[#051836] border-t border-blue-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
-          <div className="overflow-hidden rounded-2xl border border-blue-200 shadow-md bg-[#DCEEFF] p-2">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+          <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0B5ED7]">
+            Who We Are
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#051836] mt-2 mb-4 leading-tight">
+            We always strive to provide the best service
+          </h2>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4 max-w-2xl mx-auto">
+            We are a dedicated digital and tech agency helping growing businesses across different industries build clean websites, engaging social media pages, standout logos, and high-converting online stores.
+          </p>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6 max-w-2xl mx-auto">
+            We believe in client satisfaction and steady progress. Every project is handled with clear communication, creative care, and practical solutions designed around your business goals.
+          </p>
+          <div className="w-full max-w-xl mb-8 overflow-hidden rounded-2xl border border-blue-200 shadow-md bg-[#DCEEFF] p-2">
             <img
               src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
               alt="We always strive to provide the best service"
@@ -248,33 +259,19 @@ export default function About() {
               className="w-full h-72 sm:h-80 object-cover rounded-xl live-motion-img"
             />
           </div>
-          <div>
-            <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0B5ED7]">
-              Who We Are
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#051836] mt-2 mb-4 leading-tight">
-              We always strive to provide the best service
-            </h2>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-              We are a dedicated digital and tech agency helping growing businesses across different industries build clean websites, engaging social media pages, standout logos, and high-converting online stores.
-            </p>
-            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
-              We believe in client satisfaction and steady progress. Every project is handled with clear communication, creative care, and practical solutions designed around your business goals.
-            </p>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#082A5E] hover:bg-[#0B428A] text-white font-extrabold text-sm transition shadow-md"
-            >
-              Get Started <ArrowRight className="w-4 h-4 text-sky-300" />
-            </Link>
-          </div>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#082A5E] hover:bg-[#0B428A] text-white font-extrabold text-sm transition shadow-md"
+          >
+            Get Started <ArrowRight className="w-4 h-4 text-sky-300" />
+          </Link>
         </div>
       </section>
 
-      {/* 4. EXISTING SECTION: OUR MISSION & OUR VISION CARDS (UNCHANGED) */}
+      {/* 4. OUR MISSION & OUR VISION CARDS (Centered) */}
       <section className="py-20 bg-[#DCEEFF] text-[#051836]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
-          <div className="bg-white rounded-2xl p-8 border border-blue-200 shadow-md">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8">
+          <div className="bg-white rounded-2xl p-8 border border-blue-200 shadow-md text-center flex flex-col items-center">
             <div className="w-12 h-12 rounded-xl bg-[#DCEEFF] flex items-center justify-center mb-5">
               <Target className="w-6 h-6 text-[#0B5ED7]" />
             </div>
@@ -284,7 +281,7 @@ export default function About() {
             </p>
           </div>
 
-          <div className="bg-[#082A5E] text-white rounded-2xl p-8 border border-sky-300/20 shadow-md">
+          <div className="bg-[#082A5E] text-white rounded-2xl p-8 border border-sky-300/20 shadow-md text-center flex flex-col items-center">
             <div className="w-12 h-12 rounded-xl bg-sky-400/15 border border-sky-300/30 flex items-center justify-center mb-5">
               <Eye className="w-6 h-6 text-sky-300" />
             </div>
@@ -296,7 +293,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* 5. EXISTING SECTION: OUR CORE VALUES (UNCHANGED) */}
+      {/* 5. OUR CORE VALUES (Centered) */}
       <section className="py-20 bg-white text-[#051836]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -325,7 +322,7 @@ export default function About() {
         </div>
       </section>
 
-      {/* 6. EXISTING SECTION: WHY PARTNER WITH US? (UNCHANGED) */}
+      {/* 6. WHY PARTNER WITH US? (Centered) */}
       <section className="py-20 bg-gradient-to-br from-[#051836] via-[#09295B] to-[#0E3A7A] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
@@ -358,10 +355,10 @@ export default function About() {
         </div>
       </section>
 
-      {/* 7. EXPANDED LIGHT-BLUE / WHITE TRUST & COMMITMENT SECTION (Centered Bold Heading Matching "Why Partner with Us?") */}
+      {/* 7. TRUST & COMMITMENT SECTION (Centered) */}
       <section className="py-20 bg-gradient-to-b from-[#DCEEFF] via-[#EBF4FF] to-white text-[#051836] border-t border-blue-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-blue-200 shadow-xl p-8 sm:p-12 lg:p-14">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-3xl border border-blue-200 shadow-xl p-8 sm:p-12 lg:p-14 text-center">
             <div className="text-center max-w-3xl mx-auto">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0B5ED7]/10 border border-[#0B5ED7]/25 text-[#0B5ED7] text-xs font-bold uppercase tracking-wider mb-4">
                 <Sparkles className="w-3.5 h-3.5 text-[#0B5ED7]" /> Our Promise to Every Client
@@ -374,9 +371,8 @@ export default function About() {
               </p>
             </div>
 
-            {/* 3 Trust & Budget Commitment Pillars */}
             <div className="grid md:grid-cols-3 gap-6 my-12">
-              <div className="bg-[#F0F7FF] rounded-2xl p-6 border border-blue-200/80">
+              <div className="bg-[#F0F7FF] rounded-2xl p-6 border border-blue-200/80 flex flex-col items-center text-center">
                 <Wallet className="w-7 h-7 text-[#0B5ED7] mb-3" />
                 <h3 className="font-extrabold text-lg text-[#051836] mb-1.5">
                   Flexible & Budget-Friendly Plans
@@ -386,7 +382,7 @@ export default function About() {
                 </p>
               </div>
 
-              <div className="bg-[#F0F7FF] rounded-2xl p-6 border border-blue-200/80">
+              <div className="bg-[#F0F7FF] rounded-2xl p-6 border border-blue-200/80 flex flex-col items-center text-center">
                 <CheckCircle2 className="w-7 h-7 text-[#0B5ED7] mb-3" />
                 <h3 className="font-extrabold text-lg text-[#051836] mb-1.5">
                   100% Requirement Fulfillment
@@ -396,7 +392,7 @@ export default function About() {
                 </p>
               </div>
 
-              <div className="bg-[#F0F7FF] rounded-2xl p-6 border border-blue-200/80">
+              <div className="bg-[#F0F7FF] rounded-2xl p-6 border border-blue-200/80 flex flex-col items-center text-center">
                 <CalendarCheck className="w-7 h-7 text-[#0B5ED7] mb-3" />
                 <h3 className="font-extrabold text-lg text-[#051836] mb-1.5">
                   Honest Timelines & Ongoing Care
@@ -407,8 +403,7 @@ export default function About() {
               </div>
             </div>
 
-            {/* Bottom Direct Action Bar */}
-            <div className="pt-6 border-t border-blue-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div className="pt-6 border-t border-blue-100 flex flex-col items-center text-center gap-5">
               <div>
                 <h3 className="text-xl sm:text-2xl font-extrabold text-[#051836]">
                   Want to talk about your project and budget?
@@ -418,7 +413,7 @@ export default function About() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+              <div className="flex flex-wrap items-center justify-center gap-3.5">
                 <a
                   href="https://wa.me/923241282633?text=Hello%20Arxolon%20Technologies!%20I%20would%20like%20to%20discuss%20my%20project%20requirements%20and%20budget."
                   target="_blank"

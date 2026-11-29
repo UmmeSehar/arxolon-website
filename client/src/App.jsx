@@ -9,59 +9,52 @@ import Services from "./pages/Services";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 
-function ScrollAndRevealManager() {
+function LayoutAndMotionManager() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    const targets = document.querySelectorAll(
-      "main h1, main h2, main h3, main p, main img, main form, main a, main button, main section > div > div"
+    // Target elements on Services, About, Contact (Home has its own RevealBox)
+    if (pathname === "/") return;
+
+    const elements = document.querySelectorAll(
+      "main h1, main h2, main h3, main p, main img, main form, main section > div > div"
     );
 
-    const directions = [
-      "arx-from-left",
-      "arx-from-right",
-      "arx-from-bottom",
-      "arx-from-top",
-    ];
+    elements.forEach((el, i) => {
+      if (el.closest("header") || el.closest(".no-reveal")) return;
 
-    targets.forEach((el, index) => {
-      if (el.closest("header") || el.closest(".fixed")) return;
+      el.classList.remove("arx-hidden", "arx-left", "arx-right", "arx-up", "arx-visible");
 
-      el.classList.remove(
-        "arx-reveal",
-        "arx-show",
-        "arx-from-left",
-        "arx-from-right",
-        "arx-from-bottom",
-        "arx-from-top"
-      );
+      const pattern = i % 3;
+      el.classList.add("arx-hidden");
+      if (pattern === 0) el.classList.add("arx-left");
+      else if (pattern === 1) el.classList.add("arx-right");
+      else el.classList.add("arx-up");
 
-      const dir = directions[index % directions.length];
-      el.classList.add("arx-reveal", dir);
-      el.style.transitionDelay = `${(index % 5) * 90}ms`;
+      el.style.transitionDelay = `${(i % 4) * 90}ms`;
     });
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("arx-show");
+            entry.target.classList.add("arx-visible");
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.05 }
+      { threshold: 0.08 }
     );
 
     const timer = setTimeout(() => {
-      targets.forEach((el) => {
-        if (!el.closest("header") && !el.closest(".fixed")) {
+      elements.forEach((el) => {
+        if (!el.closest("header") && !el.closest(".no-reveal")) {
           observer.observe(el);
         }
       });
-    }, 60);
+    }, 120);
 
     return () => {
       clearTimeout(timer);
@@ -70,31 +63,32 @@ function ScrollAndRevealManager() {
   }, [pathname]);
 
   return (
-    <style>{`
-      .arx-reveal {
-        opacity: 0;
-        transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-                    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-      .arx-from-left { transform: translateX(-60px); }
-      .arx-from-right { transform: translateX(60px); }
-      .arx-from-bottom { transform: translateY(45px); }
-      .arx-from-top { transform: translateY(-40px); }
-      .arx-show {
-        opacity: 1 !important;
-        transform: translate(0, 0) !important;
-      }
-    `}</style>
+    <>
+      <style>{`
+        .arx-hidden {
+          opacity: 0;
+          transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .arx-left { transform: translateX(-50px); }
+        .arx-right { transform: translateX(50px); }
+        .arx-up { transform: translateY(40px); }
+        .arx-visible {
+          opacity: 1 !important;
+          transform: translate(0, 0) !important;
+        }
+      `}</style>
+      {/* Show Right-Side Social Buttons ONLY on Home Page */}
+      {pathname === "/" && <LeftSocialBar />}
+    </>
   );
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollAndRevealManager />
       <div className="flex flex-col min-h-screen font-sans bg-[#051836] overflow-x-hidden">
         <Navbar />
-        <LeftSocialBar />
+        <LayoutAndMotionManager />
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />

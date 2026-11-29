@@ -1,78 +1,68 @@
-/* ==========================================
-   GLOBAL BLANK-TO-REVEAL MULTI-DIRECTION ANIMATION (ALL PAGES)
-   ========================================== */
-.reveal-ready {
-  opacity: 0;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
 }
 
-.reveal-from-left {
-  transform: translateX(-65px);
-}
-
-.reveal-from-right {
-  transform: translateX(65px);
-}
-
-.reveal-from-bottom {
-  transform: translateY(55px);
-}
-
-.reveal-from-top {
-  transform: translateY(-45px);
-}
-
-.reveal-visible {
-  opacity: 1 !important;
-  transform: translate(0, 0) !important;
-}
-
-/* ==========================================
-   RIGHT-SIDE FLOATING SOCIAL BAR (MOBILE SAFE & VISIBLE)
-   ========================================== */
-.floating-social-bar {
-  position: fixed;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: center;
-}
-
-.floating-social-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 9999px;
+body {
+  margin: 0;
+  background-color: #051836;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(5, 24, 54, 0.25);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow-x: hidden;
 }
 
-.floating-social-link:hover {
-  transform: translateX(-3px) scale(1.08);
+/* Realistic Brick Wall Background for Creative Showcase */
+.realistic-brick-wall {
+  background-color: #f1f5f9;
+  background-image: linear-gradient(335deg, rgba(148, 163, 184, 0.14) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(148, 163, 184, 0.14) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(148, 163, 184, 0.14) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(148, 163, 184, 0.14) 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0px 2px, 4px 35px, 29px 31px, 34px 6px;
 }
 
-@media (max-width: 640px) {
-  .floating-social-bar {
-    right: 6px;
-    gap: 6px;
-  }
+/* Smooth Image Hover & Zoom Effects */
+.live-motion-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.live-motion-img:hover {
+  transform: scale(1.04);
+}
 
-  .floating-social-link {
-    width: 30px;
-    height: 30px;
-  }
+.hero-motion-img {
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-motion-img:hover {
+  transform: scale(1.02);
+}
+.hero-motion-img.is-zoomed {
+  transform: scale(1.06);
+}
 
-  .floating-social-link svg {
-    width: 14px;
-    height: 14px;
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.5s ease-out forwards;
+}
+
+/* Hide horizontal scrollbar on Services tab strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

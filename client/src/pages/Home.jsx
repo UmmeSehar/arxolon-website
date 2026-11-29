@@ -5,7 +5,6 @@ import { ArrowRight, Plus, Minus, Sparkles, CheckCircle2, Star } from "lucide-re
 const FALLBACK_MEDIA =
   "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80";
 
-// Reusable Scroll Reveal Component (Blank se start ho kar Left/Right/Up se chal kar center mein static hota hai)
 function RevealBox({ children, direction = "up", delay = 0, className = "" }) {
   const [visible, setVisible] = useState(false);
   const boxRef = useRef(null);
@@ -53,7 +52,6 @@ export default function Home() {
   const [currentWork, setCurrentWork] = useState(0);
   const [heroReady, setHeroReady] = useState(false);
 
-  // Page open hotay hi pehle blank aur phir bari-bari Hero elements chal kar aayenge
   useEffect(() => {
     const timer = setTimeout(() => {
       setHeroReady(true);
@@ -73,7 +71,6 @@ export default function Home() {
     { title: "Logos & Brand Identity", img: "/separate_image_9.png" },
   ];
 
-  // 700ms slide transition + 2000ms center pause = 2700ms total cycle per image
   useEffect(() => {
     const slideInterval = setInterval(() => {
       setCurrentWork((prev) => (prev + 1) % featuredWorks.length);
@@ -240,29 +237,28 @@ export default function Home() {
 
   return (
     <div className="overflow-x-hidden">
-      {/* 1. HERO SECTION (Blank se start ho kar Left se Text aur Right se Image chal kar aati hai) */}
+      {/* 1. HERO SECTION (Centered Main Heading & Content) */}
       <section className="bg-gradient-to-br from-[#051836] via-[#09295B] to-[#0E3A7A] text-white pt-28 pb-24 lg:pt-36 lg:pb-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8 grid lg:grid-cols-12 gap-10 items-center">
-          {/* Left Text Block: Left se slide ho kar center mein static hota hai */}
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 text-center flex flex-col items-center">
           <div
-            className={`lg:col-span-7 transition-all duration-700 ease-out delay-200 ${
+            className={`transition-all duration-700 ease-out delay-200 flex flex-col items-center ${
               heroReady
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 -translate-x-14"
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 -translate-y-10"
             }`}
           >
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-400/15 border border-sky-300/30 text-sky-200 text-xs sm:text-sm font-bold mb-5">
               <Sparkles className="w-4 h-4 text-sky-300" /> Arxolon Technologies
             </div>
-            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold leading-tight">
+            <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold leading-tight max-w-4xl mx-auto">
               Creative Digital & Tech Agency That{" "}
               <span className="text-sky-300">Grows Your Business.</span>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl mx-auto">
               We build modern websites and mobile apps, design standout logos, edit engaging videos, and manage your social media—all in simple, stress-free steps.
             </p>
             <div
-              className={`mt-8 flex flex-wrap gap-4 transition-all duration-700 ease-out delay-500 ${
+              className={`mt-8 flex flex-wrap justify-center gap-4 transition-all duration-700 ease-out delay-500 ${
                 heroReady
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-8"
@@ -283,12 +279,11 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Right Hero Image: Right se slide ho kar apni jagah rukti hai */}
           <div
-            className={`lg:col-span-5 transition-all duration-700 ease-out delay-300 ${
+            className={`mt-12 w-full max-w-3xl mx-auto transition-all duration-700 ease-out delay-300 ${
               heroReady
-                ? "opacity-100 translate-x-0"
-                : "opacity-0 translate-x-14"
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-12"
             }`}
           >
             <div className="rounded-3xl overflow-visible border border-sky-300/25 shadow-2xl bg-[#07214A] p-2">
@@ -297,7 +292,7 @@ export default function Home() {
                 alt="Digital Workspace"
                 onError={handleImgError}
                 onClick={() => setHeroZoomed(!heroZoomed)}
-                className={`w-full h-72 sm:h-80 object-cover rounded-2xl hero-motion-img ${
+                className={`w-full h-72 sm:h-96 object-cover rounded-2xl hero-motion-img ${
                   heroZoomed ? "is-zoomed shadow-2xl" : ""
                 }`}
               />
@@ -308,8 +303,8 @@ export default function Home() {
 
       {/* 2. OUR SERVICES SECTION */}
       <section className="py-24 bg-[#F1F5F9] text-[#051836]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
-          <RevealBox direction="left" className="max-w-3xl mb-14">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+          <RevealBox direction="up" className="max-w-3xl mx-auto text-center mb-14">
             <span className="text-sm sm:text-base font-extrabold uppercase tracking-widest text-[#0B5ED7] block">
               Our Services
             </span>
@@ -329,7 +324,7 @@ export default function Home() {
                   key={idx}
                   direction={dir}
                   delay={(idx % 3) * 120}
-                  className="bg-[#0B428A] text-white border border-sky-300/25 rounded-2xl overflow-hidden shadow-lg hover:border-sky-300 transition flex flex-col justify-between"
+                  className="bg-[#0B428A] text-white border border-sky-300/25 rounded-2xl overflow-hidden shadow-lg hover:border-sky-300 transition flex flex-col justify-between text-center"
                 >
                   <div>
                     <div className="overflow-hidden">
@@ -349,7 +344,7 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <div className="px-6 pb-6">
+                  <div className="px-6 pb-6 flex justify-center">
                     <Link
                       to="/contact"
                       className="inline-flex items-center gap-1.5 text-sm font-extrabold text-sky-300 hover:text-white"
@@ -366,8 +361,8 @@ export default function Home() {
 
       {/* 3. HIGHLIGHTS SECTION */}
       <section className="py-24 bg-[#DCEEFF] text-[#051836]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
-          <RevealBox direction="right" className="max-w-3xl mb-12">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+          <RevealBox direction="up" className="max-w-3xl mx-auto text-center mb-12">
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0B5ED7] block">
               Our Advantage
             </span>
@@ -385,17 +380,15 @@ export default function Home() {
                 key={item.title}
                 direction="up"
                 delay={idx * 100}
-                className="bg-white rounded-2xl p-6 border border-blue-200 shadow-sm flex flex-col justify-between"
+                className="bg-white rounded-2xl p-6 border border-blue-200 shadow-sm flex flex-col items-center text-center"
               >
-                <div>
-                  <CheckCircle2 className="w-7 h-7 text-[#0B5ED7] mb-4" />
-                  <h3 className="font-extrabold text-base sm:text-lg text-[#051836] mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-700 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
+                <CheckCircle2 className="w-7 h-7 text-[#0B5ED7] mb-4" />
+                <h3 className="font-extrabold text-base sm:text-lg text-[#051836] mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed">
+                  {item.desc}
+                </p>
               </RevealBox>
             ))}
           </div>
@@ -404,9 +397,9 @@ export default function Home() {
 
       {/* 4. 5 STEPS SECTION */}
       <section className="py-24 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
-          <RevealBox direction="left">
-            <h2 className="text-3xl sm:text-4xl font-extrabold mb-10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+          <RevealBox direction="up" className="text-center mb-10">
+            <h2 className="text-3xl sm:text-4xl font-extrabold">
               How We Work in 5 Steps
             </h2>
           </RevealBox>
@@ -416,7 +409,7 @@ export default function Home() {
                 key={st.num}
                 direction="up"
                 delay={idx * 110}
-                className="bg-white/10 border border-sky-300/20 rounded-2xl p-6"
+                className="bg-white/10 border border-sky-300/20 rounded-2xl p-6 text-center"
               >
                 <span className="text-xl font-extrabold text-sky-300 block mb-2">
                   {st.num}
@@ -453,7 +446,7 @@ export default function Home() {
           <span>⌃</span>
         </div>
 
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8 text-center relative z-10 w-full">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-10 text-center relative z-10 w-full">
           <RevealBox direction="scale">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#051836] tracking-tight mb-10 drop-shadow-sm">
               Our Creative Showcase
@@ -515,8 +508,8 @@ export default function Home() {
 
       {/* 5. CLIENT FEEDBACK SECTION */}
       <section className="py-24 bg-white text-[#051836]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
-          <RevealBox direction="left" className="max-w-3xl mb-12">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+          <RevealBox direction="up" className="max-w-3xl mx-auto text-center mb-12">
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#0B5ED7] block">
               Testimonials
             </span>
@@ -536,10 +529,10 @@ export default function Home() {
                   key={i}
                   direction={dir}
                   delay={(i % 3) * 120}
-                  className="bg-[#051836] text-white border border-sky-300/20 rounded-2xl p-7 shadow-md flex flex-col justify-between"
+                  className="bg-[#051836] text-white border border-sky-300/20 rounded-2xl p-7 shadow-md flex flex-col justify-between text-center"
                 >
                   <div>
-                    <div className="flex gap-1 text-amber-400 mb-4">
+                    <div className="flex justify-center gap-1 text-amber-400 mb-4">
                       {[...Array(5)].map((_, s) => (
                         <Star key={s} className="w-4 h-4 fill-current" />
                       ))}
@@ -561,9 +554,9 @@ export default function Home() {
 
       {/* 6. COMMON QUESTIONS */}
       <section className="py-24 bg-gradient-to-b from-[#DCEEFF] to-[#CFE6FF] text-[#051836]">
-        <div className="max-w-3xl mx-auto px-5 sm:px-6 pr-11 sm:pr-12">
-          <RevealBox direction="up">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836] mb-6">
+        <div className="max-w-3xl mx-auto px-6 sm:px-8">
+          <RevealBox direction="up" className="text-center mb-6">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836]">
               Common Questions
             </h2>
           </RevealBox>
@@ -600,7 +593,7 @@ export default function Home() {
 
       {/* 7. PRE-FOOTER CALL TO ACTION */}
       <section className="py-20 bg-gradient-to-b from-[#EBF4FF] via-[#F8FAFC] to-white text-[#051836] border-t border-blue-200/70">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pr-11 sm:pr-14 lg:pr-8">
+        <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
           <RevealBox direction="up" className="w-full mb-8 flex justify-center">
             <img
               src="/cta-visual.png"
@@ -613,11 +606,9 @@ export default function Home() {
           <RevealBox
             direction="scale"
             delay={150}
-            className="w-full rounded-3xl bg-gradient-to-r from-white via-[#F0F7FF] to-[#E0F2FE] border border-blue-200/90 shadow-xl p-8 sm:p-12 lg:px-14 lg:py-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden"
+            className="w-full rounded-3xl bg-gradient-to-r from-white via-[#F0F7FF] to-[#E0F2FE] border border-blue-200/90 shadow-xl p-8 sm:p-12 flex flex-col items-center text-center gap-6 relative overflow-hidden"
           >
-            <Sparkles className="hidden lg:block w-28 h-28 text-sky-300/35 absolute right-72 top-1/2 -translate-y-1/2 pointer-events-none" />
-
-            <div className="max-w-2xl text-center lg:text-left relative z-10">
+            <div className="max-w-2xl mx-auto text-center relative z-10">
               <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 text-emerald-700 text-xs sm:text-sm font-extrabold mb-4">
                 <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                 Direct Consultation Available
@@ -631,7 +622,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="shrink-0 relative z-10">
+            <div className="relative z-10 flex justify-center">
               <a
                 href="https://wa.me/923241282633?text=Hello%20Arxolon%20Technologies!%20I%20want%20to%20build%20a%20successful%20website%20and%20grow%20my%20business.%20Let%27s%20discuss!"
                 target="_blank"

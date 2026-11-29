@@ -72,73 +72,69 @@ export default function Contact() {
 
   return (
     <div className="pt-20 bg-[#DCEEFF] text-[#051836] min-h-screen">
-      {/* Header Banner */}
-      <section className="py-14 sm:py-16 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Header Banner (Centered) */}
+      <section className="py-14 sm:py-16 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-sky-300">
             Contact Us
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold mt-2">
             Start Your Project With Us
           </h1>
-          <p className="mt-3 text-blue-100 max-w-2xl text-sm sm:text-base leading-relaxed">
+          <p className="mt-3 text-blue-100 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
             Fill out the form below or connect with our team directly. We respond quickly with clear guidance.
           </p>
         </div>
       </section>
 
-      {/* Responsive Form & Info Grid */}
+      {/* Responsive Form & Info Grid (Centered Headings) */}
       <section className="py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Contact Info Card */}
-          <div className="lg:col-span-5 bg-[#051836] text-white rounded-2xl p-6 sm:p-8 border border-sky-300/20 shadow-lg space-y-6">
-            <div>
-              <h2 className="text-2xl font-extrabold text-white">Get In Touch</h2>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          {/* Contact Info Card (Centered) */}
+          <div className="bg-[#051836] text-white rounded-2xl p-6 sm:p-8 border border-sky-300/20 shadow-lg text-center">
+            <div className="max-w-xl mx-auto mb-6">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white">Get In Touch</h2>
               <p className="text-sm text-blue-100 mt-2 leading-relaxed">
                 Have a question about websites, apps, design, video editing, or social media management? Send us your details anytime.
               </p>
             </div>
 
-            <div className="space-y-4 text-sm">
-              <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 text-sky-300 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-white">Email Us</p>
-                  <a
-                    href="mailto:info.arxolontech@gmail.com"
-                    className="text-blue-200 hover:text-sky-300 break-all"
-                  >
-                    info.arxolontech@gmail.com
-                  </a>
-                </div>
+            <div className="grid sm:grid-cols-3 gap-6 text-sm">
+              <div className="flex flex-col items-center text-center">
+                <Mail className="w-6 h-6 text-sky-300 mb-2" />
+                <p className="font-bold text-white">Email Us</p>
+                <a
+                  href="mailto:info.arxolontech@gmail.com"
+                  className="text-blue-200 hover:text-sky-300 break-all mt-1"
+                >
+                  info.arxolontech@gmail.com
+                </a>
               </div>
 
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-sky-300 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-white">Location</p>
-                  <p className="text-blue-200">Model Town Link Road, Lahore, Pakistan</p>
-                </div>
+              <div className="flex flex-col items-center text-center">
+                <MapPin className="w-6 h-6 text-sky-300 mb-2" />
+                <p className="font-bold text-white">Location</p>
+                <p className="text-blue-200 mt-1">Model Town Link Road, Lahore, Pakistan</p>
               </div>
 
-              <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-sky-300 shrink-0 mt-0.5" />
-                <div>
-                  <p className="font-bold text-white">Quick Response</p>
-                  <p className="text-blue-200">Direct WhatsApp & Email support available</p>
-                </div>
+              <div className="flex flex-col items-center text-center">
+                <Clock className="w-6 h-6 text-sky-300 mb-2" />
+                <p className="font-bold text-white">Quick Response</p>
+                <p className="text-blue-200 mt-1">Direct WhatsApp & Email support available</p>
               </div>
             </div>
           </div>
 
-          {/* Right Responsive Form Card */}
-          <div className="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 border border-blue-200 shadow-md">
-            <h2 className="text-2xl font-extrabold text-[#051836] mb-1">
-              Send Us a Message
-            </h2>
-            <p className="text-sm text-slate-600 mb-6">
-              Share your requirements in simple words and our team will reply soon.
-            </p>
+          {/* Responsive Form Card (Centered Header) */}
+          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-blue-200 shadow-md">
+            <div className="text-center max-w-xl mx-auto mb-6">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#051836] mb-1">
+                Send Us a Message
+              </h2>
+              <p className="text-sm text-slate-600">
+                Share your requirements in simple words and our team will reply soon.
+              </p>
+            </div>
 
             {status.text && (
               <div

@@ -1,8 +1,28 @@
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Mail, MapPin, Phone, Globe } from "lucide-react";
 
 export default function Footer() {
+  const [visible, setVisible] = useState(false);
+  const footerRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    if (footerRef.current) {
+      observer.observe(footerRef.current);
+    }
+    return () => observer.disconnect();
+  }, []);
+
   const exploreLinks = [
     { label: "Home", to: "/" },
     { label: "Our Services", to: "/services" },
@@ -56,22 +76,32 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="bg-[#051836] text-slate-300 pt-16 pb-8 border-t border-blue-400/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
-          {/* Column 1: Brand & Overview */}
-          <div>
-            <Link to="/" className="inline-block mb-4">
+    <footer
+      ref={footerRef}
+      className="bg-[#051836] text-slate-300 pt-16 pb-8 border-t border-blue-400/20 text-center overflow-hidden"
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15 justify-items-center">
+          {/* Column 1: Brand & Overview (Left se slide ho kar center mein static) */}
+          <div
+            style={{ transitionDelay: "0ms" }}
+            className={`w-full flex flex-col items-center text-center transition-all duration-700 ease-out ${
+              visible
+                ? "opacity-100 translate-x-0 translate-y-0"
+                : "opacity-0 -translate-x-10 translate-y-6"
+            }`}
+          >
+            <Link to="/" className="inline-flex justify-center mb-4">
               <img
                 src="/logo.png"
                 alt="Arxolon Technologies"
-                className="h-14 sm:h-16 w-auto object-contain"
+                className="h-14 sm:h-16 w-auto object-contain mx-auto"
               />
             </Link>
-            <p className="text-sm text-slate-300 leading-relaxed mb-4">
+            <p className="text-sm text-slate-300 leading-relaxed mb-4 max-w-xs mx-auto text-center">
               Arxolon Technologies provides clear, dependable digital solutions across web, mobile, design, video, e-commerce, and social media.
             </p>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex items-center justify-center gap-3 pt-1">
               {socialLinks.map((soc) => (
                 <a
                   key={soc.name}
@@ -88,13 +118,21 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Explore / Pages */}
-          <div>
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center gap-2">
+          {/* Column 2: Explore / Pages (Neeche se slide ho kar center mein static) */}
+          <div
+            style={{ transitionDelay: "120ms" }}
+            className={`w-full flex flex-col items-center text-center transition-all duration-700 ease-out ${
+              visible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-10"
+            }`}
+          >
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center justify-center gap-2">
               <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
               Explore
+              <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
             </h3>
-            <ul className="space-y-2.5 text-sm font-semibold text-white">
+            <ul className="space-y-2.5 text-sm font-semibold text-white text-center">
               {exploreLinks.map((item) => (
                 <li key={item.label}>
                   <Link to={item.to} className="hover:text-sky-300 transition">
@@ -105,13 +143,21 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: All 9 Services */}
-          <div>
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center gap-2">
+          {/* Column 3: All 9 Services (Neeche se slide ho kar center mein static) */}
+          <div
+            style={{ transitionDelay: "240ms" }}
+            className={`w-full flex flex-col items-center text-center transition-all duration-700 ease-out ${
+              visible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-10"
+            }`}
+          >
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center justify-center gap-2">
               <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
               9 Services
+              <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
             </h3>
-            <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300">
+            <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300 text-center">
               {nineServices.map((srv) => (
                 <li key={srv}>
                   <Link to="/services" className="hover:text-sky-300 transition">
@@ -122,21 +168,29 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Get in Touch */}
-          <div>
-            <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center gap-2">
+          {/* Column 4: Get in Touch (Right se slide ho kar center mein static) */}
+          <div
+            style={{ transitionDelay: "360ms" }}
+            className={`w-full flex flex-col items-center text-center transition-all duration-700 ease-out ${
+              visible
+                ? "opacity-100 translate-x-0 translate-y-0"
+                : "opacity-0 translate-x-10 translate-y-6"
+            }`}
+          >
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center justify-center gap-2">
               <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
               Get In Touch
+              <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
             </h3>
-            <div className="space-y-3 text-xs sm:text-sm text-slate-300">
+            <div className="space-y-3 text-xs sm:text-sm text-slate-300 flex flex-col items-center text-center">
               <a
                 href="mailto:info.arxolontech@gmail.com"
-                className="flex items-center gap-2.5 hover:text-sky-300 transition"
+                className="flex items-center justify-center gap-2 hover:text-sky-300 transition"
               >
                 <Mail className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>info.arxolontech@gmail.com</span>
               </a>
-              <p className="flex items-center gap-2.5">
+              <p className="flex items-center justify-center gap-2">
                 <MapPin className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>Model Town Link Road, Lahore, Pakistan</span>
               </p>
@@ -144,7 +198,7 @@ export default function Footer() {
                 href="https://wa.me/923241282633"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2.5 hover:text-sky-300 transition"
+                className="flex items-center justify-center gap-2 hover:text-sky-300 transition"
               >
                 <Phone className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>+923241282633</span>
@@ -153,7 +207,7 @@ export default function Footer() {
                 href="https://arxolon-website.vercel.app/"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2.5 hover:text-sky-300 transition"
+                className="flex items-center justify-center gap-2 hover:text-sky-300 transition"
               >
                 <Globe className="w-4 h-4 text-sky-300 shrink-0" />
                 <span>https://arxolon-website.vercel.app/</span>
@@ -162,7 +216,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 text-center text-xs text-slate-400">
+        <div
+          style={{ transitionDelay: "450ms" }}
+          className={`pt-6 text-center text-xs text-slate-400 transition-all duration-700 ease-out ${
+            visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          }`}
+        >
           <p>© 2024 Arxolon Technologies. All rights reserved.</p>
         </div>
       </div>

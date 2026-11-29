@@ -52,8 +52,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 text-white border-b border-blue-400/20 animate-slide-down ${
         scrolled
-          ? "bg-[#051836]/90 backdrop-blur-xl shadow-lg py-2.5"
-          : "bg-[#051836] py-3.5"
+          ? "bg-[#051836]/90 backdrop-blur-xl shadow-lg py-2"
+          : "bg-[#051836] py-3"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
@@ -61,7 +61,7 @@ export default function Navbar() {
           <img
             src="/logo.png"
             alt="Arxolon Technologies"
-            className="h-11 sm:h-14 md:h-16 w-auto object-contain live-motion-img"
+            className="h-12 sm:h-[60px] md:h-[64px] w-auto object-contain contrast-110 brightness-105 drop-shadow-[0_1px_4px_rgba(56,189,248,0.25)] live-motion-img"
           />
         </Link>
 

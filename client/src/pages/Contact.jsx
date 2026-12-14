@@ -114,7 +114,7 @@ export default function Contact() {
               <div className="flex flex-col items-center text-center">
                 <MapPin className="w-6 h-6 text-sky-300 mb-2" />
                 <p className="font-bold text-white">Location</p>
-                <p className="text-blue-200 mt-1">Model Town Link Road, Lahore, Pakistan</p>
+                <p className="text-blue-200 mt-1">M, 422, Model Town Extension Block Q Model Town, Lahore, 54700</p>
               </div>
 
               <div className="flex flex-col items-center text-center">

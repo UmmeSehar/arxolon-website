@@ -192,7 +192,7 @@ export default function Footer() {
               </a>
               <p className="flex items-center justify-center gap-2">
                 <MapPin className="w-4 h-4 text-sky-300 shrink-0" />
-                <span>Model Town Link Road, Lahore, Pakistan</span>
+                <span>M, 422, Model Town Extension Block Q Model Town, Lahore, 54700</span>
               </p>
               <a
                 href="https://wa.me/923241282633"
@@ -204,13 +204,13 @@ export default function Footer() {
                 <span>+923241282633</span>
               </a>
               <a
-                href="https://arxolon-website.vercel.app/"
+                href="https://www.arxolontechnologies.com/"
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center justify-center gap-2 hover:text-sky-300 transition"
               >
                 <Globe className="w-4 h-4 text-sky-300 shrink-0" />
-                <span>https://arxolon-website.vercel.app/</span>
+                <span>https://www.arxolontechnologies.com/</span>
               </a>
             </div>
           </div>

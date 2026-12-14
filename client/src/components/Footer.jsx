@@ -222,7 +222,7 @@ export default function Footer() {
             visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
           }`}
         >
-          <p>© 2024 Arxolon Technologies. All rights reserved.</p>
+          <p>© 2026 Arxolon Technologies. All rights reserved.</p>
         </div>
       </div>
     </footer>

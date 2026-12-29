@@ -89,7 +89,55 @@ const URDU_SPOKEN = {
   thanks:
     "بہت شکریہ! اگر اور کچھ پوچھنا ہو تو یہیں لکھ دیجیے یا بول دیجیے، یا سیدھا واٹس ایپ پر بات کر لیجیے۔ ہم خوشی سے رہنمائی کریں گے۔",
   fallback:
-    "سمجھ گئی۔ اس بارے میں بہتر جواب کے لیے آپ واٹس ایپ پر ہماری ٹیم سے سیدھا بات کر لیجیے، یا نیچے دیے گئے بٹنوں میں سے کوئی چن لیجیے، خدمات، قیمت، وقت یا رابطہ۔ میں یہیں ہوں مدد کے لیے۔",
+    "سمجھ گئی۔ ذرا تفصیل سے بتائیے کہ آپ کو ویب سائٹ، سوشل میڈیا، لوگو، ویڈیو یا کسی اور چیز کے بارے میں جاننا ہے، میں یہیں آپ کو مکمل رہنمائی دوں گی۔",
+  trust:
+    "آپ کا سوال بالکل درست ہے، اعتماد سب سے پہلے ہوتا ہے۔ آرکسلون ٹیکنالوجیز لاہور، ماڈل ٹاؤن میں قائم ایک اصل ڈیجیٹل ایجنسی ہے۔ ہماری ویب سائٹ پر خدمات، ٹیم کا تعارف، گاہکوں کی آراء اور رابطے کی مکمل تفصیل موجود ہے۔ کام مراحل میں ہوتا ہے، آپ ہر مرحلے پر پیش رفت دیکھتے اور منظوری دیتے ہیں، اس لیے آپ کو اندھیرے میں نہیں رکھا جاتا۔",
+  scam:
+    "میں آپ کی فکر سمجھ سکتی ہوں، آن لائن دھوکے بہت ہوتے ہیں۔ ہم کوئی چھپی ہوئی بات نہیں رکھتے: کام شروع کرنے سے پہلے دائرہ کار، وقت اور مراحل واضح کیے جاتے ہیں، ڈیزائن کا نمونہ پہلے دکھایا جاتا ہے اور آپ کی منظوری کے بعد آگے بڑھا جاتا ہے۔ ہماری ویب سائٹ، لاہور کا پتہ، ای میل اور واٹس ایپ نمبر سب عوامی ہیں، آپ پہلے تسلی کر کے پھر فیصلہ کریں۔",
+  guarantee:
+    "ہم جھوٹی ضمانت نہیں دیتے، یہی ہماری ایمانداری ہے۔ البتہ طریقہ کار کی ضمانت ضرور ہے: پہلے نمونہ اور پیش رفت دکھائی جاتی ہے، آپ کی رائے پر تبدیلی ہوتی ہے، اور طے شدہ کام مکمل کر کے فائلیں آپ کے حوالے کی جاتی ہیں۔ گوگل پر نمبر یا فروخت کی کوئی ایجنسی سچی ضمانت نہیں دے سکتی، ہم صاف بات کرتے ہیں۔",
+  advance:
+    "ایڈوانس کی فکر سمجھ آتی ہے۔ ہمارا طریقہ مراحل والا ہے، یعنی کام چھوٹے حصوں میں ہوتا ہے اور آپ ہر مرحلے کی پیش رفت دیکھتے ہیں۔ ادائیگی کی شرائط پروجیکٹ شروع ہونے سے پہلے تحریری طور پر واضح کر دی جاتی ہیں تاکہ بعد میں کوئی غلط فہمی نہ ہو۔ آپ پہلے نمونہ اور منصوبہ دیکھ کر تسلی کریں، پھر فیصلہ کریں۔",
+  late:
+    "دیر کی فکر درست ہے، اسی لیے ہم شروع میں واضح وقت بتاتے ہیں اور کام مراحل میں دکھاتے رہتے ہیں۔ اگر آپ کی طرف سے مواد یا منظوری وقت پر ملے تو عام ویب سائٹ ایک سے تین ہفتوں میں تیار ہو جاتی ہے۔ کسی وجہ سے تبدیلی آئے تو پہلے سے اطلاع دی جاتی ہے، اچانک خاموشی نہیں ہوتی۔",
+  quality:
+    "معیار پر سمجھوتا نہیں ہوتا۔ ڈیزائن کا نمونہ پہلے آپ کو دکھایا جاتا ہے، رنگ اور ترتیب آپ کی منظوری سے طے ہوتے ہیں، اور موبائل سمیت ہر سکرین پر جانچ کر کے حوالے کیا جاتا ہے۔ اگر کچھ آپ کی توقع کے مطابق نہ ہو تو رائے دیجیے، ہم اسے بہتر بناتے ہیں۔",
+  refund:
+    "اگر طے شدہ کام کے مطابق نتیجہ نہ ملے تو پہلے ہم اسے درست اور بہتر کرتے ہیں، یہ ہماری ذمہ داری ہے۔ واپسی کی شرائط ہر پروجیکٹ کے دائرہ کار کے حساب سے شروع ہونے سے پہلے تحریری طور پر واضح کر دی جاتی ہیں، تاکہ دونوں طرف کوئی ابہام نہ رہے۔",
+  revision:
+    "جی بالکل، تبدیلی ہمارے طریقہ کار کا حصہ ہے۔ نمونہ دیکھ کر آپ رنگ، لکھائی یا ترتیب پر رائے دیتے ہیں اور ہم اس کے مطابق بہتر بناتے ہیں۔ بڑی تبدیلی جو اصل منصوبے سے باہر ہو، اس پر پہلے آپ سے بات کر کے واضح کر دیا جاتا ہے۔",
+  support:
+    "کام حوالے کرنے کے بعد بھی ہم ساتھ رہتے ہیں۔ ویب سائٹ، سوشل میڈیا یا ڈیزائن میں کوئی سوال یا چھوٹی تبدیلی ہو تو رہنمائی ملتی ہے۔ ہماری ٹیم کا مقصد صرف کام بیچنا نہیں، لمبا اور قابلِ اعتماد تعلق بنانا ہے۔",
+  proof:
+    "ثبوت کے لیے ہماری ویب سائٹ ہی سب سے پہلی جگہ ہے: ہوم پیج پر کری ایٹو شو کیس، گاہکوں کی آراء، نو خدمات کی تفصیل اور لاہور کا مکمل پتہ موجود ہے۔ آپ پہلے سب دیکھ کر تسلی کریں، پھر اپنے شعبے جیسا نمونہ مانگیں تو وہ بھی دکھایا جا سکتا ہے۔",
+  real:
+    "جی، آرکسلون ٹیکنالوجیز ایک اصل ایجنسی ہے، ماڈل ٹاؤن، لاہور میں قائم ہے۔ ہماری ویب سائٹ، ای میل، فون اور واٹس ایپ نمبر سب عوامی ہیں اور نو خدمات ایک ہی چھت کے نیچے ملتی ہیں: ویب سائٹ، سوشل میڈیا، ایپ، ڈیزائن، ویڈیو اور لوگو۔ آپ تسلی کر کے ہی آگے بڑھیں، یہی ہمارا اصول ہے۔",
+  office:
+    "ہمارا دفتر ماڈل ٹاؤن ایکسٹینشن، لاہور میں ہے اور پتہ ویب سائٹ پر درج ہے۔ لاہور کے گاہکوں کے ساتھ ساتھ ہم پورے پاکستان اور بیرون ملک گاہکوں کے ساتھ آن لائن کام کرتے ہیں، ملاقاتیں واٹس ایپ اور ویڈیو کال پر ہو جاتی ہیں۔",
+  experience:
+    "ہماری ٹیم میں ڈویلپرز، ڈیزائنرز اور ویڈیو ایڈیٹرز شامل ہیں اور نو خدمات ایک ہی جگہ ملتی ہیں، اس لیے آپ کو الگ الگ لوگوں کے پیچھے نہیں بھاگنا پڑتا۔ ہمارا طریقہ سادہ ہے: پہلے ضرورت سمجھنا، پھر نمونہ دکھانا، آپ کی منظوری، اور مراحل میں کام مکمل کرنا۔",
+  why_us:
+    "آرکسلون اس لیے کہ یہاں نو خدمات ایک ہی چھت کے نیچے ملتی ہیں، ویب سائٹ، سوشل میڈیا، ڈیزائن، ویڈیو اور لوگو، آپ کو الگ الگ لوگوں کے پیچھے نہیں بھاگنا پڑتا۔ طریقہ سادہ اور صاف ہے: پہلے ضرورت سمجھتے ہیں، نمونہ دکھاتے ہیں، آپ کی منظوری لیتے ہیں اور مراحل میں کام مکمل کرتے ہیں۔ لاہور کی اصل ایجنسی ہونے کی وجہ سے رابطہ بھی آسان اور جواب بھی جلدی ملتا ہے۔",
+  comparison:
+    "موازنہ کرنا آپ کا حق ہے، ضرور کریں۔ بس یہ دیکھیں کہ صرف سستا ہونا کافی نہیں ہوتا، کام کا معیار، وقت پر حوالگی اور بعد کی مدد بھی دیکھیں۔ ہمارے یہاں ڈیزائن، ڈویلپمنٹ اور مارکیٹنگ ایک ہی ٹیم کرتی ہے، اس لیے آپ کی ویب سائٹ، پوسٹس اور لوگو سب ایک ہی انداز میں بنتے ہیں۔ نمونہ پہلے دیکھ کر پھر فیصلہ کریں، یہی سب سے اچھا موازنہ ہے۔",
+  anger:
+    "مجھے افسوس ہے کہ آپ کو پریشانی ہوئی، آپ کا غصہ سمجھ آتا ہے۔ بتائیے مسئلہ کیا ہوا، میں یہیں اسے حل کرنے کی پوری کوشش کروں گی۔ ہم اپنے ہر گاہک کی عزت کرتے ہیں اور غلطی ہو تو اسے درست کرنا ہماری ذمہ داری ہے۔",
+  hesitation:
+    "بالکل، آرام سے سوچ کر فیصلہ کریں، کوئی جلدی نہیں۔ بس اتنا یاد رکھیں کہ اچھی ویب سائٹ اور باقاعدہ سوشل میڈیا سے گاہک کا اعتماد بڑھتا ہے، اور جتنی دیر ہوتی ہے اتنے گاہک مقابلے والوں کے پاس جاتے ہیں۔ جب تیار ہوں، ہم یہیں ہیں، نمونہ دیکھ کر ہی آگے بڑھیں گے۔",
+  previous_bad:
+    "یہ سن کر افسوس ہوا، ایسا تجربہ کسی کے ساتھ نہیں ہونا چاہیے۔ اسی لیے ہمارا طریقہ الگ ہے: کام مراحل میں ہوتا ہے، نمونہ پہلے دکھایا جاتا ہے، ہر قدم پر آپ کی منظوری لی جاتی ہے اور شرائط تحریری طور پر واضح ہوتی ہیں۔ آپ کو اندھیرے میں رکھ کر پیسے لینا ہمارا طریقہ نہیں ہے۔",
+  discount:
+    "قیمت کے معاملے میں ہم صاف بات کرتے ہیں، چھپے ہوئے چارجز نہیں ہوتے۔ آپ کو جو ملتا ہے وہ صرف ویب سائٹ یا ڈیزائن نہیں، مکمل رہنمائی، نمونہ، تبدیلیاں اور حوالگی کے بعد مدد بھی شامل ہوتی ہے۔ اپنی ضرورت بتائیے، ہم آپ کے بجٹ کے حساب سے بہترین حل تجویز کریں گے۔",
+  results:
+    "نتیجے کی فکر درست ہے۔ ہم جھوٹے وعدے نہیں کرتے، البتہ درست طریقہ ضرور دیتے ہیں: تیز اور موبائل کے لیے موزوں ویب سائٹ، گوگل کے لیے بنیادی سیٹ اپ، واٹس ایپ بٹن تاکہ گاہک سیدھا رابطہ کرے، اور باقاعدہ سوشل پوسٹس۔ یہی چیزیں مل کر پوچھ گچھ بڑھاتی ہیں، اور ہم ہر قدم پر آپ کو پیش رفت بتاتے رہتے ہیں۔",
+  hidden:
+    "کوئی چھپا ہوا چارج نہیں ہوتا۔ جو کام طے ہوتا ہے، اسی کی قیمت اور شرائط شروع سے پہلے واضح کر دی جاتی ہیں۔ اگر بعد میں آپ خود کوئی اضافی چیز مانگیں تو پہلے آپ کو بتا کر اور منظوری لے کر ہی آگے بڑھا جاتا ہے۔",
+  ownership:
+    "جی، کام آپ کی ملکیت ہوتا ہے۔ لوگو کی اصل فائلیں، ویب سائٹ کا مواد اور ڈیزائن آپ کے حوالے کیا جاتا ہے۔ ڈومین اور ہوسٹنگ کے معاملے میں بھی ہم رہنمائی کرتے ہیں تاکہ آپ کسی کے محتاج نہ رہیں۔",
+  contract:
+    "جی، کام شروع کرنے سے پہلے دائرہ کار، وقت، مراحل اور ادائیگی کی شرائط تحریری طور پر واضح کر دی جاتی ہیں تاکہ دونوں طرف کوئی غلط فہمی نہ ہو۔ یہی صاف طریقہ اعتماد بناتا ہے۔",
+  human:
+    "بالکل، آپ ہماری ٹیم سے سیدھا بات کر سکتے ہیں۔ نیچے واٹس ایپ بٹن دبائیے، وہاں آپ کو اصل ٹیم سے جواب ملے گا۔ تب تک جو پوچھنا ہے، میں یہیں رہنمائی کر دیتی ہوں۔",
   confirm:
     "ٹھیک ہے، اب میں آپ سے اردو میں بات کروں گی۔ بتائیے، میں آپ کی کیا مدد کر سکتی ہوں؟",
 };
@@ -165,7 +213,7 @@ function detectSpokenLanguage(raw, currentLang) {
     "baare","bare","baray","liye","liyeh","wajah","taraf","saath","sath","baad","pehle","pehlay","abhi","phir","lekin","magar","kyunke","kyunki","agar","toh","bhi","aur","ya","woh","wo","yeh","ye","jo","jab","tab","sab","kuch","koi","har","bohat","bahut","buhat","zyada","ziada","kam","bata","sunao","dikhao","dikhayein","bhejo","bhejain","bhejein","lao","le","de","do","dijiye","dijye","lena","dena","lana","jana","aana","ana","aao","aayein",
     "business","dukan","dukkan","shop","kapde","kapdey","kapron",
     "number","raqam","paisa","paise","paisay","qeemat","qimat","kimat",
-    "detail","details","tafseelat","services","service",
+    "detail","details","tafseelat","services","service","bharosa","aitbaar","dhoka","dhokha","saboot","tajurba","asli","wapas","milega","milegi","pasand","tabdeeli","deri","yaqeen","yakeen","gussa","naraz","shikayat","bekar","mehnga","sasta","soch","mashwara","malkiyat","faida","kyun",
   ];
   // "business/shop/number/detail/services" alone are English too: only count
   // them when another Urdu word is present.
@@ -180,7 +228,7 @@ function detectSpokenLanguage(raw, currentLang) {
   if (englishSignals >= 1 && urduSignals === 0) return "en";
   // Garbled sentence with no clear English: if most words are not common
   // English, it was probably Urdu mis-heard, so answer in Urdu.
-  const COMMON_EN = new Set(["hi","hello","hey","i","you","your","yours","we","our","the","a","an","is","are","am","do","does","can","could","would","will","please","thank","thanks","what","how","when","where","which","who","want","need","like","know","tell","show","give","get","make","build","website","logo","video","social","media","price","cost","much","many","time","long","contact","call","email","about","for","my","me","this","that","it","in","on","of","to","and","or","with","from","good","morning","evening","yes","no","okay","ok","sure","business","shop","store","company","services","service","details","detail","number","phone"]);
+  const COMMON_EN = new Set(["hi","hello","hey","i","you","your","yours","we","our","the","a","an","is","are","am","do","does","can","could","would","will","please","thank","thanks","what","how","when","where","which","who","want","need","like","know","tell","show","give","get","make","build","website","logo","video","social","media","price","cost","much","many","time","long","contact","call","email","about","for","my","me","this","that","it","in","on","of","to","and","or","with","from","good","morning","evening","yes","no","okay","ok","sure","business","shop","store","company","services","service","details","detail","number","phone","why","should","pay","payment","advance","choose","over","others","another","agency","cheaper","comparing","had","bad","experience","previous","cheated","hidden","charges","charge","contract","agreement","trust","trusted","scam","fraud","guarantee","refund","policy","money","back","quality","work","support","after","delivery","proof","real","fake","office","since","when","long","results","result","sales","discount","expensive","angry","complaint","think","later","human","team","talk","person","ownership","files","file","website","will","there","any","all","more","most","very","really","just","also","than","then","them","they","their","about","into","before","after","first","give","given","take","make","made","need","want","like","look","see","show","tell","ask","know","help","start","starting","project","customer","customers","online","digital","marketing","design","video","logo","social","media","brand","store","shop","price","cost","time","days","weeks","month","monthly","free","best","good","great","new","own","full","complete","clear","process","preview","approval","milestone","milestones"]);
   const words = [...tokens];
   if (words.length >= 3) {
     const unknown = words.filter((w) => !COMMON_EN.has(w)).length;
@@ -253,8 +301,32 @@ const SHORT_ANSWERS = {
     graphic: "We design posts, flyers, brochures and packaging in your brand colours.",
     services: "We offer websites, social media, apps, design, video, e-commerce and logos. Which one do you need?",
     start: "Send your requirement on WhatsApp, and we will give you a clear quote and timeline.",
+    trust: "That is a fair question. Arxolon Technologies is a real agency in Model Town, Lahore, and our work happens in milestones so you see and approve progress at every step.",
+    scam: "I understand your concern. We keep everything clear before starting: scope, timeline and design previews first, and our website, address and number are all public so you can verify us.",
+    guarantee: "We do not give false guarantees. What we guarantee is our process: previews, your approval, revisions, and complete files handed over to you.",
+    advance: "Our work runs in milestones, so you see progress step by step. Payment terms are confirmed clearly in writing before the project starts.",
+    late: "We give a clear timeline at the start and share progress in milestones. If anything changes, we inform you in advance, never silence.",
+    quality: "Quality is not compromised. You see the design preview first, approve colours and layout, and we test on mobile before handover.",
+    refund: "If something is not as agreed, we first fix and improve it. Refund terms are confirmed in writing before work starts, so there is no confusion.",
+    revision: "Yes, revisions are part of our process. You review the preview, share feedback, and we refine it for you.",
+    support: "We stay with you after delivery. For questions or small updates on your website, social media or design, our team guides you.",
+    proof: "Our website is the proof: the Creative Showcase, client reviews, nine service pages and our Lahore address are all there for you to check.",
+    real: "Yes, Arxolon Technologies is a real agency based in Model Town, Lahore, with nine services under one roof and public contact details.",
+    office: "Our office is in Model Town Extension, Lahore, and we also work online across Pakistan and abroad.",
+    experience: "Our team includes developers, designers and video editors, with nine services under one roof and a clear milestone-based process.",
+    why_us: "Because nine services sit under one roof here, so you never chase different people. Clear process, preview first, your approval, then milestone delivery.",
+    comparison: "Please do compare. Just check quality, on-time delivery and after-support too, not only price. See our preview first, then decide.",
+    anger: "I am sorry you faced this, your frustration is understandable. Tell me what happened and I will do my best to solve it right here.",
+    hesitation: "Take your time, no pressure at all. Just remember, a good website builds customer trust, and we will start with a preview whenever you are ready.",
+    previous_bad: "I am sorry that happened to you. That is why our process is different: previews first, approval at every step, and clear written terms.",
+    discount: "We speak clearly on price, with no hidden charges. You get guidance, preview, revisions and after-delivery support, not just a file.",
+    results: "We do not make false promises. We give you the right setup: fast mobile website, Google basics, WhatsApp button and regular social posts that bring enquiries.",
+    hidden: "There are no hidden charges. Scope and terms are clear before starting, and any extra work is approved by you first.",
+    ownership: "Yes, the work is yours. Original logo files, website content and design are handed over to you, and we guide you on domain and hosting too.",
+    contract: "Yes, scope, timeline, milestones and payment terms are confirmed in writing before work starts, so there is no misunderstanding.",
+    human: "Of course, you can talk to our team directly. Tap the WhatsApp button below, and until then I am here to guide you.",
     thanks: "You're welcome!",
-    fallback: "I understand. For a detailed answer, please message our team on WhatsApp.",
+    fallback: "I understand. Tell me a little more — is it about a website, social media, logo or video? I will guide you right here.",
   },
   ur: {
     welcome: "ہائے! میں آرکسلون کی اسسٹنٹ ہوں۔ ویب سائٹ، سوشل میڈیا، لوگو یا ویڈیو، کیا جاننا چاہتے ہیں؟",
@@ -274,15 +346,41 @@ const SHORT_ANSWERS = {
     graphic: "ہم پوسٹس، فلائرز، بروشرز اور پیکجنگ آپ کے برانڈ کے رنگوں میں بناتے ہیں۔",
     services: "ہماری خدمات ہیں: ویب سائٹ، سوشل میڈیا، ایپ، ڈیزائن، ویڈیو، آن لائن اسٹور اور لوگو۔ آپ کو کس کی تفصیل چاہیے؟",
     start: "واٹس ایپ پر اپنی ضرورت بھیج دیجیے، ہم صاف قیمت اور وقت بتا دیں گے۔",
+    trust: "آپ کا سوال درست ہے۔ آرکسلون ٹیکنالوجیز ماڈل ٹاؤن، لاہور کی اصل ایجنسی ہے اور کام مراحل میں ہوتا ہے، آپ ہر قدم پر پیش رفت دیکھ کر منظوری دیتے ہیں۔",
+    scam: "میں آپ کی فکر سمجھتی ہوں۔ ہم شروع سے پہلے سب واضح کرتے ہیں، نمونہ پہلے دکھاتے ہیں، اور ہماری ویب سائٹ، پتہ اور نمبر سب عوامی ہیں، آپ تسلی کر سکتے ہیں۔",
+    guarantee: "ہم جھوٹی ضمانت نہیں دیتے۔ ہماری ضمانت طریقہ کار کی ہے: نمونہ، آپ کی منظوری، تبدیلیاں اور مکمل فائلیں آپ کے حوالے۔",
+    advance: "ہمارا کام مراحل میں ہوتا ہے، آپ قدم بہ قدم پیش رفت دیکھتے ہیں۔ ادائیگی کی شرائط شروع سے پہلے تحریری طور پر واضح کر دی جاتی ہیں۔",
+    late: "ہم شروع میں واضح وقت بتاتے ہیں اور مراحل میں پیش رفت دکھاتے ہیں۔ کوئی تبدیلی آئے تو پہلے اطلاع دیتے ہیں، خاموشی نہیں ہوتی۔",
+    quality: "معیار پر سمجھوتا نہیں ہوتا۔ نمونہ پہلے دکھایا جاتا ہے، آپ رنگ اور ترتیب منظور کرتے ہیں، اور موبائل پر جانچ کر کے حوالے کیا جاتا ہے۔",
+    refund: "اگر کچھ طے شدہ کام کے مطابق نہ ہو تو پہلے ہم اسے درست کرتے ہیں۔ واپسی کی شرائط شروع سے پہلے تحریری طور پر واضح کر دی جاتی ہیں۔",
+    revision: "جی بالکل، تبدیلی ہمارے طریقہ کار کا حصہ ہے۔ نمونہ دیکھ کر رائے دیجیے، ہم اس کے مطابق بہتر بنائیں گے۔",
+    support: "کام حوالے کرنے کے بعد بھی ہم ساتھ رہتے ہیں۔ سوال یا چھوٹی تبدیلی ہو تو ہماری ٹیم رہنمائی کرتی ہے۔",
+    proof: "ہماری ویب سائٹ ہی ثبوت ہے: کری ایٹو شو کیس، گاہکوں کی آراء، نو خدمات اور لاہور کا پتہ، سب دیکھ کر تسلی کر لیجیے۔",
+    real: "جی، آرکسلون ٹیکنالوجیز ماڈل ٹاؤن، لاہور کی اصل ایجنسی ہے، نو خدمات ایک ہی چھت کے نیچے اور رابطے کی تفصیل عوامی ہے۔",
+    office: "ہمارا دفتر ماڈل ٹاؤن ایکسٹینشن، لاہور میں ہے اور ہم پورے پاکستان اور بیرون ملک آن لائن کام کرتے ہیں۔",
+    experience: "ہماری ٹیم میں ڈویلپرز، ڈیزائنرز اور ویڈیو ایڈیٹرز ہیں، نو خدمات ایک ہی جگہ اور طریقہ کار مراحل والا ہے۔",
+    why_us: "اس لیے کہ یہاں نو خدمات ایک ہی چھت کے نیچے ملتی ہیں، الگ الگ لوگوں کے پیچھے نہیں بھاگنا پڑتا۔ نمونہ پہلے، آپ کی منظوری، پھر مراحل میں حوالگی۔",
+    comparison: "موازنہ ضرور کریں، بس معیار، وقت پر حوالگی اور بعد کی مدد بھی دیکھیں، صرف قیمت نہیں۔ نمونہ پہلے دیکھ کر فیصلہ کریں۔",
+    anger: "مجھے افسوس ہے، آپ کا غصہ سمجھ آتا ہے۔ بتائیے مسئلہ کیا ہوا، میں یہیں حل کرنے کی پوری کوشش کروں گی۔",
+    hesitation: "آرام سے سوچ کر فیصلہ کریں، کوئی جلدی نہیں۔ جب تیار ہوں ہم یہیں ہیں، نمونہ دیکھ کر ہی آگے بڑھیں گے۔",
+    previous_bad: "یہ سن کر افسوس ہوا۔ اسی لیے ہمارا طریقہ الگ ہے: نمونہ پہلے، ہر قدم پر منظوری، اور شرائط تحریری طور پر واضح۔",
+    discount: "قیمت میں ہم صاف بات کرتے ہیں، چھپے چارجز نہیں۔ آپ کو رہنمائی، نمونہ، تبدیلیاں اور بعد کی مدد بھی ملتی ہے، صرف فائل نہیں۔",
+    results: "ہم جھوٹے وعدے نہیں کرتے۔ درست سیٹ اپ دیتے ہیں: تیز موبائل ویب سائٹ، گوگل کی بنیاد، واٹس ایپ بٹن اور باقاعدہ پوسٹس جو پوچھ گچھ لائیں۔",
+    hidden: "کوئی چھپا چارج نہیں ہوتا۔ دائرہ کار اور شرائط پہلے واضح ہوتی ہیں، اضافی کام آپ کی منظوری سے ہی ہوتا ہے۔",
+    ownership: "جی، کام آپ کی ملکیت ہوتا ہے۔ اصل فائلیں اور مواد آپ کے حوالے کیا جاتا ہے، ڈومین اور ہوسٹنگ میں بھی رہنمائی ملتی ہے۔",
+    contract: "جی، دائرہ کار، وقت، مراحل اور ادائیگی کی شرائط شروع سے پہلے تحریری طور پر واضح کر دی جاتی ہیں۔",
+    human: "بالکل، آپ ٹیم سے سیدھا بات کر سکتے ہیں۔ نیچے واٹس ایپ بٹن دبائیے، تب تک میں یہیں رہنمائی کر دیتی ہوں۔",
     thanks: "بہت شکریہ!",
-    fallback: "سمجھ گئی۔ تفصیلی جواب کے لیے واٹس ایپ پر ہماری ٹیم سے بات کر لیجیے۔",
+    fallback: "سمجھ گئی۔ ذرا تفصیل بتائیے، ویب سائٹ، سوشل میڈیا، لوگو یا ویڈیو؟ میں یہیں مکمل رہنمائی دوں گی۔",
   },
 };
 
 // Female voice selection: prefer that language's best female voice
 // (Google voices first), avoid known male voices.
 const FEMALE_VOICE_NAMES = [
-  "zira", "aria", "jenny", "ana", "michelle", "samantha", "karen", "moira",
+  "aria", "jenny", "ana", "michelle", "emma", "ava", "allison", "susan",
+  "zira", "samantha", "karen", "moira", "tessa", "fiona", "serena", "veena",
+  "google uk english female", "google us english", "microsoft aria", "microsoft jenny",
   "sana", "aisha", "fatima", "uzma", "hoda", "salma", "amina", "zeina",
   "emel", "sevim", "filiz", "amel", "katja", "hedda", "sabina", "helena",
   "laura", "elena", "elvira", "paulina", "dalia", "hortense", "denise",
@@ -304,10 +402,17 @@ function pickVoice(langId) {
     const name = (v.name || "").toLowerCase();
     let s = 0;
     if (v.lang.toLowerCase() === locale) s += 4;
-    if (name.includes("google")) s += 3;
-    if (FEMALE_VOICE_NAMES.some((n) => name.includes(n))) s += 6;
-    if (MALE_VOICE_NAMES.some((n) => name.includes(n))) s -= 12;
-    if (/natural|neural|online/.test(name)) s += 2;
+    // Soft, clear, human-like female voices first (Hope-like feel):
+    // neural/natural/online voices sound far less robotic than compact ones.
+    if (/natural|neural/.test(name)) s += 8;
+    if (name.includes("online")) s += 4;
+    if (name.includes("premium") || name.includes("enhanced")) s += 4;
+    if (name.includes("google")) s += 5;
+    if (FEMALE_VOICE_NAMES.some((n) => name.includes(n))) s += 8;
+    if (name.includes("female")) s += 6;
+    if (MALE_VOICE_NAMES.some((n) => name.includes(n))) s -= 16;
+    if (/compact|espeak|robot|eloquence|fred|albert|bad news/.test(name)) s -= 10;
+    if (v.default) s += 1;
     return s;
   };
   return candidates.slice().sort((a, b) => score(b) - score(a))[0];
@@ -349,6 +454,7 @@ const STR = {
       ecommerce: "E-Commerce Store Details",
       social: "Social Media Marketing Details",
       graphic: "Graphic Design Details",
+      about: "About Arxolon",
     },
     waTopics: {
       price: "I need a price quote for my project. My requirement is:",
@@ -366,6 +472,30 @@ const STR = {
       graphic: "I need graphic design work.",
       services: "I need information about your services.",
       start: "I want to start my project. My requirement is:",
+      trust: "I want to know more about Arxolon Technologies and how you work.",
+      scam: "I have a concern before starting my project.",
+      guarantee: "I want to ask about guarantee / process.",
+      advance: "I want to ask about advance payment terms.",
+      late: "I want to ask about delivery timeline.",
+      quality: "I want to ask about work quality.",
+      refund: "I want to ask about refund terms.",
+      revision: "I want to ask about revisions.",
+      support: "I want to ask about after-delivery support.",
+      proof: "I want to see proof of your work.",
+      real: "I want to verify Arxolon Technologies.",
+      office: "I want to ask about your Lahore office.",
+      experience: "I want to ask about your team and experience.",
+      why_us: "Why should I choose Arxolon Technologies?",
+      comparison: "I am comparing agencies for my project.",
+      anger: "I have a complaint / issue.",
+      hesitation: "I need some time to decide.",
+      previous_bad: "I had a bad experience before.",
+      discount: "I want to discuss price / discount for my project.",
+      results: "I want to ask about results from your work.",
+      hidden: "I want to ask about hidden charges.",
+      ownership: "I want to ask about ownership of files / website.",
+      contract: "I want to ask about agreement / contract.",
+      human: "I want to talk to a human / your team.",
       thanks: "",
       fallback: (raw) => `My question is: ${raw}`,
     },
@@ -402,10 +532,58 @@ const STR = {
         "Arxolon Technologies offers 9 services: Website Development, Web Design, Social Media Marketing, Social Media Account Management, Mobile App Development, Graphic Design, Video Editing, E-Commerce Fashion & Retail Store, and Logos & Brand Identity. Which service would you like details on?",
       start:
         "Getting started is very easy: send your requirement on WhatsApp. We first understand your needs, then give a clear quote and timeline. Work happens in milestones so you can see progress at every step.",
+      trust:
+        "That is a completely fair question — trust comes first. Arxolon Technologies is a real digital agency based in Model Town, Lahore. Our website shows our 9 services, team introduction, client reviews and full contact details. Work happens in milestones: you see progress and approve each step, so you are never kept in the dark.",
+      scam:
+        "I understand your concern, online scams are common. We keep nothing hidden: before starting, the scope, timeline and milestones are made clear, design previews are shown first, and we move ahead only after your approval. Our website, Lahore address, email and WhatsApp number are all public — please verify everything first, then decide.",
+      guarantee:
+        "We do not give false guarantees, and that itself is our honesty. What we do guarantee is our process: previews and progress shown first, changes made on your feedback, and the agreed work completed with files handed over to you. No agency can honestly guarantee Google rankings or sales — we speak clearly instead.",
+      advance:
+        "Your concern about advance payment is understandable. Our process is milestone-based, meaning work happens in small stages and you see progress at each stage. Payment terms are confirmed clearly in writing before the project starts, so there is no misunderstanding later. See the plan and preview first, satisfy yourself, then decide.",
+      late:
+        "Your worry about delay is valid, which is why we give a clear timeline at the start and keep showing progress in milestones. When your content and approvals come on time, a typical website is ready in 1 to 3 weeks. If anything changes, we inform you in advance — never sudden silence.",
+      quality:
+        "Quality is never compromised. The design preview is shown to you first, colours and layout are finalised with your approval, and everything is tested on mobile and other screens before handover. If something does not match your expectation, share your feedback and we improve it.",
+      refund:
+        "If the result does not match the agreed work, we first fix and improve it — that is our responsibility. Refund terms are confirmed in writing before the project starts, according to the scope, so there is no ambiguity on either side.",
+      revision:
+        "Yes, revisions are part of our process. You review the preview and give feedback on colours, wording or layout, and we refine it accordingly. A major change outside the original plan is discussed and clarified with you first.",
+      support:
+        "We stay with you even after delivery. If you have a question or a small update on your website, social media or design, our team guides you. Our aim is not just to sell work, but to build a long and trusted relationship.",
+      proof:
+        "Our website itself is the first proof: the Creative Showcase on the homepage, client reviews, details of all 9 services and our full Lahore address. Check everything first and satisfy yourself — if you want a sample similar to your industry, that can be shown too.",
+      real:
+        "Yes, Arxolon Technologies is a real agency based in Model Town, Lahore. Our website, email, phone and WhatsApp number are all public, and 9 services are available under one roof: websites, social media, apps, design, video and logos. Please verify first and then proceed — that is our principle.",
+      office:
+        "Our office is in Model Town Extension, Lahore, and the address is listed on our website. Along with Lahore clients, we work online with clients across Pakistan and abroad — meetings happen on WhatsApp and video calls.",
+      experience:
+        "Our team includes developers, designers and video editors, and 9 services are available in one place, so you do not have to chase different people. Our process is simple: understand your need first, show a preview, take your approval, and complete the work in milestones.",
+      why_us:
+        "Choose Arxolon because nine services sit under one roof — website, social media, design, video and logo — so you never chase different people. Our process is simple and clear: we understand your need first, show a preview, take your approval, and complete work in milestones. Being a real Lahore agency, communication is easy and replies are quick.",
+      comparison:
+        "Comparing is your right, please do. Just look beyond the cheapest price: check work quality, on-time delivery and support after handover. With us, design, development and marketing are done by one team, so your website, posts and logo all match one style. See a preview first, then decide — that is the best comparison.",
+      anger:
+        "I am sorry you faced this problem, and your frustration is completely understandable. Please tell me what happened — I will do my best to solve it right here. We respect every customer, and if there is a mistake, fixing it is our responsibility.",
+      hesitation:
+        "Of course, take your time and decide calmly, there is no pressure. Just remember that a good website and regular social media build customer trust, and every delay sends customers to competitors. Whenever you are ready, we are here — and we will start with a preview before anything else.",
+      previous_bad:
+        "I am sorry to hear that, such an experience should not happen to anyone. That is exactly why our process is different: work in milestones, preview shown first, your approval at every step, and terms confirmed in writing. Taking money while keeping you in the dark is not our way.",
+      discount:
+        "On price, we speak clearly and there are no hidden charges. What you receive is not just a website or a design file — it includes full guidance, preview, revisions and support after delivery. Tell us your requirement on WhatsApp and we will suggest the best solution for your budget, with a clear final quote.",
+      results:
+        "Your concern about results is valid. We do not make false promises, but we do give the right setup: a fast, mobile-friendly website, basic Google setup, a WhatsApp button so customers contact you directly, and regular social posts. Together these increase enquiries, and we keep you updated on progress at every step.",
+      hidden:
+        "There are no hidden charges at all. The agreed work, its price and terms are made clear before starting. If you later ask for something extra yourself, it is discussed and approved by you first before we proceed.",
+      ownership:
+        "Yes, the work belongs to you. Original logo files, website content and design are handed over to you. We also guide you on domain and hosting so you never stay dependent on anyone.",
+      contract:
+        "Yes. Before work starts, the scope, timeline, milestones and payment terms are confirmed in writing, so there is no misunderstanding on either side. This clear process is what builds trust.",
+      human:
+        "Of course, you can talk directly to our team. Tap the WhatsApp button below and you will get a reply from the real team. Until then, ask me anything — I am here to guide you.",
       thanks:
         "Thank you! If you have anything else to ask, type it here, or talk to us directly on WhatsApp — we will be happy to guide you.",
       fallback:
-        "Understood. For a better answer on this, please talk directly to our team on WhatsApp, or choose one of the buttons below — services, price, time or contact. I am here to help.",
+        "Understood. Tell me a little more — is your question about a website, social media, logo, video, or something else? I will guide you fully right here.",
     },
   },
   ur: {
@@ -439,6 +617,7 @@ const STR = {
       ecommerce: "E-Commerce Store Details",
       social: "Social Media Marketing Details",
       graphic: "Graphic Design Details",
+      about: "About Arxolon",
     },
     waTopics: {
       price: "Mujhe apne project ki price quote chahiye. Meri requirement ye hai:",
@@ -456,6 +635,30 @@ const STR = {
       graphic: "Mujhe graphic design ka kaam karwana hai.",
       services: "Mujhe aap ki services ke baare mein maloomat chahiye.",
       start: "Main apna project shuru karna chahta hoon. Meri requirement ye hai:",
+      trust: "Mujhe Arxolon Technologies aur aap ke kaam ke tareeqay ke baare mein janna hai.",
+      scam: "Project shuru karne se pehle mujhe ek fikar hai.",
+      guarantee: "Mujhe guarantee / process ke baare mein poochna hai.",
+      advance: "Mujhe advance payment ki sharaait poochni hain.",
+      late: "Mujhe delivery timeline ke baare mein poochna hai.",
+      quality: "Mujhe kaam ki quality ke baare mein poochna hai.",
+      refund: "Mujhe refund ki sharaait poochni hain.",
+      revision: "Mujhe revisions ke baare mein poochna hai.",
+      support: "Mujhe delivery ke baad support ke baare mein poochna hai.",
+      proof: "Mujhe aap ke kaam ka proof dekhna hai.",
+      real: "Main Arxolon Technologies ki tasdeeq karna chahta hoon.",
+      office: "Mujhe aap ke Lahore office ke baare mein poochna hai.",
+      experience: "Mujhe aap ki team aur experience ke baare mein poochna hai.",
+      why_us: "Main Arxolon Technologies hi kyun choose karoon?",
+      comparison: "Main agencies ka comparison kar raha hoon.",
+      anger: "Mujhe ek shikayat / masla hai.",
+      hesitation: "Mujhe faisla karne ke liye kuch waqt chahiye.",
+      previous_bad: "Mera pehle bura tajurba raha hai.",
+      discount: "Mujhe price / discount ke baare mein baat karni hai.",
+      results: "Mujhe aap ke kaam ke results ke baare mein poochna hai.",
+      hidden: "Mujhe hidden charges ke baare mein poochna hai.",
+      ownership: "Mujhe files / website ki malkiyat ke baare mein poochna hai.",
+      contract: "Mujhe agreement / contract ke baare mein poochna hai.",
+      human: "Mujhe insaan / aap ki team se baat karni hai.",
       thanks: "",
       fallback: (raw) => `Mera sawal ye hai: ${raw}`,
     },
@@ -492,10 +695,58 @@ const STR = {
         "Arxolon Technologies ki 9 services hain: Website Development, Web Design, Social Media Marketing, Social Media Account Management, Mobile App Development, Graphic Design, Video Editing, E-Commerce Fashion & Retail Store, aur Logos & Brand Identity. Kis service ki tafseel chahiye?",
       start:
         "Shuru karna bohat asaan hai: WhatsApp par apni requirement bhej dein. Hum pehle aap ki zaroorat samjhein ge, phir saaf quote aur timeline dein ge. Kaam milestones mein hota hai taake aap har step par progress dekh saken.",
+      trust:
+        "Aap ka sawal bilkul durust hai — bharosa sab se pehle hota hai. Arxolon Technologies Model Town, Lahore mein qaim ek asal digital agency hai. Hamari website par 9 services, team ka taaruf, clients ki raaye aur rabte ki mukammal tafseel maujood hai. Kaam milestones mein hota hai: aap har step par progress dekhte aur manzoori dete hain, is liye aap ko andhere mein nahi rakha jata.",
+      scam:
+        "Main aap ki fikar samajhti hoon, online dhoke bohat hote hain. Hum koi chhupi hui baat nahi rakhte: shuru karne se pehle scope, time aur milestones wazeh kiye jate hain, design preview pehle dikhaya jata hai, aur aap ki manzoori ke baad aage barha jata hai. Hamari website, Lahore ka pata, email aur WhatsApp number sab public hain — pehle tasalli karein, phir faisla karein.",
+      guarantee:
+        "Hum jhooti guarantee nahi dete, yehi hamari imandari hai. Albatta process ki guarantee zaroor hai: preview aur progress pehle dikhai jati hai, aap ki raaye par tabdeeli hoti hai, aur tay shuda kaam mukammal karke files aap ke hawale ki jati hain. Google ranking ya sales ki koi agency sachhi guarantee nahi de sakti — hum saaf baat karte hain.",
+      advance:
+        "Advance payment ki fikar samajh aati hai. Hamara tareeqa milestones wala hai, yani kaam chhote hisson mein hota hai aur aap har stage ki progress dekhte hain. Payment ki sharaait project shuru hone se pehle tehreeri tor par wazeh kar di jati hain taake baad mein koi ghalat fehmi na ho. Pehle plan aur preview dekh kar tasalli karein, phir faisla karein.",
+      late:
+        "Der ki fikar durust hai, isi liye hum shuru mein wazeh time batate hain aur milestones mein progress dikhate rehte hain. Agar aap ki taraf se content aur manzoori waqt par mile to aam website 1 se 3 hafton mein tayyar ho jati hai. Kisi wajah se tabdeeli aaye to pehle se ittila di jati hai — achanak khamoshi nahi hoti.",
+      quality:
+        "Quality par samjhota nahi hota. Design preview pehle aap ko dikhaya jata hai, colours aur layout aap ki manzoori se tay hote hain, aur mobile samait har screen par test karke hawale kiya jata hai. Agar kuch aap ki tawaqqu ke mutabiq na ho to raaye dein, hum use behtar banate hain.",
+      refund:
+        "Agar tay shuda kaam ke mutabiq nateeja na mile to pehle hum use durust aur behtar karte hain — ye hamari zimmedari hai. Refund ki sharaait project shuru hone se pehle scope ke hisaab se tehreeri tor par wazeh kar di jati hain, taake dono taraf koi ibham na rahe.",
+      revision:
+        "Ji bilkul, revision hamare process ka hissa hai. Preview dekh kar aap colours, wording ya layout par raaye dete hain aur hum us ke mutabiq behtar banate hain. Bari tabdeeli jo asal plan se bahir ho, us par pehle aap se baat karke wazeh kar diya jata hai.",
+      support:
+        "Kaam hawale karne ke baad bhi hum saath rehte hain. Website, social media ya design mein koi sawal ya chhoti tabdeeli ho to hamari team rehnumai karti hai. Hamara maqsad sirf kaam bechna nahi, lamba aur qabil-e-bharosa talluq banana hai.",
+      proof:
+        "Saboot ke liye hamari website hi sab se pehli jagah hai: homepage par Creative Showcase, clients ki raaye, 9 services ki tafseel aur Lahore ka mukammal pata maujood hai. Pehle sab dekh kar tasalli karein — apni industry jaisa sample chahiye ho to woh bhi dikhaya ja sakta hai.",
+      real:
+        "Ji, Arxolon Technologies ek asal agency hai, Model Town, Lahore mein qaim hai. Hamari website, email, phone aur WhatsApp number sab public hain aur 9 services ek hi chhat ke neeche milti hain: website, social media, app, design, video aur logo. Aap tasalli karke hi aage barhein — yehi hamara usool hai.",
+      office:
+        "Hamara office Model Town Extension, Lahore mein hai aur pata website par darj hai. Lahore ke clients ke saath saath hum poore Pakistan aur bahir ke clients ke saath online kaam karte hain — meetings WhatsApp aur video call par ho jati hain.",
+      experience:
+        "Hamari team mein developers, designers aur video editors shamil hain aur 9 services ek hi jagah milti hain, is liye aap ko alag alag logon ke peeche nahi bhagna parta. Hamara tareeqa saada hai: pehle zaroorat samajhna, phir preview dikhana, aap ki manzoori, aur milestones mein kaam mukammal karna.",
+      why_us:
+        "Arxolon is liye ke yahan 9 services ek hi chhat ke neeche milti hain — website, social media, design, video aur logo — aap ko alag alag logon ke peeche nahi bhagna parta. Hamara tareeqa saada aur saaf hai: pehle zaroorat samajhte hain, preview dikhate hain, aap ki manzoori lete hain aur milestones mein kaam mukammal karte hain. Lahore ki asal agency hone ki wajah se rabta asaan aur jawab jaldi milta hai.",
+      comparison:
+        "Comparison karna aap ka haq hai, zaroor karein. Bas sirf sasta hona na dekhein: kaam ki quality, waqt par delivery aur hawale ke baad support bhi dekhein. Hamare yahan design, development aur marketing ek hi team karti hai, is liye aap ki website, posts aur logo sab ek hi style mein bante hain. Preview pehle dekh kar phir faisla karein — yehi sab se acha comparison hai.",
+      anger:
+        "Mujhe afsos hai ke aap ko pareshani hui, aap ka gussa bilkul samajh aata hai. Bataein masla kya hua — main yahin use hal karne ki poori koshish karoon gi. Hum apne har customer ki izzat karte hain aur ghalti ho to use durust karna hamari zimmedari hai.",
+      hesitation:
+        "Bilkul, aaram se soch kar faisla karein, koi jaldi nahi. Bas itna yaad rakhein ke achi website aur regular social media se customer ka bharosa barhta hai, aur jitni der hoti hai utne customers competitors ke paas jate hain. Jab tayyar hon, hum yahin hain — aur shuruaat preview dekh kar hi hogi.",
+      previous_bad:
+        "Ye sun kar afsos hua, aisa tajurba kisi ke saath nahi hona chahiye. Isi liye hamara tareeqa alag hai: kaam milestones mein hota hai, preview pehle dikhaya jata hai, har step par aap ki manzoori li jati hai aur sharaait tehreeri tor par wazeh hoti hain. Aap ko andhere mein rakh kar paisay lena hamara tareeqa nahi hai.",
+      discount:
+        "Price ke muamle mein hum saaf baat karte hain, chhupe hue charges nahi hote. Aap ko jo milta hai woh sirf website ya design file nahi — mukammal rehnumai, preview, revisions aur hawale ke baad support bhi shamil hota hai. WhatsApp par apni zaroorat bataein, hum aap ke budget ke hisaab se behtareen hal tajweez karein ge, saaf final quote ke saath.",
+      results:
+        "Result ki fikar durust hai. Hum jhoote waade nahi karte, albatta durust setup zaroor dete hain: fast aur mobile-friendly website, Google ke liye basic setup, WhatsApp button taake customer seedha rabta kare, aur regular social posts. Yehi cheezein mil kar enquiries barhati hain, aur hum har step par aap ko progress batate rehte hain.",
+      hidden:
+        "Koi chhupa hua charge nahi hota. Jo kaam tay hota hai, usi ki price aur sharaait shuru se pehle wazeh kar di jati hain. Agar baad mein aap khud koi izafi cheez mangein to pehle aap ko bata kar aur manzoori le kar hi aage barha jata hai.",
+      ownership:
+        "Ji, kaam aap ki malkiyat hota hai. Logo ki asal files, website ka content aur design aap ke hawale kiya jata hai. Domain aur hosting ke muamle mein bhi hum rehnumai karte hain taake aap kisi ke mohtaj na rahein.",
+      contract:
+        "Ji, kaam shuru karne se pehle scope, time, milestones aur payment ki sharaait tehreeri tor par wazeh kar di jati hain taake dono taraf koi ghalat fehmi na ho. Yehi saaf tareeqa bharosa banata hai.",
+      human:
+        "Bilkul, aap hamari team se seedha baat kar sakte hain. Neeche WhatsApp button dabayein, wahan aap ko asal team se jawab milega. Tab tak jo poochna hai, main yahin rehnumai kar deti hoon.",
       thanks:
         "Bohat shukriya! Agar aur kuch poochna ho to yahin likh dein, ya seedha WhatsApp par baat kar lein — hum khushi se guide karein ge.",
       fallback:
-        "Samajh gayi. Is baare mein behtar jawab ke liye aap WhatsApp par humari team se seedha baat kar lein, ya neeche diye buttons mein se koi chun lein — services, price, time ya contact. Main yahin hoon madad ke liye.",
+        "Samajh gayi. Zara tafseel se bataein ke aap ko website, social media, logo, video ya kisi aur cheez ke baare mein janna hai — main yahin aap ko mukammal rehnumai doon gi.",
     },
   },
 };
@@ -527,6 +778,58 @@ function detect(raw) {
         return new RegExp(`\\b${kw}\\b`).test(q);
       return q.includes(kw);
     });
+
+  if (has("gussa", "naraz", "shikayat", "complaint", "angry", "worst", "bekar", "bekaar", "kharab service", "غصہ", "ناراض", "شکایت", "بیکار"))
+    return { key: "anger" };
+  if (has("pehle dhoka", "pehle agency", "pehle wala", "bura tajurba", "bad experience", "cheated before", "پہلے دھوکا", "برا تجربہ"))
+    return { key: "previous_bad", link: { to: "/about", labelKey: "about" } };
+  if (has("why choose", "why you", "kyun choose", "kyun aap", "aap hi kyun", "why arxolon", "کیوں آپ", "آپ ہی کیوں"))
+    return { key: "why_us", link: { to: "/about", labelKey: "about" } };
+  if (has("comparison", "compare", "comparing", "cheaper", "dusri agency", "doosri agency", "freelancer", "sasta wala", "sasti agency", "competitor", "موازنہ", "دوسری ایجنسی"))
+    return { key: "comparison" };
+  if (has("hidden charge", "hidden charges", "chhupa charge", "chhupe charges", "extra charge", "چھپا چارج", "اضافی چارج"))
+    return { key: "hidden" };
+  if (has("discount", "mehnga hai", "bohat mehnga", "sasta karo", "kam karo", "رعایت", "مہنگا ہے", "سستا کرو"))
+    return { key: "discount" };
+  if (has("ownership", "malkiyat", "meri hogi", "mera hoga", "domain kis", "hosting kis", "files milein", "files milengi", "ملکیت", "میری ہوگی", "فائلیں ملیں"))
+    return { key: "ownership" };
+  if (has("contract", "agreement", "likha hua", "tehreeri", "معاہدہ", "تحریری"))
+    return { key: "contract" };
+  if (has("result milega", "results", "sales ayegi", "sale ayegi", "customer ayega", "customers ayenge", "faida hoga", "نتیجہ ملے گا", "فائدہ ہوگا", "گاہک آئے گا"))
+    return { key: "results" };
+  if (has("soch kar", "soch ke", "baad mein bata", "baad main bata", "family se", "ghar walon se", "mashwara kar", "think about it", "سوچ کر", "بعد میں بتاؤں", "مشورہ"))
+    return { key: "hesitation" };
+  if (has("insaan se baat", "insan se baat", "human", "owner se baat", "team se baat", "real person", "انسان سے بات", "ٹیم سے بات"))
+    return { key: "human" };
+
+  // Trust / concern topics first: the agent deals with these itself, in the
+  // customer's own language, instead of pushing every question to contact.
+  if (has("scam", "fraud", "dhoka", "dhokha", "fraud hai", "loot", "paisa kha", "paisa le kar", "bhag jao", "bhag jayenge", "fake agency", "دھوکا", "فراڈ", "پیسے کھا"))
+    return { key: "scam", link: { to: "/about", labelKey: "about" } };
+  if (has("refund", "paisa wapas", "paise wapas", "money back", "wapas milega", "واپسی", "پیسے واپس", "رقم واپس"))
+    return { key: "refund" };
+  if (has("advance", "advance payment", "pehle paisa", "pehle payment", "advance dena", "ایڈوانس", "پہلے ادائیگی"))
+    return { key: "advance" };
+  if (has("guarantee", "garantee", "warranty", "guaranteed", "ضمانت", "گارنٹی", "وارنٹی"))
+    return { key: "guarantee" };
+  if (has("trust", "bharosa", "aitbaar", "aitbar", "yakeen kaise", "yaqeen kaise", "trusted", "reliable", "اعتماد", "بھروسا", "یقین کیسے", "قابل اعتماد"))
+    return { key: "trust", link: { to: "/about", labelKey: "about" } };
+  if (has("real agency", "asli agency", "real hai", "asli hai", "sach mein hai", "agency hai ya", "real ho", "اصل ایجنسی", "اصلی ہے", "سچ میں"))
+    return { key: "real", link: { to: "/about", labelKey: "about" } };
+  if (has("proof", "saboot", "sabot", "evidence", "ثبوت"))
+    return { key: "proof", link: { to: "/about", labelKey: "about" } };
+  if (has("experience", "tajurba", "tajruba", "kab se hai", "kab se ho", "kitne saal", "kitna experience", "since when", "how long have you", "تجربہ", "کب سے", "کتنے سال"))
+    return { key: "experience", link: { to: "/about", labelKey: "about" } };
+  if (has("office kahan", "office kaha", "daftar kahan", "your office", "office hai", "دفتر کہاں", "آفس کہاں"))
+    return { key: "office" };
+  if (has("late delivery", "delivery late", "der ho", "deri ho", "late ho jayega", "waqt par milega", "time par milega", "on time", "دیر ہو", "وقت پر ملے گا"))
+    return { key: "late" };
+  if (has("quality", "quality kaisi", "kaam kaisa hoga", "acha kaam", "معیار", "کوالٹی"))
+    return { key: "quality" };
+  if (has("revision", "revisions", "tabdeeli ho", "change ho sakta", "changes", "pasand na aaya", "pasand na aya", "تبدیلی", "پسند نہ آیا"))
+    return { key: "revision" };
+  if (has("support milegi", "support milega", "after delivery", "baad mein support", "baad main madad", "maintenance", "سپورٹ", "بعد میں مدد"))
+    return { key: "support" };
 
   if (
     has(
@@ -687,7 +990,7 @@ function answer(raw, lang, options = {}) {
     text: s.answers[d.key],
     spoken,
     link: d.link ? { to: d.link.to, label: s.linkLabels[d.link.labelKey] } : undefined,
-    wa: d.key === "greeting" ? undefined : waLink(topic),
+    wa: ["price", "discount", "contact", "start", "human"].includes(d.key) ? waLink(topic) : undefined,
   };
 }
 
@@ -709,6 +1012,17 @@ export default function Chatbot() {
   useEffect(() => {
     langRef.current = lang;
   }, [lang]);
+
+  // Preload the voice list so the best natural female voice is ready
+  // before the first call starts (voices load async on mobile Chrome).
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const load = () => window.speechSynthesis.getVoices();
+    load();
+    window.speechSynthesis.addEventListener?.("voiceschanged", load);
+    return () =>
+      window.speechSynthesis.removeEventListener?.("voiceschanged", load);
+  }, []);
 
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
@@ -838,8 +1152,11 @@ export default function Chatbot() {
       utterancesRef.current = chunks.map((chunk, i) => {
         const utter = new SpeechSynthesisUtterance(chunk);
         utter.lang = useLocale;
-        utter.rate = 1.0; // natural pace; short answers keep it clear
-        utter.pitch = 1.05; // natural female-agent feel
+        // Soft, clear, unhurried pace (Hope-like): slightly slower than
+        // default with a gentle pitch, never shrill or robotic.
+        utter.rate = speakLang === "ur" ? 0.94 : 0.96;
+        utter.pitch = 1.08;
+        utter.volume = 1;
         // Only set a voice that matches the locale; a mismatched voice is
         // silently dropped by mobile Chrome.
         if (useVoice && useVoice.lang && useVoice.lang.toLowerCase().startsWith(useLocale.slice(0, 2)))

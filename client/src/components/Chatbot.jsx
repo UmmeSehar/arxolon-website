@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { Bot, X, Send, MessageCircle, Phone, PhoneOff } from "lucide-react";
 
 // Arxolon Technologies — free smart FAQ chatbot (no paid API, all in code)
-// Select Language: English (default), Roman Urdu, Spanish, Arabic, Turkish, French, German.
+// Select Language: English (default) + 19 more world languages (20 total).
+// Voice answers in every language; auto-detect switches without selection.
 // Keyword matching understands English + Roman Urdu in every language.
 // Price rule: never quote a price — always direct to WhatsApp contact.
 
@@ -17,6 +18,19 @@ const LANGS = [
   { id: "tr", label: "Türkçe" },
   { id: "fr", label: "Français" },
   { id: "de", label: "Deutsch" },
+  { id: "hi", label: "हिन्दी" },
+  { id: "bn", label: "বাংলা" },
+  { id: "pt", label: "Português" },
+  { id: "it", label: "Italiano" },
+  { id: "nl", label: "Nederlands" },
+  { id: "ru", label: "Русский" },
+  { id: "zh", label: "中文" },
+  { id: "ja", label: "日本語" },
+  { id: "ko", label: "한국어" },
+  { id: "id", label: "Bahasa Indonesia" },
+  { id: "ms", label: "Bahasa Melayu" },
+  { id: "fa", label: "فارسی" },
+  { id: "ps", label: "پښتو" },
 ];
 
 // Voice call mode: free browser speech recognition + speech synthesis (no paid API).
@@ -28,6 +42,19 @@ const VOICE_LOCALE = {
   tr: "tr-TR",
   fr: "fr-FR",
   de: "de-DE",
+  hi: "hi-IN",
+  bn: "bn-BD",
+  pt: "pt-BR",
+  it: "it-IT",
+  nl: "nl-NL",
+  ru: "ru-RU",
+  zh: "zh-CN",
+  ja: "ja-JP",
+  ko: "ko-KR",
+  id: "id-ID",
+  ms: "ms-MY",
+  fa: "fa-IR",
+  ps: "ps-AF",
 };
 
 const CALL_STR = {
@@ -101,6 +128,19 @@ const CALL_STR = {
     denied:
       "Der Mikrofonzugriff wurde blockiert. Bitte erlauben Sie das Mikrofon oder schreiben Sie Ihre Frage unten.",
   },
+  hi: { call:"वॉइस कॉल", endCall:"कॉल खत्म करें", listening:"सुन रही हूँ… बोलिए", speaking:"बोल रही हूँ… बीच में बोल सकते हैं", unsupported:"इस ब्राउज़र में वॉइस कॉल सपोर्ट नहीं है। Chrome इस्तेमाल करें या नीचे सवाल लिखें।", denied:"माइक्रोफ़ोन की अनुमति ब्लॉक हो गई है। माइक्रोफ़ोन allow करें या नीचे सवाल लिखें।" },
+  bn: { call:"ভয়েস কল", endCall:"কল শেষ করুন", listening:"শুনছি… বলুন", speaking:"বলছি… মাঝখানে বলতে পারেন", unsupported:"এই ব্রাউজারে ভয়েস কল সাপোর্ট নেই। Chrome ব্যবহার করুন বা নিচে প্রশ্ন লিখুন।", denied:"মাইক্রোফোনের অনুমতি ব্লক হয়ে গেছে। মাইক্রোফোন allow করুন বা নিচে প্রশ্ন লিখুন।" },
+  pt: { call:"Chamada de voz", endCall:"Encerrar chamada", listening:"Ouvindo… fale agora", speaking:"Falando… fale para interromper", unsupported:"A chamada de voz não é compatível com este navegador. Use o Chrome ou escreva sua pergunta abaixo.", denied:"O acesso ao microfone foi bloqueado. Permita o microfone ou escreva sua pergunta abaixo." },
+  it: { call:"Chiamata vocale", endCall:"Termina chiamata", listening:"In ascolto… parla ora", speaking:"Sto parlando… parla per interrompere", unsupported:"La chiamata vocale non è supportata in questo browser. Usa Chrome o scrivi la tua domanda qui sotto.", denied:"L'accesso al microfono è stato bloccato. Consenti il microfono o scrivi la tua domanda qui sotto." },
+  nl: { call:"Spraakgesprek", endCall:"Gesprek beëindigen", listening:"Ik luister… spreek nu", speaking:"Ik spreek… spreek om te onderbreken", unsupported:"Spraakgesprekken worden niet ondersteund in deze browser. Gebruik Chrome of typ je vraag hieronder.", denied:"Toegang tot de microfoon is geblokkeerd. Sta de microfoon toe of typ je vraag hieronder." },
+  ru: { call:"Голосовой звонок", endCall:"Завершить звонок", listening:"Слушаю… говорите", speaking:"Говорю… говорите, чтобы прервать", unsupported:"Голосовой звонок не поддерживается в этом браузере. Используйте Chrome или напишите вопрос ниже.", denied:"Доступ к микрофону заблокирован. Разрешите микрофон или напишите вопрос ниже." },
+  zh: { call:"语音通话", endCall:"结束通话", listening:"正在听…请说话", speaking:"正在说…说话即可打断", unsupported:"此浏览器不支持语音通话。请使用 Chrome，或在下方输入您的问题。", denied:"麦克风访问被阻止。请允许麦克风，或在下方输入您的问题。" },
+  ja: { call:"音声通話", endCall:"通話を終了", listening:"聞いています…話してください", speaking:"話しています…話せば中断できます", unsupported:"このブラウザでは音声通話に対応していません。Chrome を使うか、下に質問を入力してください。", denied:"マイクへのアクセスがブロックされました。マイクを許可するか、下に質問を入力してください。" },
+  ko: { call:"음성 통화", endCall:"통화 종료", listening:"듣고 있어요… 말씀하세요", speaking:"말하고 있어요… 말씀하시면 중단됩니다", unsupported:"이 브라우저에서는 음성 통화가 지원되지 않습니다. Chrome을 사용하거나 아래에 질문을 입력하세요.", denied:"마이크 접근이 차단되었습니다. 마이크를 허용하거나 아래에 질문을 입력하세요." },
+  id: { call:"Panggilan suara", endCall:"Akhiri panggilan", listening:"Mendengarkan… silakan bicara", speaking:"Sedang bicara… bicara untuk menyela", unsupported:"Panggilan suara tidak didukung di browser ini. Gunakan Chrome atau ketik pertanyaan Anda di bawah.", denied:"Akses mikrofon diblokir. Izinkan mikrofon atau ketik pertanyaan Anda di bawah." },
+  ms: { call:"Panggilan suara", endCall:"Tamatkan panggilan", listening:"Mendengar… sila bercakap", speaking:"Sedang bercakap… bercakap untuk menyampuk", unsupported:"Panggilan suara tidak disokong dalam pelayar ini. Gunakan Chrome atau taip soalan anda di bawah.", denied:"Akses mikrofon disekat. Benarkan mikrofon atau taip soalan anda di bawah." },
+  fa: { call:"تماس صوتی", endCall:"پایان تماس", listening:"گوش می‌دهم… صحبت کنید", speaking:"صحبت می‌کنم… برای قطع کردن صحبت کنید", unsupported:"تماس صوتی در این مرورگر پشتیبانی نمی‌شود. از Chrome استفاده کنید یا پرسش خود را پایین بنویسید.", denied:"دسترسی به میکروفون مسدود شده است. میکروفون را اجازه دهید یا پرسش خود را پایین بنویسید." },
+  ps: { call:"غږیز زنګ", endCall:"زنګ پای ته ورسوئ", listening:"اورم… خبرې وکړئ", speaking:"خبرې کوم… د پرې کولو لپاره خبرې وکړئ", unsupported:"په دې براوزر کې غږیز زنګ نه ملاتړ کېږي. Chrome وکاروئ یا لاندې خپله پوښتنه ولیکئ.", denied:"مایکروفون ته لاسرسی بند شوی دی. مایکروفون اجازه ورکړئ یا لاندې پوښتنه ولیکئ." },
 };
 
 
@@ -158,6 +198,19 @@ const LANG_CONFIRM = {
   tr: "Tabii! Artık Türkçe konuşacağım. Size nasıl yardımcı olabilirim?",
   fr: "Bien sûr ! Je vais parler en français maintenant. Comment puis-je vous aider ?",
   de: "Natürlich! Ich spreche jetzt Deutsch. Wie kann ich Ihnen helfen?",
+  hi: "ठीक है! अब मैं आपसे हिन्दी में बात करूँगी। बताइए, मैं आपकी क्या मदद कर सकती हूँ?",
+  bn: "ঠিক আছে! এখন আমি আপনার সঙ্গে বাংলায় কথা বলব। বলুন, আমি কীভাবে সাহায্য করতে পারি?",
+  pt: "Claro! Agora vou falar em português. Como posso ajudar você?",
+  it: "Certo! Ora parlerò in italiano. Come posso aiutarti?",
+  nl: "Natuurlijk! Ik spreek nu Nederlands. Hoe kan ik je helpen?",
+  ru: "Конечно! Теперь я буду говорить по-русски. Чем могу помочь?",
+  zh: "好的！我现在用中文和您说话。我能帮您什么？",
+  ja: "かしこまりました！これからは日本語で話します。どのようにお手伝いできますか？",
+  ko: "네! 이제 한국어로 말씀드리겠습니다. 무엇을 도와드릴까요?",
+  id: "Tentu! Sekarang saya akan berbicara dalam Bahasa Indonesia. Bagaimana saya bisa membantu?",
+  ms: "Sudah tentu! Sekarang saya akan bercakap dalam Bahasa Melayu. Bagaimana saya boleh membantu?",
+  fa: "حتماً! حالا به فارسی صحبت می‌کنم. چطور می‌توانم کمک کنم؟",
+  ps: "ښه ده! اوس به زه په پښتو خبرې وکړم. څنګه مرسته کولای شم؟",
 };
 
 // Auto language switch: "Urdu mein baat karo", "speak in Urdu", "reply in
@@ -170,6 +223,19 @@ const LANG_NAMES = [
   ["tr", ["turkish", "türkçe", "turkce", "turco", "türkisch", "turc"]],
   ["fr", ["french", "français", "francais", "französisch", "francés", "frances", "fransızca"]],
   ["de", ["german", "deutsch", "alemán", "aleman", "almanca", "allemand"]],
+  ["hi", ["hindi", "हिन्दी", "हिंदी"]],
+  ["bn", ["bengali", "bangla", "বাংলা"]],
+  ["pt", ["portuguese", "português", "portugues"]],
+  ["it", ["italian", "italiano"]],
+  ["nl", ["dutch", "nederlands"]],
+  ["ru", ["russian", "русский", "russisch"]],
+  ["zh", ["chinese", "中文", "mandarin"]],
+  ["ja", ["japanese", "日本語"]],
+  ["ko", ["korean", "한국어"]],
+  ["id", ["indonesian", "bahasa indonesia"]],
+  ["ms", ["malay", "bahasa melayu"]],
+  ["fa", ["persian", "farsi", "فارسی"]],
+  ["ps", ["pashto", "پښتو"]],
 ];
 const LANG_INTENT = [
   "speak", "talk", "reply", "answer", "switch", "change", "chat",
@@ -179,7 +245,7 @@ const LANG_INTENT = [
   "habla", "hablar", "responde", "idioma",
   "parle", "parler", "réponds", "reponds", "langue",
   "sprich", "sprechen", "antworte", "sprache",
-  "تحدث", "تكلم", "لغة", "باللغة",
+  "تحدث", "تكلم", "لغة", "باللغة", "बात", "बोलो", "ভাষা", "বলুন", "fala", "falar", "idioma", "parla", "parlare", "lingua", "spreek", "taal", "говори", "язык", "说", "语言", "話して", "言語", "말해", "언어", "bicara", "bahasa", "bercakap", "صحبت", "زبان", "خبرې", "ژبه",
 ];
 function detectLangSwitch(raw) {
   const q = raw.toLowerCase().trim();
@@ -206,6 +272,19 @@ const LANG_SIGNALS = {
   tr: [["merhaba", 5], ["nasılsın", 5], ["nasilsin", 5], ["istiyorum", 3], ["fiyat", 3], ["ne kadar", 3], ["hizmet", 3], ["teşekkür", 3], ["tesekkur", 3], ["lütfen", 3], ["lutfen", 3], ["numara", 3], ["söyle", 3], ["web sitesi", 3]],
   fr: [["bonjour", 5], ["comment allez", 5], ["je voudrais", 4], ["s'il vous plaît", 4], ["je veux", 3], ["combien", 3], ["prix", 3], ["merci", 3], ["numéro", 3], ["site web", 3], ["services", 2], ["numero", 2]],
   de: [["wie geht", 5], ["guten tag", 5], ["ich möchte", 4], ["ich moechte", 4], ["wie viel", 3], ["preis", 3], ["danke", 3], ["nummer", 3], ["leistungen", 3], ["hallo", 3], ["bitte", 2], ["website", 1]],
+  hi: [["namaste", 5], ["kaise hain", 4], ["mujhe chahiye", 3], ["kitna hoga", 3], ["dhanyavaad", 4], ["shukriya", 2], ["website banwani", 3]],
+  bn: [["kemon achen", 5], ["ami chai", 3], ["koto hobe", 3], ["dhonnobad", 4], ["website banate", 3]],
+  pt: [["olá", 4], ["ola", 3], ["como você está", 5], ["quero", 3], ["preciso", 3], ["quanto custa", 4], ["preço", 3], ["obrigado", 3], ["obrigada", 3], ["serviços", 3], ["número", 2]],
+  it: [["ciao", 4], ["come stai", 5], ["vorrei", 3], ["voglio", 3], ["quanto costa", 4], ["prezzo", 3], ["grazie", 3], ["servizi", 3], ["numero", 2]],
+  nl: [["hallo", 3], ["hoe gaat het", 5], ["ik wil", 3], ["wat kost", 4], ["prijs", 3], ["dank je", 3], ["diensten", 3], ["nummer", 2]],
+  ru: [["privet", 5], ["kak dela", 4], ["ya khochu", 3], ["skolko stoit", 4], ["tsena", 3], ["spasibo", 4], ["uslugi", 3], ["nomer", 2]],
+  zh: [["ni hao", 5], ["wo xiang", 3], ["duo shao qian", 4], ["xie xie", 4], ["fuwu", 3]],
+  ja: [["konnichiwa", 5], ["arigatou", 4], ["arigato", 4], ["ikura", 3], ["hoshii", 3]],
+  ko: [["annyeong", 5], ["annyeonghaseyo", 5], ["gamsahamnida", 4], ["eolma", 3], ["wonhaeyo", 3]],
+  id: [["halo", 3], ["apa kabar", 5], ["saya ingin", 3], ["saya mau", 3], ["berapa harga", 4], ["terima kasih", 4], ["layanan", 3], ["nomor", 2]],
+  ms: [["apa khabar", 5], ["saya ingin", 3], ["saya mahu", 3], ["berapa harga", 4], ["terima kasih", 4], ["perkhidmatan", 3], ["nombor", 2]],
+  fa: [["salam", 3], ["chetori", 4], ["mikham", 3], ["gheymat", 3], ["mamnun", 4], ["khadamat", 3]],
+  ps: [["salam", 2], ["tsanga ye", 5], ["ghwaram", 3], ["manana", 4], ["khedmatuna", 3]],
 };
 const ARABIC_WORDS = ["مرحبا", "كيف حالك", "كيف", "شكرا", "أهلا", "اهلا", "هل", "أريد", "اريد", "عندكم", "خدماتكم", "خدمات", "رقم", "سعر", "موقع", "ما هي", "صباح الخير", "مساء الخير"];
 const URDU_SCRIPT_WORDS = ["آپ", "کیسے", "ہیں", "مجھے", "چاہیے", "بتائیں", "کتنا", "کتنی", "میرا", "میری", "ہماری", "نمبر", "شکریہ", "ویب سائٹ", "بنانی", "کرنا", "ہے", "ہو"];
@@ -213,10 +292,22 @@ const URDU_SCRIPT_WORDS = ["آپ", "کیسے", "ہیں", "مجھے", "چاہیے
 function detectSpokenLanguage(raw, currentLang) {
   const text = (raw || "").trim();
   if (!text) return null;
+  // Script detection first: each script maps straight to its language.
+  if (/[\u3040-\u30FF]/.test(text)) return "ja"; // Hiragana/Katakana
+  if (/[\uAC00-\uD7AF]/.test(text)) return "ko"; // Hangul
+  if (/[\u4E00-\u9FFF]/.test(text)) return "zh"; // Han
+  if (/[\u0900-\u097F]/.test(text)) return "hi"; // Devanagari
+  if (/[\u0980-\u09FF]/.test(text)) return "bn"; // Bengali
+  if (/[\u0400-\u04FF]/.test(text)) return "ru"; // Cyrillic
+  // Pashto-specific letters, then Persian, then Urdu, then Arabic.
+  if (/[ښږړڼېۍ]/.test(text)) return "ps";
+  if (/[گچپژ]/.test(text) && /(می|نمی|است|شما|من|چه|قیمت|خدمات)/.test(text)) return "fa";
   // Urdu-specific letters only exist in Urdu, never in Arabic.
   if (/[ےھٹڈڑچپگں]/.test(text)) return "ur";
   const arabicChars = (text.match(/[\u0600-\u06FF]/g) || []).length;
   if (arabicChars >= 2) {
+    if (/(سلام|قیمت|خدمات|وب‌سایت|می‌خواهم|چطور|ممنون)/.test(text) && /[گچپژ]/.test(text)) return "fa";
+    if (/(سلام|بیه|خدمتونه|څنګه|مننه|غواړم)/.test(text) && /[ښږړڼېۍ]/.test(text)) return "ps";
     const norm = normalizeText(text);
     const arScore = ARABIC_WORDS.filter((w) => norm.includes(normalizeText(w))).length;
     const urScore = URDU_SCRIPT_WORDS.filter((w) => norm.includes(normalizeText(w))).length;
@@ -226,7 +317,7 @@ function detectSpokenLanguage(raw, currentLang) {
     return "ar";
   }
   const q = normalizeText(text);
-  const tokens = new Set(q.split(/[^a-zà-ÿğışçöüñ]+/i).filter(Boolean));
+  const tokens = new Set(q.split(/[^a-zà-ÿğışçöüñãõâêôçàèé]+/i).filter(Boolean));
   const scores = {};
   for (const [id, signals] of Object.entries(LANG_SIGNALS)) {
     let score = 0;
@@ -239,6 +330,8 @@ function detectSpokenLanguage(raw, currentLang) {
   if (/[ñ¿¡]/.test(text)) scores.es += 3;
   if (/[şğışİ]/.test(text)) scores.tr += 3;
   if (/[äöüß]/.test(text)) scores.de += 2;
+  if (/[ãõ]/.test(text)) scores.pt += 3;
+  if (/[àèéìòù]/.test(text) && scores.it) scores.it += 1;
   const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   const [bestId, bestScore] = ranked[0];
   if (bestScore < 3) return null;
@@ -259,6 +352,7 @@ const STOP_PHRASES = [
   "sessiz ol", "bekle", "sus", "dur",
   "چپ کرو", "چپ کریں", "خاموش", "رک جاؤ", "رکو", "بس کرو",
   "اسكت", "اصمت", "توقف", "انتظر", "لحظة",
+  "चुप करो", "रुको", "ठहरो", "থামুন", "চুপ করুন", "espera aí", "silêncio", "fermati", "aspetta", "silenzio", "stop even", "wacht", "stil", "стоп", "подожди", "тихо", "停", "等一下", "安静", "待って", "止めて", "잠깐", "멈춰", "조용히", "tunggu", "diam", "berhenti", "tunggu dulu", "diamlah", "صبر کن", "ساکت", "ودرېږه", "چوپ شه",
 ];
 function detectStop(raw) {
   let q = normalizeText(raw || "");
@@ -291,6 +385,19 @@ const STOP_ACK = {
   tr: "Tamam, dinliyorum. Buyurun.",
   fr: "D'accord, je vous écoute. Allez-y.",
   de: "Gut, ich höre zu. Bitte sprechen Sie.",
+  hi: "ठीक है, मैं सुन रही हूँ। बताइए।",
+  bn: "ঠিক আছে, আমি শুনছি। বলুন।",
+  pt: "Tudo bem, estou ouvindo. Pode falar.",
+  it: "Va bene, ti ascolto. Dimmi pure.",
+  nl: "Goed, ik luister. Zeg het maar.",
+  ru: "Хорошо, я слушаю. Говорите.",
+  zh: "好的，我在听。请说。",
+  ja: "はい、聞いています。どうぞ。",
+  ko: "네, 듣고 있습니다. 말씀하세요.",
+  id: "Baik, saya mendengarkan. Silakan.",
+  ms: "Baik, saya mendengar. Silakan.",
+  fa: "باشه، گوش می‌دهم. بفرمایید.",
+  ps: "ښه ده، زه اورم. ووایاست.",
 };
 const STOP_ACK_TEXT = {
   ...STOP_ACK,
@@ -304,6 +411,19 @@ const FOLLOW_UP = {
   tr: "Başka bir şey öğrenmek ister misiniz?",
   fr: "Souhaitez-vous savoir autre chose ?",
   de: "Möchten Sie noch etwas wissen?",
+  hi: "और कुछ जानना चाहेंगे?",
+  bn: "আর কিছু জানতে চান?",
+  pt: "Quer saber mais alguma coisa?",
+  it: "Vuoi sapere altro?",
+  nl: "Wil je nog iets weten?",
+  ru: "Хотите узнать что-нибудь ещё?",
+  zh: "还想了解其他信息吗？",
+  ja: "他に知りたいことはありますか？",
+  ko: "더 알고 싶은 것이 있으신가요?",
+  id: "Ada lagi yang ingin Anda ketahui?",
+  ms: "Ada lagi yang ingin anda tahu?",
+  fa: "چیز دیگری می‌خواهید بدانید؟",
+  ps: "بل څه پوهېدل غواړئ؟",
 };
 
 // Short, natural call answers: one or two sentences, never a paragraph.
@@ -456,6 +576,279 @@ const SHORT_ANSWERS = {
     thanks: "Gern geschehen!",
     fallback: "Verstanden. Für eine ausführliche Antwort schreiben Sie unserem Team auf WhatsApp.",
   },
+  hi: {
+    welcome: "हाय! मैं Arxolon की असिस्टेंट हूँ। वेबसाइट, सोशल मीडिया, लोगो या वीडियो — क्या जानना चाहेंगे?",
+    greeting: "हाय! बताइए, मैं आपकी क्या मदद कर सकती हूँ?",
+    price: "कीमत प्रोजेक्ट देखकर बताई जाती है। WhatsApp पर अपनी ज़रूरत भेजिए, हम साफ़ और अंतिम कीमत बता देंगे।",
+    time: "आम वेबसाइट एक से तीन हफ़्तों में तैयार हो जाती है। लोगो का काम कुछ दिनों में हो जाता है।",
+    portfolio: "हमारा काम होमपेज के Creative Showcase में देखा जा सकता है।",
+    contact: "हमारा नंबर है: +92 324 1282633। इसी पर WhatsApp भी है।",
+    location: "हम Model Town, Lahore में हैं और पूरे Pakistan के साथ ऑनलाइन काम करते हैं।",
+    seo: "हर वेबसाइट के साथ बेसिक SEO लगाते हैं ताकि Google आपके पेज ढूँढ सके।",
+    website: "हम तेज़ और मोबाइल-फ्रेंडली वेबसाइट बनाते हैं, WhatsApp बटन के साथ।",
+    app: "हम Android और iOS दोनों के ऐप बनाते हैं।",
+    logo: "हम असली लोगो बनाते हैं और प्रिंट-रेडी फ़ाइलें देते हैं जो आपकी होती हैं।",
+    video: "हम Reels, TikTok, विज्ञापन और YouTube वीडियो एडिट करते हैं।",
+    ecommerce: "हम Shopify या WooCommerce पर ऑनलाइन स्टोर बनाते हैं, Cash on Delivery के साथ।",
+    social: "हम सोशल मीडिया अकाउंट संभालते हैं और विज्ञापन चलाते हैं जो WhatsApp पर पूछताछ लाएँ।",
+    graphic: "हम पोस्ट, फ्लायर, ब्रोशर और पैकेजिंग आपके ब्रांड रंगों में बनाते हैं।",
+    services: "हमारी सेवाएँ हैं: वेबसाइट, सोशल मीडिया, ऐप, डिज़ाइन, वीडियो, ऑनलाइन स्टोर और लोगो। आपको किसकी जानकारी चाहिए?",
+    start: "WhatsApp पर अपनी ज़रूरत भेजिए, हम साफ़ कीमत और समय बता देंगे।",
+    thanks: "बहुत धन्यवाद!",
+    fallback: "समझ गई। विस्तार से जवाब के लिए WhatsApp पर हमारी टीम से बात कीजिए।",
+  },
+  bn: {
+    welcome: "হাই! আমি Arxolon-এর অ্যাসিস্ট্যান্ট। ওয়েবসাইট, সোশ্যাল মিডিয়া, লোগো নাকি ভিডিও — কী জানতে চান?",
+    greeting: "হাই! বলুন, আমি কীভাবে সাহায্য করতে পারি?",
+    price: "দাম প্রজেক্ট দেখে জানানো হয়। WhatsApp-এ আপনার প্রয়োজন পাঠান, আমরা পরিষ্কার ও চূড়ান্ত দাম জানিয়ে দেব।",
+    time: "সাধারণ ওয়েবসাইট এক থেকে তিন সপ্তাহে তৈরি হয়ে যায়। লোগোর কাজ কয়েক দিনে হয়ে যায়।",
+    portfolio: "আমাদের কাজ হোমপেজের Creative Showcase-এ দেখা যাবে।",
+    contact: "আমাদের নম্বর: +92 324 1282633। এতেই WhatsApp-ও আছে।",
+    location: "আমরা Model Town, Lahore-এ আছি এবং সারা Pakistan-এর সঙ্গে অনলাইনে কাজ করি।",
+    seo: "প্রতিটি ওয়েবসাইটে বেসিক SEO লাগাই যাতে Google আপনার পেজ খুঁজে পায়।",
+    website: "আমরা দ্রুত ও মোবাইল-ফ্রেন্ডলি ওয়েবসাইট বানাই, WhatsApp বাটনসহ।",
+    app: "আমরা Android ও iOS দুটোরই অ্যাপ বানাই।",
+    logo: "আমরা আসল লোগো বানাই এবং প্রিন্ট-রেডি ফাইল দিই যা আপনারই থাকে।",
+    video: "আমরা Reels, TikTok, বিজ্ঞাপন ও YouTube ভিডিও এডিট করি।",
+    ecommerce: "আমরা Shopify বা WooCommerce-এ অনলাইন স্টোর বানাই, Cash on Delivery সহ।",
+    social: "আমরা সোশ্যাল মিডিয়া অ্যাকাউন্ট সামলাই এবং বিজ্ঞাপন চালাই যা WhatsApp-এ জিজ্ঞাসা আনে।",
+    graphic: "আমরা পোস্ট, ফ্লায়ার, ব্রোশার ও প্যাকেজিং আপনার ব্র্যান্ড রঙে বানাই।",
+    services: "আমাদের সেবা: ওয়েবসাইট, সোশ্যাল মিডিয়া, অ্যাপ, ডিজাইন, ভিডিও, অনলাইন স্টোর ও লোগো। কোনটির তথ্য চান?",
+    start: "WhatsApp-এ আপনার প্রয়োজন পাঠান, আমরা পরিষ্কার দাম ও সময় জানিয়ে দেব।",
+    thanks: "অনেক ধন্যবাদ!",
+    fallback: "বুঝেছি। বিস্তারিত উত্তরের জন্য WhatsApp-এ আমাদের টিমের সঙ্গে কথা বলুন।",
+  },
+  pt: {
+    welcome: "Oi! Sou a assistente da Arxolon. O que você quer saber: site, redes sociais, logotipo ou vídeo?",
+    greeting: "Oi! Como posso ajudar você hoje?",
+    price: "O preço depende do seu projeto. Envie sua necessidade pelo WhatsApp e daremos um orçamento claro e final.",
+    time: "Um site típico leva de uma a três semanas. O logotipo leva alguns dias.",
+    portfolio: "Você pode ver nosso trabalho na vitrine criativa da página inicial.",
+    contact: "Nosso número é +92 324 1282633, também no WhatsApp.",
+    location: "Estamos em Model Town, Lahore, e trabalhamos online em todo o Paquistão e no exterior.",
+    seo: "Configuramos o SEO básico em cada site para o Google encontrar suas páginas.",
+    website: "Criamos sites rápidos e adaptados ao celular, com botão de WhatsApp.",
+    app: "Desenvolvemos aplicativos para Android e iOS.",
+    logo: "Criamos logotipos originais e entregamos arquivos prontos para impressão.",
+    video: "Editamos Reels, TikTok, anúncios e vídeos do YouTube.",
+    ecommerce: "Criamos lojas no Shopify ou WooCommerce com pagamento na entrega.",
+    social: "Gerenciamos redes sociais e anúncios que trazem consultas no WhatsApp.",
+    graphic: "Criamos posts, folhetos, brochuras e embalagens nas cores da sua marca.",
+    services: "Oferecemos sites, redes sociais, aplicativos, design, vídeo, loja online e logotipos. Qual você precisa?",
+    start: "Envie sua necessidade pelo WhatsApp e daremos preço e prazo claros.",
+    thanks: "Muito obrigada!",
+    fallback: "Entendi. Para uma resposta detalhada, fale com nossa equipe no WhatsApp.",
+  },
+  it: {
+    welcome: "Ciao! Sono l'assistente di Arxolon. Cosa vuoi sapere: sito web, social media, logo o video?",
+    greeting: "Ciao! Come posso aiutarti oggi?",
+    price: "Il prezzo dipende dal tuo progetto. Scrivici su WhatsApp con la tua esigenza e ti daremo un preventivo chiaro e finale.",
+    time: "Un sito tipico richiede da una a tre settimane. Il logo richiede pochi giorni.",
+    portfolio: "Puoi vedere i nostri lavori nella vetrina creativa della homepage.",
+    contact: "Il nostro numero è +92 324 1282633, anche su WhatsApp.",
+    location: "Siamo a Model Town, Lahore, e lavoriamo online in tutto il Pakistan e all'estero.",
+    seo: "Impostiamo il SEO di base su ogni sito così Google trova le tue pagine.",
+    website: "Creiamo siti veloci e adatti al cellulare, con pulsante WhatsApp.",
+    app: "Sviluppiamo app per Android e iOS.",
+    logo: "Creiamo loghi originali e consegniamo file pronti per la stampa.",
+    video: "Montiamo Reels, TikTok, annunci e video YouTube.",
+    ecommerce: "Creiamo negozi su Shopify o WooCommerce con pagamento alla consegna.",
+    social: "Gestiamo i social media e annunci che portano richieste su WhatsApp.",
+    graphic: "Creiamo post, volantini, brochure e packaging nei colori del tuo marchio.",
+    services: "Offriamo siti web, social media, app, design, video, negozio online e loghi. Quale ti serve?",
+    start: "Inviaci la tua esigenza su WhatsApp e ti daremo prezzo e tempi chiari.",
+    thanks: "Grazie mille!",
+    fallback: "Capito. Per una risposta dettagliata, scrivi al nostro team su WhatsApp.",
+  },
+  nl: {
+    welcome: "Hoi! Ik ben de assistente van Arxolon. Wat wil je weten: website, social media, logo of video?",
+    greeting: "Hoi! Hoe kan ik je vandaag helpen?",
+    price: "De prijs hangt af van je project. Stuur je wens via WhatsApp en wij geven een duidelijke, definitieve offerte.",
+    time: "Een typische website duurt één tot drie weken. Een logo duurt een paar dagen.",
+    portfolio: "Je kunt ons werk zien in de creatieve etalage op de homepage.",
+    contact: "Ons nummer is +92 324 1282633, ook op WhatsApp.",
+    location: "Wij zijn in Model Town, Lahore, en werken online in heel Pakistan en daarbuiten.",
+    seo: "Wij stellen basis-SEO in op elke website zodat Google je pagina's vindt.",
+    website: "Wij maken snelle, mobielvriendelijke websites met een WhatsApp-knop.",
+    app: "Wij ontwikkelen apps voor Android en iOS.",
+    logo: "Wij ontwerpen originele logo's en leveren drukklare bestanden.",
+    video: "Wij bewerken Reels, TikTok, advertenties en YouTube-video's.",
+    ecommerce: "Wij maken winkels op Shopify of WooCommerce met betalen bij levering.",
+    social: "Wij beheren social media en advertenties die WhatsApp-vragen opleveren.",
+    graphic: "Wij ontwerpen posts, flyers, brochures en verpakkingen in je merkkleuren.",
+    services: "Wij bieden websites, social media, apps, design, video, webshop en logo's. Welke heb je nodig?",
+    start: "Stuur je wens via WhatsApp en wij geven prijs en termijn duidelijk aan.",
+    thanks: "Hartelijk dank!",
+    fallback: "Begrepen. Voor een uitgebreid antwoord kun je ons team op WhatsApp berichten.",
+  },
+  ru: {
+    welcome: "Привет! Я ассистент Arxolon. Что вы хотите узнать: сайт, соцсети, логотип или видео?",
+    greeting: "Привет! Чем могу помочь сегодня?",
+    price: "Цена зависит от вашего проекта. Напишите нам в WhatsApp вашу задачу, и мы дадим чёткую итоговую цену.",
+    time: "Обычный сайт занимает от одной до трёх недель. Логотип — несколько дней.",
+    portfolio: "Наши работы можно посмотреть в творческой витрине на главной странице.",
+    contact: "Наш номер: +92 324 1282633, он же в WhatsApp.",
+    location: "Мы находимся в Model Town, Lahore, и работаем онлайн по всему Пакистану и за рубежом.",
+    seo: "Мы настраиваем базовое SEO на каждом сайте, чтобы Google находил ваши страницы.",
+    website: "Мы создаём быстрые мобильные сайты с кнопкой WhatsApp.",
+    app: "Мы разрабатываем приложения для Android и iOS.",
+    logo: "Мы создаём оригинальные логотипы и передаём файлы, готовые к печати.",
+    video: "Мы монтируем Reels, TikTok, рекламу и видео для YouTube.",
+    ecommerce: "Мы создаём магазины на Shopify или WooCommerce с оплатой при доставке.",
+    social: "Мы ведём соцсети и рекламу, которая приводит запросы в WhatsApp.",
+    graphic: "Мы создаём посты, флаеры, брошюры и упаковку в цветах вашего бренда.",
+    services: "Мы предлагаем сайты, соцсети, приложения, дизайн, видео, онлайн-магазин и логотипы. Что вам нужно?",
+    start: "Отправьте вашу задачу в WhatsApp, и мы чётко назовём цену и сроки.",
+    thanks: "Большое спасибо!",
+    fallback: "Поняла. Для подробного ответа напишите нашей команде в WhatsApp.",
+  },
+  zh: {
+    welcome: "您好！我是 Arxolon 的助手。您想了解网站、社交媒体、标志还是视频？",
+    greeting: "您好！今天我能帮您什么？",
+    price: "价格取决于您的项目。请通过 WhatsApp 发送您的需求，我们会给出清晰的最终报价。",
+    time: "普通网站需要一到三周。标志设计需要几天。",
+    portfolio: "您可以在主页的创意展示中查看我们的作品。",
+    contact: "我们的号码是 +92 324 1282633，WhatsApp 也是这个号码。",
+    location: "我们在 Lahore 的 Model Town，并在线为巴基斯坦各地和海外客户工作。",
+    seo: "我们为每个网站设置基础 SEO，让 Google 能找到您的页面。",
+    website: "我们制作快速、适合手机的网站，带 WhatsApp 按钮。",
+    app: "我们开发 Android 和 iOS 应用。",
+    logo: "我们设计原创标志，并交付可印刷的文件，归您所有。",
+    video: "我们剪辑 Reels、TikTok、广告和 YouTube 视频。",
+    ecommerce: "我们在 Shopify 或 WooCommerce 上建在线商店，支持货到付款。",
+    social: "我们管理社交媒体账户，并投放能带来 WhatsApp 咨询的广告。",
+    graphic: "我们用您的品牌色设计帖子、传单、手册和包装。",
+    services: "我们提供网站、社交媒体、应用、设计、视频、在线商店和标志。您需要哪一项？",
+    start: "通过 WhatsApp 发送您的需求，我们会明确告诉您价格和时间。",
+    thanks: "非常感谢！",
+    fallback: "明白了。如需详细回答，请通过 WhatsApp 联系我们的团队。",
+  },
+  ja: {
+    welcome: "こんにちは！Arxolon のアシスタントです。ウェブサイト、SNS、ロゴ、動画のどれを知りたいですか？",
+    greeting: "こんにちは！今日はどのようにお手伝いできますか？",
+    price: "価格はプロジェクトによります。WhatsApp で要件を送ってください。明確な最終見積もりをお出しします。",
+    time: "通常のウェブサイトは1〜3週間かかります。ロゴは数日です。",
+    portfolio: "私たちの仕事はホームページのクリエイティブショーケースでご覧いただけます。",
+    contact: "私たちの番号は +92 324 1282633 で、WhatsApp も同じです。",
+    location: "私たちは Lahore の Model Town におり、パキスタン全土と海外とオンラインで仕事をしています。",
+    seo: "Google がページを見つけられるよう、各サイトに基本SEOを設定します。",
+    website: "WhatsApp ボタン付きの高速でモバイル対応のウェブサイトを作ります。",
+    app: "Android と iOS 両方のアプリを開発します。",
+    logo: "オリジナルのロゴをデザインし、印刷可能なファイルを納品します。所有権はあなたのものです。",
+    video: "Reels、TikTok、広告、YouTube 動画を編集します。",
+    ecommerce: "Shopify または WooCommerce でオンラインストアを作り、代金引換にも対応します。",
+    social: "SNS アカウントを管理し、WhatsApp の問い合わせにつながる広告を運用します。",
+    graphic: "ブランドカラーで投稿、チラシ、パンフレット、パッケージをデザインします。",
+    services: "ウェブサイト、SNS、アプリ、デザイン、動画、オンラインストア、ロゴを提供しています。どれが必要ですか？",
+    start: "WhatsApp で要件を送ってください。価格と期間を明確にお伝えします。",
+    thanks: "ありがとうございます！",
+    fallback: "承知しました。詳しい回答は WhatsApp でチームにお問い合わせください。",
+  },
+  ko: {
+    welcome: "안녕하세요! Arxolon 어시스턴트입니다. 웹사이트, 소셜 미디어, 로고, 동영상 중 무엇이 궁금하신가요?",
+    greeting: "안녕하세요! 오늘 무엇을 도와드릴까요?",
+    price: "가격은 프로젝트에 따라 다릅니다. WhatsApp으로 요구사항을 보내주시면 명확한 최종 견적을 드리겠습니다.",
+    time: "일반 웹사이트는 1~3주 걸립니다. 로고는 며칠이면 됩니다.",
+    portfolio: "저희 작업은 홈페이지의 크리에이티브 쇼케이스에서 보실 수 있습니다.",
+    contact: "저희 번호는 +92 324 1282633이며 WhatsApp도 같습니다.",
+    location: "저희는 Lahore의 Model Town에 있으며 파키스탄 전역과 해외와 온라인으로 일합니다.",
+    seo: "Google이 페이지를 찾을 수 있도록 모든 사이트에 기본 SEO를 설정합니다.",
+    website: "WhatsApp 버튼이 있는 빠르고 모바일 친화적인 웹사이트를 만듭니다.",
+    app: "Android와 iOS 앱을 모두 개발합니다.",
+    logo: "독창적인 로고를 디자인하고 인쇄 가능한 파일을 드리며 소유권은 고객님 것입니다.",
+    video: "Reels, TikTok, 광고, YouTube 동영상을 편집합니다.",
+    ecommerce: "Shopify 또는 WooCommerce로 온라인 스토어를 만들며 착불 결제도 가능합니다.",
+    social: "소셜 미디어 계정을 관리하고 WhatsApp 문의를 가져오는 광고를 운영합니다.",
+    graphic: "브랜드 색상으로 게시물, 전단지, 브로슈어, 포장을 디자인합니다.",
+    services: "웹사이트, 소셜 미디어, 앱, 디자인, 동영상, 온라인 스토어, 로고를 제공합니다. 어떤 것이 필요하신가요?",
+    start: "WhatsApp으로 요구사항을 보내주시면 가격과 기간을 명확히 알려드리겠습니다.",
+    thanks: "대단히 감사합니다!",
+    fallback: "알겠습니다. 자세한 답변은 WhatsApp으로 저희 팀에 문의해 주세요.",
+  },
+  id: {
+    welcome: "Hai! Saya asisten Arxolon. Apa yang ingin Anda ketahui: situs web, media sosial, logo, atau video?",
+    greeting: "Hai! Bagaimana saya bisa membantu hari ini?",
+    price: "Harga tergantung proyek Anda. Kirim kebutuhan Anda lewat WhatsApp dan kami beri penawaran akhir yang jelas.",
+    time: "Situs web biasa butuh satu sampai tiga minggu. Logo butuh beberapa hari.",
+    portfolio: "Anda bisa melihat karya kami di Creative Showcase di halaman utama.",
+    contact: "Nomor kami +92 324 1282633, juga di WhatsApp.",
+    location: "Kami di Model Town, Lahore, dan bekerja online di seluruh Pakistan dan luar negeri.",
+    seo: "Kami memasang SEO dasar di setiap situs agar Google menemukan halaman Anda.",
+    website: "Kami membuat situs cepat dan ramah seluler dengan tombol WhatsApp.",
+    app: "Kami mengembangkan aplikasi Android dan iOS.",
+    logo: "Kami mendesain logo orisinal dan menyerahkan file siap cetak milik Anda.",
+    video: "Kami mengedit Reels, TikTok, iklan, dan video YouTube.",
+    ecommerce: "Kami membuat toko di Shopify atau WooCommerce dengan bayar di tempat.",
+    social: "Kami mengelola media sosial dan iklan yang mendatangkan pertanyaan WhatsApp.",
+    graphic: "Kami mendesain postingan, selebaran, brosur, dan kemasan dengan warna merek Anda.",
+    services: "Kami menawarkan situs web, media sosial, aplikasi, desain, video, toko online, dan logo. Mana yang Anda butuhkan?",
+    start: "Kirim kebutuhan Anda lewat WhatsApp dan kami beri harga serta waktu yang jelas.",
+    thanks: "Terima kasih banyak!",
+    fallback: "Saya mengerti. Untuk jawaban rinci, hubungi tim kami di WhatsApp.",
+  },
+  ms: {
+    welcome: "Hai! Saya pembantu Arxolon. Apa yang anda ingin tahu: laman web, media sosial, logo atau video?",
+    greeting: "Hai! Bagaimana saya boleh membantu hari ini?",
+    price: "Harga bergantung pada projek anda. Hantar keperluan anda melalui WhatsApp dan kami beri sebut harga akhir yang jelas.",
+    time: "Laman web biasa mengambil masa satu hingga tiga minggu. Logo mengambil masa beberapa hari.",
+    portfolio: "Anda boleh melihat kerja kami dalam Creative Showcase di halaman utama.",
+    contact: "Nombor kami +92 324 1282633, juga di WhatsApp.",
+    location: "Kami di Model Town, Lahore, dan bekerja dalam talian di seluruh Pakistan dan luar negara.",
+    seo: "Kami memasang SEO asas pada setiap laman supaya Google menemui halaman anda.",
+    website: "Kami membina laman pantas dan mesra mudah alih dengan butang WhatsApp.",
+    app: "Kami membangunkan aplikasi Android dan iOS.",
+    logo: "Kami mereka logo asal dan menyerahkan fail sedia cetak milik anda.",
+    video: "Kami menyunting Reels, TikTok, iklan dan video YouTube.",
+    ecommerce: "Kami membina kedai di Shopify atau WooCommerce dengan bayar semasa penghantaran.",
+    social: "Kami mengurus media sosial dan iklan yang membawa pertanyaan WhatsApp.",
+    graphic: "Kami mereka siaran, risalah, brosur dan pembungkusan dengan warna jenama anda.",
+    services: "Kami menawarkan laman web, media sosial, aplikasi, reka bentuk, video, kedai dalam talian dan logo. Yang mana anda perlukan?",
+    start: "Hantar keperluan anda melalui WhatsApp dan kami beri harga serta masa yang jelas.",
+    thanks: "Terima kasih banyak!",
+    fallback: "Saya faham. Untuk jawapan terperinci, hubungi pasukan kami di WhatsApp.",
+  },
+  fa: {
+    welcome: "سلام! من دستیار Arxolon هستم. چه می‌خواهید بدانید: وب‌سایت، شبکه‌های اجتماعی، لوگو یا ویدیو؟",
+    greeting: "سلام! امروز چطور می‌توانم کمک کنم؟",
+    price: "قیمت به پروژه شما بستگی دارد. نیازتان را در WhatsApp بفرستید تا قیمت نهایی و شفاف بدهیم.",
+    time: "وب‌سایت معمولی یک تا سه هفته طول می‌کشد. لوگو چند روز طول می‌کشد.",
+    portfolio: "کارهای ما را در Creative Showcase صفحه اصلی می‌توانید ببینید.",
+    contact: "شماره ما +92 324 1282633 است و WhatsApp هم همین است.",
+    location: "ما در Model Town لاهور هستیم و در سراسر پاکستان و خارج از کشور آنلاین کار می‌کنیم.",
+    seo: "روی هر وب‌سایت SEO پایه تنظیم می‌کنیم تا Google صفحه‌هایتان را پیدا کند.",
+    website: "وب‌سایت‌های سریع و مناسب موبایل با دکمه WhatsApp می‌سازیم.",
+    app: "برای Android و iOS برنامه می‌سازیم.",
+    logo: "لوگوی اصیل طراحی می‌کنیم و فایل آماده چاپ تحویل می‌دهیم که مال شماست.",
+    video: "Reels و TikTok و تبلیغات و ویدیوهای YouTube را ویرایش می‌کنیم.",
+    ecommerce: "در Shopify یا WooCommerce فروشگاه آنلاین می‌سازیم با پرداخت هنگام تحویل.",
+    social: "حساب‌های شبکه اجتماعی را مدیریت می‌کنیم و تبلیغاتی اجرا می‌کنیم که پرسش WhatsApp بیاورد.",
+    graphic: "پست، تراکت، بروشور و بسته‌بندی را با رنگ‌های برند شما طراحی می‌کنیم.",
+    services: "وب‌سایت، شبکه‌های اجتماعی، برنامه، طراحی، ویدیو، فروشگاه آنلاین و لوگو ارائه می‌دهیم. کدام را نیاز دارید؟",
+    start: "نیازتان را در WhatsApp بفرستید تا قیمت و زمان را شفاف بگوییم.",
+    thanks: "خیلی ممنون!",
+    fallback: "متوجه شدم. برای پاسخ دقیق، در WhatsApp با تیم ما صحبت کنید.",
+  },
+  ps: {
+    welcome: "سلام! زه د Arxolon مرستیاله یم. څه پوهېدل غواړئ: وېب پاڼه، ټولنیزې رسنۍ، لوګو که ویډیو؟",
+    greeting: "سلام! نن څنګه مرسته کولای شم؟",
+    price: "بیه ستاسو په پروژې پورې اړه لري. خپله اړتیا په WhatsApp راولېږئ، موږ به روښانه وروستۍ بیه درکړو.",
+    time: "عادي وېب پاڼه له یوې تر درې اونیو وخت نیسي. لوګو څو ورځې نیسي.",
+    portfolio: "زموږ کار د کور پاڼې په Creative Showcase کې لیدلای شئ.",
+    contact: "زموږ شمېره +92 324 1282633 ده، WhatsApp هم همدا دی.",
+    location: "موږ په Model Town, Lahore کې یو او په ټول پاکستان او بهر کې آنلاین کار کوو.",
+    seo: "په هره وېب پاڼه بنسټیز SEO لګوو تر څو Google ستاسو پاڼې ومومي.",
+    website: "ګړندۍ او موبایل ته مناسبې وېب پاڼې جوړوو د WhatsApp تڼۍ سره.",
+    app: "د Android او iOS دواړو لپاره اپلیکېشن جوړوو.",
+    logo: "اصلي لوګو ډیزاین کوو او چاپ ته چمتو فایلونه درکوو چې ستاسو دي.",
+    video: "Reels، TikTok، اعلانونه او YouTube ویډیوګانې ایډیټ کوو.",
+    ecommerce: "په Shopify یا WooCommerce آنلاین هټۍ جوړوو د سپارلو پر وخت تادیې سره.",
+    social: "ټولنیزې رسنۍ سمبالوو او اعلانونه چلوو چې WhatsApp پوښتنې راوړي.",
+    graphic: "پوسټونه، پاڼې، بروشر او بسته‌بندي ستاسو د برانډ په رنګونو ډیزاین کوو.",
+    services: "موږ وېب پاڼه، ټولنیزې رسنۍ، اپلیکېشن، ډیزاین، ویډیو، آنلاین هټۍ او لوګو وړاندې کوو. کوم یو غواړئ؟",
+    start: "خپله اړتیا په WhatsApp راولېږئ، موږ به بیه او وخت روښانه درته ووایو.",
+    thanks: "ډېره مننه!",
+    fallback: "پوه شوم. د تفصیلي ځواب لپاره په WhatsApp زموږ له ټیم سره خبرې وکړئ.",
+  },
 };
 
 // Female voice selection: prefer that language's best female voice
@@ -465,7 +858,7 @@ const FEMALE_VOICE_NAMES = [
   "sana", "aisha", "fatima", "uzma", "hoda", "salma", "amina", "zeina",
   "emel", "sevim", "filiz", "amel", "katja", "hedda", "sabina", "helena",
   "laura", "elena", "elvira", "paulina", "dalia", "hortense", "denise",
-  "julie", "female", "woman",
+  "julie", "kalpana", "swara", "heera", "tanishaa", "francisca", "luciana", "maria", "elsa", "isabella", "colette", "fenna", "irina", "svetlana", "ekaterina", "xiaoxiao", "huihui", "yaoyao", "nanami", "haruka", "ayumi", "sunhi", "heami", "gadis", "yasmin", "dilara", "female", "woman",
 ];
 const MALE_VOICE_NAMES = [
   "david", "mark", "guy", "christopher", "eric", "roger", "george", "ravi",
@@ -857,6 +1250,97 @@ const STR = {
       fallback:"Verstanden. Für eine bessere Antwort sprechen Sie bitte direkt mit unserem Team auf WhatsApp oder wählen Sie eine der Schaltflächen unten — Leistungen, Preis, Zeit oder Kontakt. Ich bin hier, um zu helfen.",
     },
   },
+  hi: {
+    selectLanguage:"भाषा चुनें", openLabel:"Let's Chat", closeLabel:"बंद करें", headerSub:"Online · जवाब तुरंत मिलता है", typing:"लिख रही है…", placeholder:"अपना सवाल लिखें…", sendLabel:"मैसेज भेजें", closeChat:"चैट बंद करें", waBtn:"WhatsApp पर बात करें", waAria:"WhatsApp पर बात करें",
+    quick:["सेवाएँ क्या हैं?", "कीमत कितनी होगी?", "समय कितना लगेगा?", "Portfolio दिखाओ", "Contact"], welcome:"हाय! मैं Arxolon Technologies की असिस्टेंट हूँ। वेबसाइट, सोशल मीडिया, लोगो या वीडियो — जो पूछना है लिखिए, या नीचे बटन दबाइए।",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "हाय! बताइए, मैं आपकी क्या मदद कर सकती हूँ?", "price": "कीमत प्रोजेक्ट देखकर बताई जाती है। WhatsApp पर अपनी ज़रूरत भेजिए, हम साफ़ और अंतिम कीमत बता देंगे।", "time": "आम वेबसाइट एक से तीन हफ़्तों में तैयार हो जाती है। लोगो का काम कुछ दिनों में हो जाता है।", "portfolio": "हमारा काम होमपेज के Creative Showcase में देखा जा सकता है।", "contact": "हमारा नंबर है: +92 324 1282633। इसी पर WhatsApp भी है।", "location": "हम Model Town, Lahore में हैं और पूरे Pakistan के साथ ऑनलाइन काम करते हैं।", "seo": "हर वेबसाइट के साथ बेसिक SEO लगाते हैं ताकि Google आपके पेज ढूँढ सके।", "website": "हम तेज़ और मोबाइल-फ्रेंडली वेबसाइट बनाते हैं, WhatsApp बटन के साथ।", "app": "हम Android और iOS दोनों के ऐप बनाते हैं।", "logo": "हम असली लोगो बनाते हैं और प्रिंट-रेडी फ़ाइलें देते हैं जो आपकी होती हैं।", "video": "हम Reels, TikTok, विज्ञापन और YouTube वीडियो एडिट करते हैं।", "ecommerce": "हम Shopify या WooCommerce पर ऑनलाइन स्टोर बनाते हैं, Cash on Delivery के साथ।", "social": "हम सोशल मीडिया अकाउंट संभालते हैं और विज्ञापन चलाते हैं जो WhatsApp पर पूछताछ लाएँ।", "graphic": "हम पोस्ट, फ्लायर, ब्रोशर और पैकेजिंग आपके ब्रांड रंगों में बनाते हैं।", "services": "हमारी सेवाएँ हैं: वेबसाइट, सोशल मीडिया, ऐप, डिज़ाइन, वीडियो, ऑनलाइन स्टोर और लोगो। आपको किसकी जानकारी चाहिए?", "start": "WhatsApp पर अपनी ज़रूरत भेजिए, हम साफ़ कीमत और समय बता देंगे।", "thanks": "बहुत धन्यवाद!", "fallback": "समझ गई। विस्तार से जवाब के लिए WhatsApp पर हमारी टीम से बात कीजिए।"},
+  },
+  bn: {
+    selectLanguage:"ভাষা বেছে নিন", openLabel:"Let's Chat", closeLabel:"বন্ধ করুন", headerSub:"Online · সঙ্গে সঙ্গে উত্তর", typing:"লিখছে…", placeholder:"আপনার প্রশ্ন লিখুন…", sendLabel:"মেসেজ পাঠান", closeChat:"চ্যাট বন্ধ করুন", waBtn:"WhatsApp-এ কথা বলুন", waAria:"WhatsApp-এ কথা বলুন",
+    quick:["সেবা কী কী আছে?", "দাম কত হবে?", "সময় কত লাগবে?", "Portfolio দেখাও", "Contact"], welcome:"হাই! আমি Arxolon Technologies-এর অ্যাসিস্ট্যান্ট। ওয়েবসাইট, সোশ্যাল মিডিয়া, লোগো বা ভিডিও — যা জানতে চান লিখুন, বা নিচে বাটন চাপুন।",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "হাই! বলুন, আমি কীভাবে সাহায্য করতে পারি?", "price": "দাম প্রজেক্ট দেখে জানানো হয়। WhatsApp-এ আপনার প্রয়োজন পাঠান, আমরা পরিষ্কার ও চূড়ান্ত দাম জানিয়ে দেব।", "time": "সাধারণ ওয়েবসাইট এক থেকে তিন সপ্তাহে তৈরি হয়ে যায়। লোগোর কাজ কয়েক দিনে হয়ে যায়।", "portfolio": "আমাদের কাজ হোমপেজের Creative Showcase-এ দেখা যাবে।", "contact": "আমাদের নম্বর: +92 324 1282633। এতেই WhatsApp-ও আছে।", "location": "আমরা Model Town, Lahore-এ আছি এবং সারা Pakistan-এর সঙ্গে অনলাইনে কাজ করি।", "seo": "প্রতিটি ওয়েবসাইটে বেসিক SEO লাগাই যাতে Google আপনার পেজ খুঁজে পায়।", "website": "আমরা দ্রুত ও মোবাইল-ফ্রেন্ডলি ওয়েবসাইট বানাই, WhatsApp বাটনসহ।", "app": "আমরা Android ও iOS দুটোরই অ্যাপ বানাই।", "logo": "আমরা আসল লোগো বানাই এবং প্রিন্ট-রেডি ফাইল দিই যা আপনারই থাকে।", "video": "আমরা Reels, TikTok, বিজ্ঞাপন ও YouTube ভিডিও এডিট করি।", "ecommerce": "আমরা Shopify বা WooCommerce-এ অনলাইন স্টোর বানাই, Cash on Delivery সহ।", "social": "আমরা সোশ্যাল মিডিয়া অ্যাকাউন্ট সামলাই এবং বিজ্ঞাপন চালাই যা WhatsApp-এ জিজ্ঞাসা আনে।", "graphic": "আমরা পোস্ট, ফ্লায়ার, ব্রোশার ও প্যাকেজিং আপনার ব্র্যান্ড রঙে বানাই।", "services": "আমাদের সেবা: ওয়েবসাইট, সোশ্যাল মিডিয়া, অ্যাপ, ডিজাইন, ভিডিও, অনলাইন স্টোর ও লোগো। কোনটির তথ্য চান?", "start": "WhatsApp-এ আপনার প্রয়োজন পাঠান, আমরা পরিষ্কার দাম ও সময় জানিয়ে দেব।", "thanks": "অনেক ধন্যবাদ!", "fallback": "বুঝেছি। বিস্তারিত উত্তরের জন্য WhatsApp-এ আমাদের টিমের সঙ্গে কথা বলুন।"},
+  },
+  pt: {
+    selectLanguage:"Selecionar idioma", openLabel:"Let's Chat", closeLabel:"Fechar", headerSub:"Online · responde na hora", typing:"Digitando…", placeholder:"Digite sua pergunta…", sendLabel:"Enviar mensagem", closeChat:"Fechar chat", waBtn:"Conversar no WhatsApp", waAria:"Conversar no WhatsApp",
+    quick:["Quais serviços vocês oferecem?", "Quanto custa?", "Quanto tempo leva?", "Mostrar portfólio", "Contato"], welcome:"Oi! Sou a assistente da Arxolon Technologies. Pergunte sobre sites, redes sociais, logotipos ou vídeos, ou toque em um botão abaixo.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "Oi! Como posso ajudar você hoje?", "price": "O preço depende do seu projeto. Envie sua necessidade pelo WhatsApp e daremos um orçamento claro e final.", "time": "Um site típico leva de uma a três semanas. O logotipo leva alguns dias.", "portfolio": "Você pode ver nosso trabalho na vitrine criativa da página inicial.", "contact": "Nosso número é +92 324 1282633, também no WhatsApp.", "location": "Estamos em Model Town, Lahore, e trabalhamos online em todo o Paquistão e no exterior.", "seo": "Configuramos o SEO básico em cada site para o Google encontrar suas páginas.", "website": "Criamos sites rápidos e adaptados ao celular, com botão de WhatsApp.", "app": "Desenvolvemos aplicativos para Android e iOS.", "logo": "Criamos logotipos originais e entregamos arquivos prontos para impressão.", "video": "Editamos Reels, TikTok, anúncios e vídeos do YouTube.", "ecommerce": "Criamos lojas no Shopify ou WooCommerce com pagamento na entrega.", "social": "Gerenciamos redes sociais e anúncios que trazem consultas no WhatsApp.", "graphic": "Criamos posts, folhetos, brochuras e embalagens nas cores da sua marca.", "services": "Oferecemos sites, redes sociais, aplicativos, design, vídeo, loja online e logotipos. Qual você precisa?", "start": "Envie sua necessidade pelo WhatsApp e daremos preço e prazo claros.", "thanks": "Muito obrigada!", "fallback": "Entendi. Para uma resposta detalhada, fale com nossa equipe no WhatsApp."},
+  },
+  it: {
+    selectLanguage:"Seleziona lingua", openLabel:"Let's Chat", closeLabel:"Chiudi", headerSub:"Online · risponde subito", typing:"Sta scrivendo…", placeholder:"Scrivi la tua domanda…", sendLabel:"Invia messaggio", closeChat:"Chiudi chat", waBtn:"Chatta su WhatsApp", waAria:"Chatta su WhatsApp",
+    quick:["Quali servizi offrite?", "Quanto costa?", "Quanto tempo ci vuole?", "Mostra portfolio", "Contatto"], welcome:"Ciao! Sono l'assistente di Arxolon Technologies. Chiedimi di siti web, social media, loghi o video, oppure tocca un pulsante qui sotto.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "Ciao! Come posso aiutarti oggi?", "price": "Il prezzo dipende dal tuo progetto. Scrivici su WhatsApp con la tua esigenza e ti daremo un preventivo chiaro e finale.", "time": "Un sito tipico richiede da una a tre settimane. Il logo richiede pochi giorni.", "portfolio": "Puoi vedere i nostri lavori nella vetrina creativa della homepage.", "contact": "Il nostro numero è +92 324 1282633, anche su WhatsApp.", "location": "Siamo a Model Town, Lahore, e lavoriamo online in tutto il Pakistan e all'estero.", "seo": "Impostiamo il SEO di base su ogni sito così Google trova le tue pagine.", "website": "Creiamo siti veloci e adatti al cellulare, con pulsante WhatsApp.", "app": "Sviluppiamo app per Android e iOS.", "logo": "Creiamo loghi originali e consegniamo file pronti per la stampa.", "video": "Montiamo Reels, TikTok, annunci e video YouTube.", "ecommerce": "Creiamo negozi su Shopify o WooCommerce con pagamento alla consegna.", "social": "Gestiamo i social media e annunci che portano richieste su WhatsApp.", "graphic": "Creiamo post, volantini, brochure e packaging nei colori del tuo marchio.", "services": "Offriamo siti web, social media, app, design, video, negozio online e loghi. Quale ti serve?", "start": "Inviaci la tua esigenza su WhatsApp e ti daremo prezzo e tempi chiari.", "thanks": "Grazie mille!", "fallback": "Capito. Per una risposta dettagliata, scrivi al nostro team su WhatsApp."},
+  },
+  nl: {
+    selectLanguage:"Taal selecteren", openLabel:"Let's Chat", closeLabel:"Sluiten", headerSub:"Online · antwoordt direct", typing:"Aan het typen…", placeholder:"Typ je vraag…", sendLabel:"Bericht verzenden", closeChat:"Chat sluiten", waBtn:"Chat op WhatsApp", waAria:"Chat op WhatsApp",
+    quick:["Welke diensten bieden jullie aan?", "Wat kost het?", "Hoe lang duurt het?", "Portfolio tonen", "Contact"], welcome:"Hoi! Ik ben de assistente van Arxolon Technologies. Vraag mij over websites, social media, logo's of video's, of tik op een knop hieronder.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "Hoi! Hoe kan ik je vandaag helpen?", "price": "De prijs hangt af van je project. Stuur je wens via WhatsApp en wij geven een duidelijke, definitieve offerte.", "time": "Een typische website duurt één tot drie weken. Een logo duurt een paar dagen.", "portfolio": "Je kunt ons werk zien in de creatieve etalage op de homepage.", "contact": "Ons nummer is +92 324 1282633, ook op WhatsApp.", "location": "Wij zijn in Model Town, Lahore, en werken online in heel Pakistan en daarbuiten.", "seo": "Wij stellen basis-SEO in op elke website zodat Google je pagina's vindt.", "website": "Wij maken snelle, mobielvriendelijke websites met een WhatsApp-knop.", "app": "Wij ontwikkelen apps voor Android en iOS.", "logo": "Wij ontwerpen originele logo's en leveren drukklare bestanden.", "video": "Wij bewerken Reels, TikTok, advertenties en YouTube-video's.", "ecommerce": "Wij maken winkels op Shopify of WooCommerce met betalen bij levering.", "social": "Wij beheren social media en advertenties die WhatsApp-vragen opleveren.", "graphic": "Wij ontwerpen posts, flyers, brochures en verpakkingen in je merkkleuren.", "services": "Wij bieden websites, social media, apps, design, video, webshop en logo's. Welke heb je nodig?", "start": "Stuur je wens via WhatsApp en wij geven prijs en termijn duidelijk aan.", "thanks": "Hartelijk dank!", "fallback": "Begrepen. Voor een uitgebreid antwoord kun je ons team op WhatsApp berichten."},
+  },
+  ru: {
+    selectLanguage:"Выбрать язык", openLabel:"Let's Chat", closeLabel:"Закрыть", headerSub:"Online · отвечает сразу", typing:"Печатает…", placeholder:"Напишите ваш вопрос…", sendLabel:"Отправить сообщение", closeChat:"Закрыть чат", waBtn:"Написать в WhatsApp", waAria:"Написать в WhatsApp",
+    quick:["Какие услуги вы предлагаете?", "Сколько это стоит?", "Сколько времени займёт?", "Показать портфолио", "Контакт"], welcome:"Привет! Я ассистент Arxolon Technologies. Спросите меня о сайтах, соцсетях, логотипах или видео, или нажмите кнопку ниже.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "Привет! Чем могу помочь сегодня?", "price": "Цена зависит от вашего проекта. Напишите нам в WhatsApp вашу задачу, и мы дадим чёткую итоговую цену.", "time": "Обычный сайт занимает от одной до трёх недель. Логотип — несколько дней.", "portfolio": "Наши работы можно посмотреть в творческой витрине на главной странице.", "contact": "Наш номер: +92 324 1282633, он же в WhatsApp.", "location": "Мы находимся в Model Town, Lahore, и работаем онлайн по всему Пакистану и за рубежом.", "seo": "Мы настраиваем базовое SEO на каждом сайте, чтобы Google находил ваши страницы.", "website": "Мы создаём быстрые мобильные сайты с кнопкой WhatsApp.", "app": "Мы разрабатываем приложения для Android и iOS.", "logo": "Мы создаём оригинальные логотипы и передаём файлы, готовые к печати.", "video": "Мы монтируем Reels, TikTok, рекламу и видео для YouTube.", "ecommerce": "Мы создаём магазины на Shopify или WooCommerce с оплатой при доставке.", "social": "Мы ведём соцсети и рекламу, которая приводит запросы в WhatsApp.", "graphic": "Мы создаём посты, флаеры, брошюры и упаковку в цветах вашего бренда.", "services": "Мы предлагаем сайты, соцсети, приложения, дизайн, видео, онлайн-магазин и логотипы. Что вам нужно?", "start": "Отправьте вашу задачу в WhatsApp, и мы чётко назовём цену и сроки.", "thanks": "Большое спасибо!", "fallback": "Поняла. Для подробного ответа напишите нашей команде в WhatsApp."},
+  },
+  zh: {
+    selectLanguage:"选择语言", openLabel:"Let's Chat", closeLabel:"关闭", headerSub:"Online · 立即回复", typing:"正在输入…", placeholder:"输入您的问题…", sendLabel:"发送消息", closeChat:"关闭聊天", waBtn:"在 WhatsApp 上聊天", waAria:"在 WhatsApp 上聊天",
+    quick:["你们提供哪些服务？", "价格是多少？", "需要多长时间？", "查看作品集", "联系方式"], welcome:"您好！我是 Arxolon Technologies 的助手。您可以问我网站、社交媒体、标志或视频，或点击下方按钮。",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "您好！今天我能帮您什么？", "price": "价格取决于您的项目。请通过 WhatsApp 发送您的需求，我们会给出清晰的最终报价。", "time": "普通网站需要一到三周。标志设计需要几天。", "portfolio": "您可以在主页的创意展示中查看我们的作品。", "contact": "我们的号码是 +92 324 1282633，WhatsApp 也是这个号码。", "location": "我们在 Lahore 的 Model Town，并在线为巴基斯坦各地和海外客户工作。", "seo": "我们为每个网站设置基础 SEO，让 Google 能找到您的页面。", "website": "我们制作快速、适合手机的网站，带 WhatsApp 按钮。", "app": "我们开发 Android 和 iOS 应用。", "logo": "我们设计原创标志，并交付可印刷的文件，归您所有。", "video": "我们剪辑 Reels、TikTok、广告和 YouTube 视频。", "ecommerce": "我们在 Shopify 或 WooCommerce 上建在线商店，支持货到付款。", "social": "我们管理社交媒体账户，并投放能带来 WhatsApp 咨询的广告。", "graphic": "我们用您的品牌色设计帖子、传单、手册和包装。", "services": "我们提供网站、社交媒体、应用、设计、视频、在线商店和标志。您需要哪一项？", "start": "通过 WhatsApp 发送您的需求，我们会明确告诉您价格和时间。", "thanks": "非常感谢！", "fallback": "明白了。如需详细回答，请通过 WhatsApp 联系我们的团队。"},
+  },
+  ja: {
+    selectLanguage:"言語を選択", openLabel:"Let's Chat", closeLabel:"閉じる", headerSub:"Online · すぐ返信", typing:"入力中…", placeholder:"質問を入力…", sendLabel:"メッセージを送信", closeChat:"チャットを閉じる", waBtn:"WhatsApp でチャット", waAria:"WhatsApp でチャット",
+    quick:["どんなサービスがありますか？", "料金はいくらですか？", "どれくらいかかりますか？", "ポートフォリオを見る", "連絡先"], welcome:"こんにちは！Arxolon Technologies のアシスタントです。ウェブサイト、SNS、ロゴ、動画について聞くか、下のボタンを押してください。",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "こんにちは！今日はどのようにお手伝いできますか？", "price": "価格はプロジェクトによります。WhatsApp で要件を送ってください。明確な最終見積もりをお出しします。", "time": "通常のウェブサイトは1〜3週間かかります。ロゴは数日です。", "portfolio": "私たちの仕事はホームページのクリエイティブショーケースでご覧いただけます。", "contact": "私たちの番号は +92 324 1282633 で、WhatsApp も同じです。", "location": "私たちは Lahore の Model Town におり、パキスタン全土と海外とオンラインで仕事をしています。", "seo": "Google がページを見つけられるよう、各サイトに基本SEOを設定します。", "website": "WhatsApp ボタン付きの高速でモバイル対応のウェブサイトを作ります。", "app": "Android と iOS 両方のアプリを開発します。", "logo": "オリジナルのロゴをデザインし、印刷可能なファイルを納品します。所有権はあなたのものです。", "video": "Reels、TikTok、広告、YouTube 動画を編集します。", "ecommerce": "Shopify または WooCommerce でオンラインストアを作り、代金引換にも対応します。", "social": "SNS アカウントを管理し、WhatsApp の問い合わせにつながる広告を運用します。", "graphic": "ブランドカラーで投稿、チラシ、パンフレット、パッケージをデザインします。", "services": "ウェブサイト、SNS、アプリ、デザイン、動画、オンラインストア、ロゴを提供しています。どれが必要ですか？", "start": "WhatsApp で要件を送ってください。価格と期間を明確にお伝えします。", "thanks": "ありがとうございます！", "fallback": "承知しました。詳しい回答は WhatsApp でチームにお問い合わせください。"},
+  },
+  ko: {
+    selectLanguage:"언어 선택", openLabel:"Let's Chat", closeLabel:"닫기", headerSub:"Online · 즉시 답변", typing:"입력 중…", placeholder:"질문을 입력하세요…", sendLabel:"메시지 보내기", closeChat:"채팅 닫기", waBtn:"WhatsApp으로 채팅", waAria:"WhatsApp으로 채팅",
+    quick:["어떤 서비스를 제공하나요?", "가격은 얼마인가요?", "얼마나 걸리나요?", "포트폴리오 보기", "연락처"], welcome:"안녕하세요! Arxolon Technologies 어시스턴트입니다. 웹사이트, 소셜 미디어, 로고, 동영상에 대해 묻거나 아래 버튼을 눌러주세요.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "안녕하세요! 오늘 무엇을 도와드릴까요?", "price": "가격은 프로젝트에 따라 다릅니다. WhatsApp으로 요구사항을 보내주시면 명확한 최종 견적을 드리겠습니다.", "time": "일반 웹사이트는 1~3주 걸립니다. 로고는 며칠이면 됩니다.", "portfolio": "저희 작업은 홈페이지의 크리에이티브 쇼케이스에서 보실 수 있습니다.", "contact": "저희 번호는 +92 324 1282633이며 WhatsApp도 같습니다.", "location": "저희는 Lahore의 Model Town에 있으며 파키스탄 전역과 해외와 온라인으로 일합니다.", "seo": "Google이 페이지를 찾을 수 있도록 모든 사이트에 기본 SEO를 설정합니다.", "website": "WhatsApp 버튼이 있는 빠르고 모바일 친화적인 웹사이트를 만듭니다.", "app": "Android와 iOS 앱을 모두 개발합니다.", "logo": "독창적인 로고를 디자인하고 인쇄 가능한 파일을 드리며 소유권은 고객님 것입니다.", "video": "Reels, TikTok, 광고, YouTube 동영상을 편집합니다.", "ecommerce": "Shopify 또는 WooCommerce로 온라인 스토어를 만들며 착불 결제도 가능합니다.", "social": "소셜 미디어 계정을 관리하고 WhatsApp 문의를 가져오는 광고를 운영합니다.", "graphic": "브랜드 색상으로 게시물, 전단지, 브로슈어, 포장을 디자인합니다.", "services": "웹사이트, 소셜 미디어, 앱, 디자인, 동영상, 온라인 스토어, 로고를 제공합니다. 어떤 것이 필요하신가요?", "start": "WhatsApp으로 요구사항을 보내주시면 가격과 기간을 명확히 알려드리겠습니다.", "thanks": "대단히 감사합니다!", "fallback": "알겠습니다. 자세한 답변은 WhatsApp으로 저희 팀에 문의해 주세요."},
+  },
+  id: {
+    selectLanguage:"Pilih Bahasa", openLabel:"Let's Chat", closeLabel:"Tutup", headerSub:"Online · membalas seketika", typing:"Sedang mengetik…", placeholder:"Ketik pertanyaan Anda…", sendLabel:"Kirim pesan", closeChat:"Tutup chat", waBtn:"Chat di WhatsApp", waAria:"Chat di WhatsApp",
+    quick:["Layanan apa saja yang ditawarkan?", "Berapa harganya?", "Berapa lama waktunya?", "Lihat portofolio", "Kontak"], welcome:"Hai! Saya asisten Arxolon Technologies. Tanyakan tentang situs web, media sosial, logo, atau video, atau ketuk tombol di bawah.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "Hai! Bagaimana saya bisa membantu hari ini?", "price": "Harga tergantung proyek Anda. Kirim kebutuhan Anda lewat WhatsApp dan kami beri penawaran akhir yang jelas.", "time": "Situs web biasa butuh satu sampai tiga minggu. Logo butuh beberapa hari.", "portfolio": "Anda bisa melihat karya kami di Creative Showcase di halaman utama.", "contact": "Nomor kami +92 324 1282633, juga di WhatsApp.", "location": "Kami di Model Town, Lahore, dan bekerja online di seluruh Pakistan dan luar negeri.", "seo": "Kami memasang SEO dasar di setiap situs agar Google menemukan halaman Anda.", "website": "Kami membuat situs cepat dan ramah seluler dengan tombol WhatsApp.", "app": "Kami mengembangkan aplikasi Android dan iOS.", "logo": "Kami mendesain logo orisinal dan menyerahkan file siap cetak milik Anda.", "video": "Kami mengedit Reels, TikTok, iklan, dan video YouTube.", "ecommerce": "Kami membuat toko di Shopify atau WooCommerce dengan bayar di tempat.", "social": "Kami mengelola media sosial dan iklan yang mendatangkan pertanyaan WhatsApp.", "graphic": "Kami mendesain postingan, selebaran, brosur, dan kemasan dengan warna merek Anda.", "services": "Kami menawarkan situs web, media sosial, aplikasi, desain, video, toko online, dan logo. Mana yang Anda butuhkan?", "start": "Kirim kebutuhan Anda lewat WhatsApp dan kami beri harga serta waktu yang jelas.", "thanks": "Terima kasih banyak!", "fallback": "Saya mengerti. Untuk jawaban rinci, hubungi tim kami di WhatsApp."},
+  },
+  ms: {
+    selectLanguage:"Pilih Bahasa", openLabel:"Let's Chat", closeLabel:"Tutup", headerSub:"Online · membalas serta-merta", typing:"Sedang menaip…", placeholder:"Taip soalan anda…", sendLabel:"Hantar mesej", closeChat:"Tutup sembang", waBtn:"Sembang di WhatsApp", waAria:"Sembang di WhatsApp",
+    quick:["Perkhidmatan apa yang ditawarkan?", "Berapa harganya?", "Berapa lama masanya?", "Lihat portfolio", "Hubungi"], welcome:"Hai! Saya pembantu Arxolon Technologies. Tanya tentang laman web, media sosial, logo atau video, atau ketik butang di bawah.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "Hai! Bagaimana saya boleh membantu hari ini?", "price": "Harga bergantung pada projek anda. Hantar keperluan anda melalui WhatsApp dan kami beri sebut harga akhir yang jelas.", "time": "Laman web biasa mengambil masa satu hingga tiga minggu. Logo mengambil masa beberapa hari.", "portfolio": "Anda boleh melihat kerja kami dalam Creative Showcase di halaman utama.", "contact": "Nombor kami +92 324 1282633, juga di WhatsApp.", "location": "Kami di Model Town, Lahore, dan bekerja dalam talian di seluruh Pakistan dan luar negara.", "seo": "Kami memasang SEO asas pada setiap laman supaya Google menemui halaman anda.", "website": "Kami membina laman pantas dan mesra mudah alih dengan butang WhatsApp.", "app": "Kami membangunkan aplikasi Android dan iOS.", "logo": "Kami mereka logo asal dan menyerahkan fail sedia cetak milik anda.", "video": "Kami menyunting Reels, TikTok, iklan dan video YouTube.", "ecommerce": "Kami membina kedai di Shopify atau WooCommerce dengan bayar semasa penghantaran.", "social": "Kami mengurus media sosial dan iklan yang membawa pertanyaan WhatsApp.", "graphic": "Kami mereka siaran, risalah, brosur dan pembungkusan dengan warna jenama anda.", "services": "Kami menawarkan laman web, media sosial, aplikasi, reka bentuk, video, kedai dalam talian dan logo. Yang mana anda perlukan?", "start": "Hantar keperluan anda melalui WhatsApp dan kami beri harga serta masa yang jelas.", "thanks": "Terima kasih banyak!", "fallback": "Saya faham. Untuk jawapan terperinci, hubungi pasukan kami di WhatsApp."},
+  },
+  fa: {
+    selectLanguage:"انتخاب زبان", openLabel:"Let's Chat", closeLabel:"بستن", headerSub:"Online · پاسخ فوری", typing:"در حال نوشتن…", placeholder:"پرسش خود را بنویسید…", sendLabel:"ارسال پیام", closeChat:"بستن گفتگو", waBtn:"گفتگو در WhatsApp", waAria:"گفتگو در WhatsApp",
+    quick:["چه خدماتی ارائه می‌دهید؟", "قیمت چقدر است؟", "چقدر طول می‌کشد؟", "نمونه‌کارها را نشان بده", "تماس"], welcome:"سلام! من دستیار Arxolon Technologies هستم. درباره وب‌سایت، شبکه‌های اجتماعی، لوگو یا ویدیو بپرسید یا دکمه‌ای در پایین بزنید.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "سلام! امروز چطور می‌توانم کمک کنم؟", "price": "قیمت به پروژه شما بستگی دارد. نیازتان را در WhatsApp بفرستید تا قیمت نهایی و شفاف بدهیم.", "time": "وب‌سایت معمولی یک تا سه هفته طول می‌کشد. لوگو چند روز طول می‌کشد.", "portfolio": "کارهای ما را در Creative Showcase صفحه اصلی می‌توانید ببینید.", "contact": "شماره ما +92 324 1282633 است و WhatsApp هم همین است.", "location": "ما در Model Town لاهور هستیم و در سراسر پاکستان و خارج از کشور آنلاین کار می‌کنیم.", "seo": "روی هر وب‌سایت SEO پایه تنظیم می‌کنیم تا Google صفحه‌هایتان را پیدا کند.", "website": "وب‌سایت‌های سریع و مناسب موبایل با دکمه WhatsApp می‌سازیم.", "app": "برای Android و iOS برنامه می‌سازیم.", "logo": "لوگوی اصیل طراحی می‌کنیم و فایل آماده چاپ تحویل می‌دهیم که مال شماست.", "video": "Reels و TikTok و تبلیغات و ویدیوهای YouTube را ویرایش می‌کنیم.", "ecommerce": "در Shopify یا WooCommerce فروشگاه آنلاین می‌سازیم با پرداخت هنگام تحویل.", "social": "حساب‌های شبکه اجتماعی را مدیریت می‌کنیم و تبلیغاتی اجرا می‌کنیم که پرسش WhatsApp بیاورد.", "graphic": "پست، تراکت، بروشور و بسته‌بندی را با رنگ‌های برند شما طراحی می‌کنیم.", "services": "وب‌سایت، شبکه‌های اجتماعی، برنامه، طراحی، ویدیو، فروشگاه آنلاین و لوگو ارائه می‌دهیم. کدام را نیاز دارید؟", "start": "نیازتان را در WhatsApp بفرستید تا قیمت و زمان را شفاف بگوییم.", "thanks": "خیلی ممنون!", "fallback": "متوجه شدم. برای پاسخ دقیق، در WhatsApp با تیم ما صحبت کنید."},
+  },
+  ps: {
+    selectLanguage:"ژبه وټاکئ", openLabel:"Let's Chat", closeLabel:"بند کړئ", headerSub:"Online · سمدستي ځواب", typing:"لیکي…", placeholder:"خپله پوښتنه ولیکئ…", sendLabel:"پیغام ولېږئ", closeChat:"چټ بند کړئ", waBtn:"په WhatsApp خبرې وکړئ", waAria:"په WhatsApp خبرې وکړئ",
+    quick:["کوم خدمتونه وړاندې کوئ؟", "بیه څومره ده؟", "څومره وخت نیسي؟", "پورټ فولیو وښایه", "اړیکه"], welcome:"سلام! زه د Arxolon Technologies مرستیاله یم. د وېب پاڼې، ټولنیزو رسنیو، لوګو یا ویډیو په اړه وپوښتئ یا لاندې تڼۍ کېکاږئ.",
+    linkLabels:{ services:"View Services", allServices:"View All Services", seo:"Read SEO Tips", website:"Website Development Details", app:"Mobile App Details", logo:"Logo & Branding Details", video:"Video Editing Details", ecommerce:"E-Commerce Store Details", social:"Social Media Marketing Details", graphic:"Graphic Design Details" },
+    waTopics:{ price:"I need a price quote for my project. My requirement is:", time:"I want to know the timeline for my project.", portfolio:"I want to see your portfolio / sample work.", contact:"I want to talk to Arxolon Technologies.", location:"I want to ask about your location / a meeting.", seo:"I want to discuss SEO for my website.", website:"I want a website for my business.", app:"I want a mobile app developed.", logo:"I want a logo / brand identity designed.", video:"I need video editing services.", ecommerce:"I want an online store.", social:"I need social media marketing / management.", graphic:"I need graphic design work.", services:"I need information about your services.", start:"I want to start my project. My requirement is:", thanks:"", fallback:(raw)=>`My question is: ${raw}` },
+    answers:{"greeting": "سلام! نن څنګه مرسته کولای شم؟", "price": "بیه ستاسو په پروژې پورې اړه لري. خپله اړتیا په WhatsApp راولېږئ، موږ به روښانه وروستۍ بیه درکړو.", "time": "عادي وېب پاڼه له یوې تر درې اونیو وخت نیسي. لوګو څو ورځې نیسي.", "portfolio": "زموږ کار د کور پاڼې په Creative Showcase کې لیدلای شئ.", "contact": "زموږ شمېره +92 324 1282633 ده، WhatsApp هم همدا دی.", "location": "موږ په Model Town, Lahore کې یو او په ټول پاکستان او بهر کې آنلاین کار کوو.", "seo": "په هره وېب پاڼه بنسټیز SEO لګوو تر څو Google ستاسو پاڼې ومومي.", "website": "ګړندۍ او موبایل ته مناسبې وېب پاڼې جوړوو د WhatsApp تڼۍ سره.", "app": "د Android او iOS دواړو لپاره اپلیکېشن جوړوو.", "logo": "اصلي لوګو ډیزاین کوو او چاپ ته چمتو فایلونه درکوو چې ستاسو دي.", "video": "Reels، TikTok، اعلانونه او YouTube ویډیوګانې ایډیټ کوو.", "ecommerce": "په Shopify یا WooCommerce آنلاین هټۍ جوړوو د سپارلو پر وخت تادیې سره.", "social": "ټولنیزې رسنۍ سمبالوو او اعلانونه چلوو چې WhatsApp پوښتنې راوړي.", "graphic": "پوسټونه، پاڼې، بروشر او بسته‌بندي ستاسو د برانډ په رنګونو ډیزاین کوو.", "services": "موږ وېب پاڼه، ټولنیزې رسنۍ، اپلیکېشن، ډیزاین، ویډیو، آنلاین هټۍ او لوګو وړاندې کوو. کوم یو غواړئ؟", "start": "خپله اړتیا په WhatsApp راولېږئ، موږ به بیه او وخت روښانه درته ووایو.", "thanks": "ډېره مننه!", "fallback": "پوه شوم. د تفصیلي ځواب لپاره په WhatsApp زموږ له ټیم سره خبرې وکړئ."},
+  },
 };
 
 // Keyword matching: English + Roman Urdu + Urdu script, same in every
@@ -890,7 +1374,7 @@ function detect(raw) {
   if (
     has(
       "time", "how long", "kitna time", "kitne din", "kinna time", "duration",
-      "kab tak", "kadon", "jaldi", "deadline", "days", "weeks", "hafte", "tiempo", "cuánto tiempo", "süre", "ne kadar sürer", "délai", "combien de temps", "dauer", "wie lange", "متى", "وقت کتنا", "کتنا وقت", "کتنے دن", "کب تک", "جلدی", "ہفتے", "دن لگیں"
+      "kab tak", "kadon", "jaldi", "deadline", "days", "weeks", "hafte", "tiempo", "cuánto tiempo", "süre", "ne kadar sürer", "délai", "combien de temps", "dauer", "wie lange", "कितना समय", "কত সময়", "quanto tempo", "quanto tempo ci vuole", "hoe lang", "сколько времени", "多长时间", "どれくらい", "얼마나 걸리", "berapa lama", "چقدر طول", "څومره وخت", "متى", "وقت کتنا", "کتنا وقت", "کتنے دن", "کب تک", "جلدی", "ہفتے", "دن لگیں"
     )
   )
     return { key: "time" };
@@ -898,7 +1382,7 @@ function detect(raw) {
   if (
     has(
       "price", "cost", "how much", "kitne", "kitna paisa", "kitni", "kinni", "kinna",
-      "charges", "rate", "budget", "qemat", "mehnga", "sasta", "package", "precio", "cuesta", "costo", "fiyat", "prix", "combien", "preis", "kosten", "kostet", "سعر", "تكلفة", "بكم", "كم سعر", "قیمت", "کتنا", "کتنی", "کتنے", "پیسے", "چارجز", "ریٹ", "بجٹ", "مہنگا", "سستا", "پیکج"
+      "charges", "rate", "budget", "qemat", "mehnga", "sasta", "package", "precio", "cuesta", "costo", "fiyat", "prix", "combien", "preis", "kosten", "kostet", "कीमत", "दाम", "দাম", "preço", "prezzo", "prijs", "цена", "价格", "料金", "가격", "harga", "قیمت", "بیه", "custa", "kost", "стоит", "сколько", "quanto", "سعر", "تكلفة", "بكم", "كم سعر", "قیمت", "کتنا", "کتنی", "کتنے", "پیسے", "چارجز", "ریٹ", "بجٹ", "مہنگا", "سستا", "پیکج"
     )
   )
     return { key: "price" };
@@ -906,8 +1390,18 @@ function detect(raw) {
   if (has("portfolio", "work", "kaam dikhao", "kaam vikhao", "dikhao", "vikhao", "sample", "previous", "examples", "showcase", "show", "portafolio", "أعمال", "معرض", "پورٹ فولیو", "کام دکھاؤ", "کام دکھائیں", "نمونہ", "دکھاؤ", "دکھائیں"))
     return { key: "portfolio", link: { to: "/services", labelKey: "services" } };
 
-  if (has("contact", "call", "phone", "number", "whatsapp", "email", "rabta", "baat karni", "gall karni", "contacto", "iletişim", "kontakt", "تواصل", "اتصال", "رقم", "número", "numéro", "nummer", "numara", "رابطہ", "نمبر", "فون", "واٹس ایپ", "ای میل", "بات کرنی"))
+  if (has("email", "e-mail", "mail address", "gmail", "ای میل", "ईमेल", "ইমেইল", "correo", "courriel", "e-posta", "почта", "邮箱", "メール", "이메일", "surel", "emel", "ایمیل", "بریښنالیک"))
+    return { key: "email" };
+
+  if (has("phone number", "your number", "number batao", "number bataein", "mobile number", "contact number", "نمبر بتاؤ", "نمبر بتائیں", "फ़ोन नंबर", "ফোন নম্বর", "número de telefone", "numero di telefono", "telefoonnummer", "номер телефона", "电话号码", "電話番号", "전화번호", "nomor telepon", "nombor telefon", "شماره تلفن", "د تلیفون شمېره"))
+    return { key: "phone" };
+
+  if (has("contact", "call", "phone", "number", "whatsapp", "rabta", "baat karni", "gall karni", "contacto", "iletişim", "kontakt", "تواصل", "اتصال", "رقم", "número", "numéro", "nummer", "numara", "رابطہ", "نمبر", "فون", "واٹس ایپ", "بات کرنی", "संपर्क", "যোগাযোগ", "contato", "contatto", "контакт", "联系", "連絡", "연락", "kontak", "hubungi", "تماس", "اړیکه"))
     return { key: "contact" };
+
+  // Website / company details the agent should know and explain.
+  if (has("about arxolon", "about your company", "company details", "website details", "your website", "who are you", "arxolon kya", "company ke baare", "detail batao", "details batao", "tafseel", "تفصیل", "تفصیل بتاؤ", "डिटेल", "বিস্তারিত", "detalhes", "dettagli", "details", "подробности", "详情", "詳細", "자세히", "rincian", "butiran", "جزئیات", "تفصیلونه"))
+    return { key: "services", link: { to: "/services", labelKey: "allServices" } };
 
   if (has("location", "address", "kahan", "kithe", "lahore", "office", "pakistan", "ubicación", "dirección", "عنوان", "کہاں", "پتہ", "لاہور", "آفس", "دفتر", "پاکستان"))
     return { key: "location" };
@@ -936,7 +1430,7 @@ function detect(raw) {
   if (has("graphic", "design", "flyer", "brochure", "poster", "packaging", "diseño", "تصميم", "گرافک", "ڈیزائن", "فلائر", "بروشر", "پوسٹر"))
     return { key: "graphic", link: { to: "/services/graphic-design", labelKey: "graphic" } };
 
-  if (has("service", "kya karte", "ki karde", "kya kya", "ki ki", "offer", "kaam kya", "servicios", "hizmet", "services", "leistungen", "خدمات", "سروسز", "سروس", "کیا کرتے", "کیا کیا", "کام کیا"))
+  if (has("service", "kya karte", "ki karde", "kya kya", "ki ki", "offer", "kaam kya", "servicios", "hizmet", "services", "leistungen", "सेवाएँ", "সেবা", "serviços", "servizi", "diensten", "услуги", "服务", "サービス", "서비스", "layanan", "perkhidmatan", "خدمات", "خدمتونه", "سروسز", "سروس", "کیا کرتے", "کیا کیا", "کام کیا"))
     return { key: "services", link: { to: "/services", labelKey: "allServices" } };
 
   if (has("start", "shuru", "order", "book", "hire", "kaise", "kiven", "how to", "empezar", "بدء", "أبدأ", "شروع", "کیسے", "آرڈر"))
@@ -991,6 +1485,33 @@ function answer(raw, lang, options = {}) {
   }
   const s = STR[effectiveLang];
   const d = detect(question);
+  // Phone/email asked directly: speak the number/email clearly and attach
+  // the WhatsApp link so the visitor can tap and talk to the team.
+  if (d.key === "phone" || d.key === "email") {
+    const isEmail = d.key === "email";
+    const spokenPhone = {
+      en: "Our phone and WhatsApp number is plus nine two, three two four, one two eight two, six three three. Tap the WhatsApp button below to talk to us.",
+      ur: "ہمارا فون اور واٹس ایپ نمبر ہے: نو دو، تین دو چار، ایک دو آٹھ دو، چھ تین تین۔ نیچے واٹس ایپ بٹن دبا کر ہم سے بات کر لیجیے۔",
+    };
+    const spokenEmail = {
+      en: "Our email is info dot arxolontech at gmail dot com. You can also talk to us on WhatsApp using the button below.",
+      ur: "ہماری ای میل ہے: انفو ڈاٹ آرکسلون ٹیک ایٹ جی میل ڈاٹ کام۔ نیچے واٹس ایپ بٹن سے بھی بات کر سکتے ہیں۔",
+    };
+    const baseShort = SHORT_ANSWERS[effectiveLang].contact;
+    const spoken = isEmail
+      ? spokenEmail[effectiveLang] || `${baseShort} info.arxolontech@gmail.com`
+      : spokenPhone[effectiveLang] || baseShort;
+    return {
+      replyLang: effectiveLang,
+      key: d.key,
+      stopped: stop.stopped,
+      text: isEmail
+        ? `${s.answers.contact} (info.arxolontech@gmail.com)`
+        : s.answers.contact,
+      spoken: voice ? spoken : spoken,
+      wa: waLink(s.waTopics.contact),
+    };
+  }
   const topic =
     d.key === "fallback" ? s.waTopics.fallback(raw) : s.waTopics[d.key];
   // Call answers are short and natural, then ask if they want more.
@@ -1131,22 +1652,48 @@ export default function Chatbot() {
       onDone && onDone();
     };
 
+    // Fallback locales whose voices can still read the script if the
+    // device has no voice for the chosen language (a common reason Urdu /
+    // Pashto / Persian replies went silent and only text appeared).
+    const FALLBACK_LOCALE = { ur: "ar-SA", ps: "ur-PK", fa: "ar-SA", bn: "hi-IN", ms: "id-ID" };
+    let attempt = 0;
     const queueChunks = () => {
       if (gen !== speakGenRef.current) return;
+      // Voices may not be loaded yet right after a language switch.
+      if (!synth.getVoices().length && attempt === 0) {
+        attempt += 1;
+        let waited = false;
+        const go = () => { if (!waited) { waited = true; queueChunks(); } };
+        synth.onvoiceschanged = go;
+        speakTimersRef.current.push(setTimeout(go, 600));
+        return;
+      }
+      attempt += 1;
       const voice = pickVoice(speakLang);
+      const useLocale =
+        attempt >= 3 && FALLBACK_LOCALE[speakLang]
+          ? FALLBACK_LOCALE[speakLang]
+          : VOICE_LOCALE[speakLang] || "en-US";
+      const useVoice =
+        attempt >= 3 && FALLBACK_LOCALE[speakLang]
+          ? synth.getVoices().find((v) => v.lang && v.lang.toLowerCase().startsWith(useLocale.slice(0, 2))) || voice
+          : voice;
       utterancesRef.current = chunks.map((chunk, i) => {
         const utter = new SpeechSynthesisUtterance(chunk);
-        utter.lang = VOICE_LOCALE[speakLang] || "en-US";
+        utter.lang = useLocale;
         utter.rate = 1.0; // natural pace; short answers keep it clear
         utter.pitch = 1.05; // natural female-agent feel
-        if (voice) utter.voice = voice;
+        // Only set a voice that matches the locale; a mismatched voice is
+        // silently dropped by mobile Chrome.
+        if (useVoice && useVoice.lang && useVoice.lang.toLowerCase().startsWith(useLocale.slice(0, 2)))
+          utter.voice = useVoice;
         utter.onstart = () => {
           started = true;
         };
         if (i === chunks.length - 1) {
           utter.onend = finish;
           utter.onerror = () => {
-            if (!started && !retried && gen === speakGenRef.current) retry();
+            if (!started && attempt < 3 && gen === speakGenRef.current) retry();
             else finish();
           };
         }
@@ -1171,10 +1718,10 @@ export default function Chatbot() {
       speakTimersRef.current.push(
         setTimeout(() => {
           if (!finished && !started && !synth.speaking && !synth.pending) {
-            if (!retried) retry();
+            if (attempt < 3) retry();
             else finish();
           }
-        }, 900)
+        }, 1100)
       );
       const estMs = Math.max(3000, fullText.length * 85) + 4000;
       speakTimersRef.current.push(setTimeout(finish, estMs));
@@ -1183,6 +1730,8 @@ export default function Chatbot() {
     const retry = () => {
       if (gen !== speakGenRef.current) return;
       retried = true;
+      // Do not clear the safety finish timer chain blindly; queueChunks
+      // re-arms watchdog + timeout for the new attempt.
       started = false;
       clearSpeakTimers();
       synth.cancel();
@@ -1235,8 +1784,12 @@ export default function Chatbot() {
     setMessages((m) => [...m, { from: "bot", ...reply }]);
     // Answer in the visitor's language, short and natural. Recognition
     // keeps running during speech so they can interrupt anytime.
-    speak(reply.text, null, langRef.current, reply.spoken);
-    if (langChanged) restartRecognitionForLang();
+    // Restarting recognition (mic) while speech is queued cancels the
+    // utterance on mobile Chrome — that is why replies after a language
+    // shift appeared as text only. Speak first, restart when done.
+    speak(reply.text, () => {
+      if (langChanged && callActiveRef.current) restartRecognitionForLang();
+    }, langRef.current, reply.spoken);
   };
 
   const createRecognition = () => {
@@ -1386,11 +1939,19 @@ export default function Chatbot() {
 
   const changeLang = (id) => {
     if (id === lang) return;
-    if (callActiveRef.current) endCall();
+    langRef.current = id;
     setLang(id);
-    // Reset conversation in the newly selected language.
-    setMessages([{ from: "bot", text: STR[id].welcome }]);
     setInput("");
+    if (callActiveRef.current) {
+      // Keep the call alive across a language change and greet in the new
+      // language by voice; restart recognition after speaking.
+      setMessages((m) => [...m, { from: "bot", text: STR[id].welcome }]);
+      speak(STR[id].welcome, () => {
+        if (callActiveRef.current) restartRecognitionForLang();
+      }, id, SHORT_ANSWERS[id].welcome);
+    } else {
+      setMessages([{ from: "bot", text: STR[id].welcome }]);
+    }
   };
 
   const send = (rawText) => {
@@ -1411,6 +1972,13 @@ export default function Chatbot() {
     setTimeout(() => {
       setMessages((m) => [...m, { from: "bot", ...reply }]);
       setTyping(false);
+      if (callActiveRef.current) {
+        const voiceReply = answer(text, langRef.current, { voice: true });
+        speak(voiceReply.text, () => {
+          if (voiceReply.replyLang !== lang && callActiveRef.current)
+            restartRecognitionForLang();
+        }, voiceReply.replyLang, voiceReply.spoken);
+      }
     }, 650);
   };
 
@@ -1420,7 +1988,7 @@ export default function Chatbot() {
         <div
           className="w-[calc(100vw-2rem)] max-w-[360px] rounded-3xl bg-white text-[#051836] border border-blue-100 shadow-2xl overflow-hidden flex flex-col"
           role="dialog"
-          dir={lang === "ar" ? "rtl" : "ltr"}
+          dir={["ar", "fa", "ps"].includes(lang) ? "rtl" : "ltr"}
           aria-label="Arxolon Technologies chat assistant"
         >
           <div className="bg-gradient-to-r from-[#051836] to-[#0B428A] text-white p-4">

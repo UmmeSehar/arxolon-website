@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { Bot, X, Send, MessageCircle } from "lucide-react";
 
 // Arxolon Technologies — free smart FAQ chatbot (no paid API, all in code)
-// Select Language: English (default), Roman Urdu, Roman Punjabi, Spanish, Arabic.
-// Keyword matching understands English + Roman Urdu + Roman Punjabi in every language.
+// Select Language: English (default), Roman Urdu, Spanish, Arabic, Turkish, French, German.
+// Keyword matching understands English + Roman Urdu in every language.
 // Price rule: never quote a price — always direct to WhatsApp contact.
 
 const WA = "https://wa.me/923241282633";
@@ -12,9 +12,11 @@ const WA = "https://wa.me/923241282633";
 const LANGS = [
   { id: "en", label: "English" },
   { id: "ur", label: "Urdu" },
-  { id: "pa", label: "Punjabi" },
   { id: "es", label: "Español" },
   { id: "ar", label: "العربية" },
+  { id: "tr", label: "Türkçe" },
+  { id: "fr", label: "Français" },
+  { id: "de", label: "Deutsch" },
 ];
 
 function waLink(topic) {
@@ -41,7 +43,7 @@ const STR = {
       "Contact",
     ],
     welcome:
-      "Assalam o Alaikum! I am the Arxolon Technologies assistant. Ask me anything about websites, social media, logos or videos — or tap a button below.",
+      "Hi! I am the Arxolon Technologies assistant. Ask me anything about websites, social media, logos or videos — or tap a button below.",
     linkLabels: {
       services: "View Services",
       allServices: "View All Services",
@@ -75,7 +77,7 @@ const STR = {
     },
     answers: {
       greeting:
-        "Wa Alaikum Assalam! I am the Arxolon Technologies assistant. You can ask me anything about websites, social media, logos, videos or apps — or tap one of the buttons below.",
+        "Hi! I am the Arxolon Technologies assistant. You can ask me anything about websites, social media, logos, videos or apps — or tap one of the buttons below.",
       price:
         "We quote the price after reviewing your project, because every business has different needs — for example, a 5-page website and an online store do not cost the same. Please contact us on WhatsApp with your requirement and we will give you a clear, final quote with no hidden charges.",
       time:
@@ -131,7 +133,7 @@ const STR = {
       "Contact",
     ],
     welcome:
-      "Assalam o Alaikum! Main Arxolon Technologies ka assistant hoon. Website, social media, logo ya video — jo poochna hai likh dein, ya button dabayein.",
+      "Hi! Main Arxolon Technologies ka assistant hoon. Website, social media, logo ya video — jo poochna hai likh dein, ya button dabayein.",
     linkLabels: {
       services: "Services Dekhein",
       allServices: "Saari Services Dekhein",
@@ -165,7 +167,7 @@ const STR = {
     },
     answers: {
       greeting:
-        "Wa Alaikum Assalam! Main Arxolon Technologies ka assistant hoon. Aap website, social media, logo, video ya app ke baare mein kuch bhi pooch sakte hain — ya neeche diye buttons dabayein.",
+        "Hi! Main Arxolon Technologies ka assistant hoon. Aap website, social media, logo, video ya app ke baare mein kuch bhi pooch sakte hain — ya neeche diye buttons dabayein.",
       price:
         "Price project dekh kar quote ki jati hai, kyun ke har business ki zaroorat alag hoti hai — masalan 5 page ki website aur online store ki price ek jaisi nahi hoti. Aap WhatsApp par hum se contact karke apni requirement bhej dein, hum saaf aur final quote dein ge, koi hidden charges nahi honge.",
       time:
@@ -200,96 +202,6 @@ const STR = {
         "Bohat shukriya! Agar aur kuch poochna ho to yahin likh dein, ya seedha WhatsApp par baat kar lein — hum khushi se guide karein ge.",
       fallback:
         "Samajh gaya. Is baare mein behtar jawab ke liye aap WhatsApp par humari team se seedha baat kar lein, ya neeche diye buttons mein se koi chun lein — services, price, time ya contact. Main yahin hoon madad ke liye.",
-    },
-  },
-  pa: {
-    selectLanguage: "Boli Chuno / Select Language",
-    openLabel: "Let's Chat",
-    closeLabel: "Band Karo",
-    headerSub: "Online · jawab foran milda hai",
-    typing: "Likh reha hai…",
-    placeholder: "Apna sawal likho…",
-    sendLabel: "Message bhejo",
-    closeChat: "Chat band karo",
-    waBtn: "WhatsApp Te Gall Karo",
-    waAria: "WhatsApp te chat karo",
-    quick: [
-      "Services ki ki ne?",
-      "Price kinni hovegi?",
-      "Time kinna lagega?",
-      "Portfolio vikhao",
-      "Contact",
-    ],
-    welcome:
-      "Assalam o Alaikum! Main Arxolon Technologies da assistant haan. Website, social media, logo ya video — jo puchna hai likh deyo, ya button dabao.",
-    linkLabels: {
-      services: "Services Vekho",
-      allServices: "Saariyan Services Vekho",
-      seo: "SEO Tips Parho",
-      website: "Website Development Details",
-      app: "Mobile App Details",
-      logo: "Logo & Branding Details",
-      video: "Video Editing Details",
-      ecommerce: "E-Commerce Store Details",
-      social: "Social Media Marketing Details",
-      graphic: "Graphic Design Details",
-    },
-    waTopics: {
-      price: "Mainu apne project di price quote chahidi hai. Meri requirement eh hai:",
-      time: "Mainu apne project di timeline janni hai.",
-      portfolio: "Mainu tuhada portfolio / sample work vekhna hai.",
-      contact: "Mainu Arxolon Technologies naal gall karni hai.",
-      location: "Main tuhadi location / meeting bare puchna chaunda haan.",
-      seo: "Mainu apni website di SEO bare gall karni hai.",
-      website: "Mainu apne business layi website banwani hai.",
-      app: "Mainu mobile app banwana hai.",
-      logo: "Mainu logo / brand identity banwani hai.",
-      video: "Mainu video editing karwani hai.",
-      ecommerce: "Mainu online store banwana hai.",
-      social: "Mainu social media marketing / management chahidi hai.",
-      graphic: "Mainu graphic design da kaam karwana hai.",
-      services: "Mainu tuhadiyan services bare maloomat chahidi hai.",
-      start: "Main apna project shuru karna chaunda haan. Meri requirement eh hai:",
-      thanks: "",
-      fallback: (raw) => `Mera sawal eh hai: ${raw}`,
-    },
-    answers: {
-      greeting:
-        "Wa Alaikum Assalam! Main Arxolon Technologies da assistant haan. Tusi website, social media, logo, video ya app bare kujh vi puch sakde ho — ya thalle ditte button dabao.",
-      price:
-        "Price project vekh ke quote kiti jandi hai, kyunke har business di lor alag hundi hai — maslan 5 page di website te online store di price ik jaisi nahi hundi. Tusi WhatsApp te saade naal contact karke apni requirement bhej deyo, asi saaf te final quote devange, koi hidden charges nahi honge.",
-      time:
-        "Time project te depend karda hai. Aam business website aam tor te 1 ton 3 hafteyan vich tayyar ho jandi hai jad content ready hove. Logo te design da kaam kujh dinaan vich ho janda hai, te social media management monthly chalda hai. Apna project daso, asi clear timeline devange.",
-      portfolio:
-        "Saada kaam homepage de Creative Showcase vich vekhya ja sakda hai, te har service de page te us di tafseel vi hai. Je tusi apni industry jaisa specific sample vekhna chaunde ho taan WhatsApp te message karo, asi relevant kaam bhej devange.",
-      contact:
-        "Tusi saade naal call ya WhatsApp te +92 324 1282633 te rabta kar sakde ho, ya email karo info.arxolontech@gmail.com te. Asi Model Town, Lahore vich haan te poore Pakistan de clients naal online kaam karde haan.",
-      location:
-        "Arxolon Technologies Model Town, Lahore, Pakistan vich hai. Asi Lahore ton ilawa poore Pakistan te bahar de clients naal vi online kaam karde haan — meetings WhatsApp te ho jandiyan ne.",
-      seo:
-        "Har website naal asi basic on-page SEO setup karde haan — page titles, descriptions, headings te sitemap — taake Google tuhade pages index kar sake. Zyada traffic layi service pages, blog content te regular social posts madad karde ne, jis vich asi guide vi karde haan.",
-      website:
-        "Asi fast, mobile-friendly business websites banande haan — company profile, service pages, online store ya custom web app. Har website vich WhatsApp button, contact form te basic SEO setup shamil hunda hai taake visitors seedha tuhade naal rabta kar sakan.",
-      app:
-        "Asi Android te iOS dono layi mobile apps banande haan, saaf design te secure login naal. Play Store te App Store te publish karan vich vi madad karde haan. Je tuhade repeat customers zyada ne taan app faidemand hai, warna pehlan website behtar rehndi hai — asi honestly guide karange.",
-      logo:
-        "Asi logo de multiple original concepts dinde haan, phir tuhadi pasand nu refine karde haan. Final files vich transparent PNG, print-ready te editable vector files (AI, SVG, PDF) milde ne jo tuhadi malkiyat hunde ne. Business card te social media kit vi add ho sakda hai.",
-      video:
-        "Asi Instagram Reels, TikTok shorts, promotional ads te YouTube videos edit karde haan — subtitles, smooth transitions te saaf audio naal. Tusi raw clips bhej deyo, asi post karan layi tayyar video devange. Monthly packages vi ne.",
-      ecommerce:
-        "Asi fashion te retail brands layi online stores banande haan Shopify ya WooCommerce te — product catalogue, size/colour options, fast checkout te Cash on Delivery naal. Order manage karna vi asaan rakheya janda hai.",
-      social:
-        "Asi social media diyan dono cheezan karde haan: account management (monthly calendar, regular posts, captions) te paid marketing (Facebook, Instagram, TikTok ads jo WhatsApp enquiries lainde ne). Weekly reporting naal tuhanu pata rehnda hai paisa kithe ja reha hai.",
-      graphic:
-        "Asi graphic design vich social media posts, flyers, brochures, ad banners, packaging te company profiles banande haan — tuhade brand colours naal consistent. Print-ready te high-resolution files mildiyan ne.",
-      services:
-        "Arxolon Technologies diyan 9 services ne: Website Development, Web Design, Social Media Marketing, Social Media Account Management, Mobile App Development, Graphic Design, Video Editing, E-Commerce Fashion & Retail Store, te Logos & Brand Identity. Kis service di tafseel chahidi hai?",
-      start:
-        "Shuru karna bohat asaan hai: WhatsApp te apni requirement bhej deyo. Asi pehlan tuhadi lor samjhange, phir saaf quote te timeline devange. Kaam milestones vich hunda hai taake tusi har step te progress vekh sako.",
-      thanks:
-        "Bohat shukriya! Je hor kujh puchna hove taan ethe likh deyo, ya seedha WhatsApp te gall kar lo — asi khushi naal guide karange.",
-      fallback:
-        "Samajh gaya. Is bare behtar jawab layi tusi WhatsApp te saadi team naal seedha gall kar lo, ya thalle ditte buttonan vicho koi chun lo — services, price, time ya contact. Main ethe hi haan madad layi.",
     },
   },
   es: {
@@ -364,20 +276,128 @@ const STR = {
       fallback:"فهمت. للحصول على إجابة أفضل، تحدث مباشرة مع فريقنا عبر واتساب أو اختر أحد الأزرار بالأسفل: الخدمات أو السعر أو الوقت أو التواصل. أنا هنا لمساعدتك.",
     },
   },
+  tr: {
+    selectLanguage: "Dil Seçin",
+    openLabel: "Let's Chat",
+    closeLabel: "Kapat",
+    headerSub: "Çevrimiçi · anında yanıt verir",
+    typing: "Yazıyor…",
+    placeholder: "Sorunuzu yazın…",
+    sendLabel: "Mesaj gönder",
+    closeChat: "Sohbeti kapat",
+    waBtn: "WhatsApp'tan Sohbet Et",
+    waAria: "WhatsApp'tan sohbet et",
+    quick: ["Hangi hizmetleri sunuyorsunuz?","Fiyatı ne kadar?","Ne kadar sürer?","Portföyü göster","İletişim"],
+    welcome: "Merhaba! Ben Arxolon Technologies asistanıyım. Web siteleri, sosyal medya, logolar veya videolar hakkında bana her şeyi sorabilirsiniz — ya da aşağıdaki bir düğmeye dokunun.",
+    linkLabels: { services:"Hizmetleri Gör", allServices:"Tüm Hizmetleri Gör", seo:"SEO İpuçlarını Oku", website:"Web Sitesi Geliştirme Detayları", app:"Mobil Uygulama Detayları", logo:"Logo ve Marka Detayları", video:"Video Düzenleme Detayları", ecommerce:"E-Ticaret Mağazası Detayları", social:"Sosyal Medya Pazarlama Detayları", graphic:"Grafik Tasarım Detayları" },
+    waTopics: { price:"Projem için fiyat teklifi istiyorum. Gereksinimim şu:", time:"Projemin zaman çizelgesini öğrenmek istiyorum.", portfolio:"Portföyünüzü / örnek çalışmalarınızı görmek istiyorum.", contact:"Arxolon Technologies ile konuşmak istiyorum.", location:"Konumunuz / bir toplantı hakkında sormak istiyorum.", seo:"Web sitemin SEO'su hakkında konuşmak istiyorum.", website:"İşletmem için bir web sitesi istiyorum.", app:"Bir mobil uygulama geliştirmek istiyorum.", logo:"Bir logo / marka kimliği tasarlatmak istiyorum.", video:"Video düzenleme hizmetine ihtiyacım var.", ecommerce:"Bir çevrimiçi mağaza istiyorum.", social:"Sosyal medya pazarlama / yönetimine ihtiyacım var.", graphic:"Grafik tasarım çalışmasına ihtiyacım var.", services:"Hizmetleriniz hakkında bilgi istiyorum.", start:"Projeme başlamak istiyorum. Gereksinimim şu:", thanks:"", fallback:(raw)=>`Sorum şu: ${raw}` },
+    answers: {
+      greeting:"Merhaba! Ben Arxolon Technologies asistanıyım. Web siteleri, sosyal medya, logolar, videolar veya uygulamalar hakkında bana her şeyi sorabilirsiniz — ya da aşağıdaki düğmelerden birine dokunun.",
+      price:"Fiyatı projenizi inceledikten sonra teklif ediyoruz, çünkü her işletmenin ihtiyaçları farklıdır — örneğin 5 sayfalık bir web sitesi ile bir çevrimiçi mağaza aynı fiyata mal olmaz. Lütfen gereksiniminizle WhatsApp üzerinden bizimle iletişime geçin, gizli ücret olmadan net ve nihai bir teklif verelim.",
+      time:"Süre projeye bağlıdır. Tipik bir işletme web sitesi, içerik hazır olduktan sonra genellikle 1 ila 3 hafta içinde hazır olur. Logo ve tasarım çalışması birkaç gün sürer, sosyal medya yönetimi aylık devam eder. Projenizi anlatın, size net bir zaman çizelgesi verelim.",
+      portfolio:"Çalışmalarımızı ana sayfadaki Creative Showcase'de görebilirsiniz, her hizmet sayfasında da detayları var. Sektörünüzden belirli bir örnek isterseniz WhatsApp'tan bize yazın, ilgili çalışmaları gönderelim.",
+      contact:"Bize +92 324 1282633 numarasından WhatsApp ile ulaşabilir veya info.arxolontech@gmail.com adresine e-posta gönderebilirsiniz. Model Town, Lahor'dayız ve Pakistan genelindeki müşterilerle çevrimiçi çalışıyoruz.",
+      location:"Arxolon Technologies, Model Town, Lahor, Pakistan'dadır. Lahor'un yanı sıra Pakistan genelinde ve yurt dışındaki müşterilerle de çevrimiçi çalışıyoruz — toplantılar WhatsApp üzerinden yapılır.",
+      seo:"Her web sitesi temel sayfa içi SEO kurulumu içerir — sayfa başlıkları, açıklamalar, başlıklar ve site haritası — böylece Google sayfalarınızı dizine ekleyebilir. Daha fazla trafik için hizmet sayfaları, blog içeriği ve düzenli sosyal medya paylaşımları yardımcı olur, bu konuda da sizi yönlendiririz.",
+      website:"Hızlı, mobil uyumlu işletme web siteleri oluşturuyoruz — şirket profilleri, hizmet sayfaları, çevrimiçi mağazalar veya özel web uygulamaları. Her web sitesi WhatsApp düğmesi, iletişim formu ve temel SEO kurulumu içerir, böylece ziyaretçiler size doğrudan ulaşabilir.",
+      app:"Hem Android hem iOS için, temiz tasarım ve güvenli giriş ile mobil uygulamalar geliştiriyoruz. Play Store ve App Store'da yayınlamaya da yardımcı oluyoruz. Çok sayıda tekrar müşteriniz varsa uygulama değerlidir, aksi halde önce web sitesi daha iyidir — sizi dürüstçe yönlendireceğiz.",
+      logo:"Birden fazla özgün logo konsepti sunuyor, sonra beğendiğinizi geliştiriyoruz. Nihai dosyalar şeffaf PNG, baskıya hazır ve düzenlenebilir vektör dosyaları (AI, SVG, PDF) içerir ve bunlar size aittir. Kartvizit ve sosyal medya kiti de eklenebilir.",
+      video:"Instagram Reels, TikTok kısa videoları, tanıtım reklamları ve YouTube videoları düzenliyoruz — altyazı, akıcı geçişler ve temiz ses ile. Ham kliplerinizi gönderin, yayınlamaya hazır videoları geri gönderelim. Aylık paketler de mevcuttur.",
+      ecommerce:"Moda ve perakende markaları için Shopify veya WooCommerce üzerinde çevrimiçi mağazalar oluşturuyoruz — ürün kataloğu, beden/renk seçenekleri, hızlı ödeme ve kapıda ödeme. Sipariş yönetimi de basit tutulur.",
+      social:"Sosyal medyanın her iki tarafını da yapıyoruz: hesap yönetimi (aylık takvim, düzenli paylaşımlar, açıklamalar) ve ücretli pazarlama (WhatsApp sorguları getiren Facebook, Instagram ve TikTok reklamları). Haftalık raporlama paranızın nereye gittiğini gösterir.",
+      graphic:"Grafik tasarımımız sosyal medya paylaşımları, el ilanları, broşürler, reklam bannerları, ambalaj ve şirket profillerini kapsar — marka renklerinizle tutarlı. Baskıya hazır, yüksek çözünürlüklü dosyalar alırsınız.",
+      services:"Arxolon Technologies 9 hizmet sunar: Web Sitesi Geliştirme, Web Tasarımı, Sosyal Medya Pazarlaması, Sosyal Medya Hesap Yönetimi, Mobil Uygulama Geliştirme, Grafik Tasarım, Video Düzenleme, E-Ticaret Moda ve Perakende Mağazası ve Logolar ve Marka Kimliği. Hangi hizmet hakkında detay istersiniz?",
+      start:"Başlamak çok kolay: gereksiniminizi WhatsApp üzerinden gönderin. Önce ihtiyaçlarınızı anlıyor, sonra net bir teklif ve zaman çizelgesi veriyoruz. Çalışma aşamalar halinde ilerler, böylece her adımda ilerlemeyi görebilirsiniz.",
+      thanks:"Teşekkürler! Başka bir şey sormak isterseniz buraya yazın veya doğrudan WhatsApp üzerinden bizimle konuşun — sizi yönlendirmekten mutluluk duyarız.",
+      fallback:"Anlaşıldı. Bu konuda daha iyi bir yanıt için lütfen WhatsApp üzerinden ekibimizle doğrudan konuşun veya aşağıdaki düğmelerden birini seçin — hizmetler, fiyat, süre veya iletişim. Yardım etmek için buradayım.",
+    },
+  },
+  fr: {
+    selectLanguage: "Choisir la langue",
+    openLabel: "Let's Chat",
+    closeLabel: "Fermer",
+    headerSub: "En ligne · répond instantanément",
+    typing: "Écrit…",
+    placeholder: "Écrivez votre question…",
+    sendLabel: "Envoyer le message",
+    closeChat: "Fermer le chat",
+    waBtn: "Discuter sur WhatsApp",
+    waAria: "Discuter sur WhatsApp",
+    quick: ["Quels services proposez-vous ?","Combien ça coûte ?","Combien de temps cela prendra-t-il ?","Voir le portfolio","Contact"],
+    welcome: "Bonjour ! Je suis l'assistant d'Arxolon Technologies. Posez-moi vos questions sur les sites web, les réseaux sociaux, les logos ou les vidéos — ou touchez un bouton ci-dessous.",
+    linkLabels: { services:"Voir les services", allServices:"Voir tous les services", seo:"Lire les conseils SEO", website:"Détails du développement web", app:"Détails de l'application mobile", logo:"Détails logo et marque", video:"Détails du montage vidéo", ecommerce:"Détails de la boutique en ligne", social:"Détails du marketing sur les réseaux sociaux", graphic:"Détails du design graphique" },
+    waTopics: { price:"Je souhaite un devis pour mon projet. Mon besoin est :", time:"Je souhaite connaître le délai de mon projet.", portfolio:"Je souhaite voir votre portfolio / exemples de travaux.", contact:"Je souhaite parler à Arxolon Technologies.", location:"Je souhaite poser une question sur votre emplacement / un rendez-vous.", seo:"Je souhaite discuter du SEO de mon site web.", website:"Je souhaite un site web pour mon entreprise.", app:"Je souhaite développer une application mobile.", logo:"Je souhaite créer un logo / une identité de marque.", video:"J'ai besoin de services de montage vidéo.", ecommerce:"Je souhaite une boutique en ligne.", social:"J'ai besoin de marketing / gestion des réseaux sociaux.", graphic:"J'ai besoin de travaux de design graphique.", services:"Je souhaite des informations sur vos services.", start:"Je souhaite démarrer mon projet. Mon besoin est :", thanks:"", fallback:(raw)=>`Ma question est : ${raw}` },
+    answers: {
+      greeting:"Bonjour ! Je suis l'assistant d'Arxolon Technologies. Vous pouvez me poser vos questions sur les sites web, les réseaux sociaux, les logos, les vidéos ou les applications — ou toucher l'un des boutons ci-dessous.",
+      price:"Nous établissons le prix après avoir examiné votre projet, car chaque entreprise a des besoins différents — par exemple, un site web de 5 pages et une boutique en ligne ne coûtent pas le même prix. Veuillez nous contacter sur WhatsApp avec votre besoin et nous vous donnerons un devis clair et final, sans frais cachés.",
+      time:"Le délai dépend du projet. Un site web d'entreprise typique est généralement prêt en 1 à 3 semaines une fois le contenu prêt. Le travail de logo et de design prend quelques jours, et la gestion des réseaux sociaux est mensuelle. Parlez-nous de votre projet et nous vous donnerons un délai clair.",
+      portfolio:"Vous pouvez voir notre travail dans le Creative Showcase de la page d'accueil, et chaque page de service contient aussi ses détails. Si vous souhaitez un exemple précis de votre secteur, écrivez-nous sur WhatsApp et nous vous enverrons des travaux pertinents.",
+      contact:"Vous pouvez nous contacter sur WhatsApp au +92 324 1282633, ou par e-mail à info.arxolontech@gmail.com. Nous sommes à Model Town, Lahore, et travaillons en ligne avec des clients dans tout le Pakistan.",
+      location:"Arxolon Technologies se trouve à Model Town, Lahore, au Pakistan. Outre Lahore, nous travaillons aussi en ligne avec des clients dans tout le Pakistan et à l'étranger — les réunions se font sur WhatsApp.",
+      seo:"Chaque site web comprend une configuration SEO de base sur la page — titres, descriptions, en-têtes et plan du site — afin que Google puisse indexer vos pages. Pour plus de trafic, les pages de services, le contenu de blog et les publications régulières sur les réseaux sociaux aident, et nous vous guidons aussi là-dessus.",
+      website:"Nous créons des sites web d'entreprise rapides et adaptés aux mobiles — profils d'entreprise, pages de services, boutiques en ligne ou applications web personnalisées. Chaque site comprend un bouton WhatsApp, un formulaire de contact et un SEO de base pour que les visiteurs vous contactent directement.",
+      app:"Nous développons des applications mobiles pour Android et iOS, avec un design épuré et une connexion sécurisée. Nous aidons aussi à publier sur le Play Store et l'App Store. Si vous avez beaucoup de clients fidèles, une application vaut le coup, sinon un site web d'abord est préférable — nous vous guiderons honnêtement.",
+      logo:"Nous proposons plusieurs concepts de logo originaux, puis affinons celui que vous aimez. Les fichiers finaux comprennent un PNG transparent, des fichiers prêts à imprimer et des fichiers vectoriels modifiables (AI, SVG, PDF) qui vous appartiennent. Une carte de visite et un kit réseaux sociaux peuvent aussi être ajoutés.",
+      video:"Nous montons des Reels Instagram, des vidéos courtes TikTok, des publicités promotionnelles et des vidéos YouTube — avec sous-titres, transitions fluides et audio propre. Envoyez-nous vos clips bruts et nous vous renverrons des vidéos prêtes à publier. Des forfaits mensuels sont aussi disponibles.",
+      ecommerce:"Nous créons des boutiques en ligne pour les marques de mode et de vente au détail sur Shopify ou WooCommerce — catalogue de produits, options de taille/couleur, paiement rapide et paiement à la livraison. La gestion des commandes reste simple aussi.",
+      social:"Nous faisons les deux aspects des réseaux sociaux : la gestion de comptes (calendrier mensuel, publications régulières, légendes) et le marketing payant (publicités Facebook, Instagram et TikTok qui apportent des demandes WhatsApp). Les rapports hebdomadaires montrent où va votre argent.",
+      graphic:"Notre design graphique couvre les publications sur les réseaux sociaux, les flyers, les brochures, les bannières publicitaires, l'emballage et les profils d'entreprise — en cohérence avec les couleurs de votre marque. Vous recevez des fichiers haute résolution prêts à imprimer.",
+      services:"Arxolon Technologies propose 9 services : Développement Web, Design Web, Marketing sur les Réseaux Sociaux, Gestion de Comptes de Réseaux Sociaux, Développement d'Applications Mobiles, Design Graphique, Montage Vidéo, Boutique E-Commerce Mode et Retail, et Logos et Identité de Marque. Sur quel service souhaitez-vous des détails ?",
+      start:"Commencer est très facile : envoyez votre besoin sur WhatsApp. Nous comprenons d'abord vos besoins, puis donnons un devis et un délai clairs. Le travail se fait par étapes pour que vous voyiez l'avancement à chaque pas.",
+      thanks:"Merci ! Si vous avez autre chose à demander, écrivez-le ici ou parlez-nous directement sur WhatsApp — nous serons heureux de vous guider.",
+      fallback:"Compris. Pour une meilleure réponse, parlez directement à notre équipe sur WhatsApp ou choisissez l'un des boutons ci-dessous — services, prix, délai ou contact. Je suis là pour vous aider.",
+    },
+  },
+  de: {
+    selectLanguage: "Sprache auswählen",
+    openLabel: "Let's Chat",
+    closeLabel: "Schließen",
+    headerSub: "Online · antwortet sofort",
+    typing: "Schreibt…",
+    placeholder: "Schreiben Sie Ihre Frage…",
+    sendLabel: "Nachricht senden",
+    closeChat: "Chat schließen",
+    waBtn: "Auf WhatsApp chatten",
+    waAria: "Auf WhatsApp chatten",
+    quick: ["Welche Leistungen bieten Sie an?","Was kostet das?","Wie lange dauert das?","Portfolio zeigen","Kontakt"],
+    welcome: "Hallo! Ich bin der Assistent von Arxolon Technologies. Fragen Sie mich alles über Websites, Social Media, Logos oder Videos — oder tippen Sie unten auf eine Schaltfläche.",
+    linkLabels: { services:"Leistungen ansehen", allServices:"Alle Leistungen ansehen", seo:"SEO-Tipps lesen", website:"Details zur Website-Entwicklung", app:"Details zur mobilen App", logo:"Details zu Logo & Marke", video:"Details zum Videoschnitt", ecommerce:"Details zum Online-Shop", social:"Details zum Social-Media-Marketing", graphic:"Details zum Grafikdesign" },
+    waTopics: { price:"Ich brauche ein Preisangebot für mein Projekt. Meine Anforderung ist:", time:"Ich möchte den Zeitrahmen für mein Projekt wissen.", portfolio:"Ich möchte Ihr Portfolio / Arbeitsbeispiele sehen.", contact:"Ich möchte mit Arxolon Technologies sprechen.", location:"Ich möchte nach Ihrem Standort / einem Termin fragen.", seo:"Ich möchte über SEO für meine Website sprechen.", website:"Ich möchte eine Website für mein Unternehmen.", app:"Ich möchte eine mobile App entwickeln lassen.", logo:"Ich möchte ein Logo / eine Markenidentität gestalten lassen.", video:"Ich brauche Videoschnitt-Leistungen.", ecommerce:"Ich möchte einen Online-Shop.", social:"Ich brauche Social-Media-Marketing / -Betreuung.", graphic:"Ich brauche Grafikdesign-Arbeiten.", services:"Ich brauche Informationen über Ihre Leistungen.", start:"Ich möchte mein Projekt starten. Meine Anforderung ist:", thanks:"", fallback:(raw)=>`Meine Frage ist: ${raw}` },
+    answers: {
+      greeting:"Hallo! Ich bin der Assistent von Arxolon Technologies. Sie können mich alles über Websites, Social Media, Logos, Videos oder Apps fragen — oder tippen Sie auf eine der Schaltflächen unten.",
+      price:"Wir erstellen den Preis nach Prüfung Ihres Projekts, weil jedes Unternehmen andere Bedürfnisse hat — zum Beispiel kosten eine 5-seitige Website und ein Online-Shop nicht gleich viel. Bitte kontaktieren Sie uns mit Ihrer Anforderung über WhatsApp, und wir geben Ihnen ein klares, endgültiges Angebot ohne versteckte Kosten.",
+      time:"Der Zeitrahmen hängt vom Projekt ab. Eine typische Unternehmenswebsite ist in der Regel in 1 bis 3 Wochen fertig, sobald die Inhalte bereit sind. Logo- und Designarbeiten dauern ein paar Tage, und Social-Media-Betreuung läuft monatlich. Erzählen Sie uns von Ihrem Projekt, und wir geben Ihnen einen klaren Zeitrahmen.",
+      portfolio:"Sie können unsere Arbeit im Creative Showcase auf der Startseite sehen, und jede Leistungsseite enthält auch ihre Details. Wenn Sie ein bestimmtes Beispiel aus Ihrer Branche möchten, schreiben Sie uns auf WhatsApp, und wir senden Ihnen relevante Arbeiten.",
+      contact:"Sie können uns über WhatsApp unter +92 324 1282633 erreichen oder per E-Mail an info.arxolontech@gmail.com. Wir sind in Model Town, Lahore, und arbeiten online mit Kunden in ganz Pakistan.",
+      location:"Arxolon Technologies befindet sich in Model Town, Lahore, Pakistan. Neben Lahore arbeiten wir auch online mit Kunden in ganz Pakistan und im Ausland — Besprechungen finden über WhatsApp statt.",
+      seo:"Jede Website enthält eine grundlegende On-Page-SEO-Einrichtung — Seitentitel, Beschreibungen, Überschriften und eine Sitemap — damit Google Ihre Seiten indexieren kann. Für mehr Traffic helfen Leistungsseiten, Blog-Inhalte und regelmäßige Social-Media-Beiträge, und wir beraten Sie auch dazu.",
+      website:"Wir erstellen schnelle, mobilfreundliche Unternehmenswebsites — Unternehmensprofile, Leistungsseiten, Online-Shops oder individuelle Web-Apps. Jede Website enthält eine WhatsApp-Schaltfläche, ein Kontaktformular und grundlegende SEO-Einrichtung, damit Besucher Sie direkt erreichen können.",
+      app:"Wir entwickeln mobile Apps für Android und iOS, mit sauberem Design und sicherem Login. Wir helfen auch bei der Veröffentlichung im Play Store und App Store. Wenn Sie viele Stammkunden haben, lohnt sich eine App, sonst ist zuerst eine Website besser — wir beraten Sie ehrlich.",
+      logo:"Wir liefern mehrere originelle Logo-Konzepte und verfeinern dann das, das Ihnen gefällt. Die finalen Dateien umfassen transparentes PNG, druckfertige und bearbeitbare Vektordateien (AI, SVG, PDF), die Ihnen gehören. Eine Visitenkarte und ein Social-Media-Kit können auch hinzugefügt werden.",
+      video:"Wir schneiden Instagram Reels, TikTok-Kurzvideos, Werbeclips und YouTube-Videos — mit Untertiteln, flüssigen Übergängen und sauberem Ton. Senden Sie uns Ihre Rohclips, und wir senden Ihnen veröffentlichungsfertige Videos zurück. Monatliche Pakete sind ebenfalls verfügbar.",
+      ecommerce:"Wir erstellen Online-Shops für Mode- und Einzelhandelsmarken auf Shopify oder WooCommerce — Produktkatalog, Größen-/Farboptionen, schneller Checkout und Nachnahme. Auch die Bestellverwaltung bleibt einfach.",
+      social:"Wir machen beide Seiten von Social Media: Kontobetreuung (Monatskalender, regelmäßige Beiträge, Texte) und bezahltes Marketing (Facebook-, Instagram- und TikTok-Anzeigen, die WhatsApp-Anfragen bringen). Wöchentliche Berichte zeigen Ihnen, wohin Ihr Geld geht.",
+      graphic:"Unser Grafikdesign umfasst Social-Media-Beiträge, Flyer, Broschüren, Werbebanner, Verpackungen und Unternehmensprofile — abgestimmt auf Ihre Markenfarben. Sie erhalten druckfertige, hochauflösende Dateien.",
+      services:"Arxolon Technologies bietet 9 Leistungen: Website-Entwicklung, Webdesign, Social-Media-Marketing, Social-Media-Kontobetreuung, Entwicklung mobiler Apps, Grafikdesign, Videoschnitt, E-Commerce-Mode- und Einzelhandels-Shop sowie Logos & Markenidentität. Zu welcher Leistung möchten Sie Details?",
+      start:"Der Start ist sehr einfach: Senden Sie Ihre Anforderung über WhatsApp. Wir verstehen zuerst Ihre Bedürfnisse und geben dann ein klares Angebot und einen Zeitrahmen. Die Arbeit erfolgt in Meilensteinen, damit Sie bei jedem Schritt den Fortschritt sehen können.",
+      thanks:"Vielen Dank! Wenn Sie noch etwas fragen möchten, schreiben Sie es hier oder sprechen Sie direkt mit uns auf WhatsApp — wir beraten Sie gerne.",
+      fallback:"Verstanden. Für eine bessere Antwort sprechen Sie bitte direkt mit unserem Team auf WhatsApp oder wählen Sie eine der Schaltflächen unten — Leistungen, Preis, Zeit oder Kontakt. Ich bin hier, um zu helfen.",
+    },
+  },
 };
 
-// Keyword matching: English + Roman Urdu + Roman Punjabi, same in every language.
+// Keyword matching: English + Roman Urdu, same in every language.
 function detect(raw) {
   const q = raw.toLowerCase();
   const has = (...words) => words.some((w) => q.includes(w));
 
-  if (has("salam", "assalam", "hello", "hi ", "hey", "hola", "مرحبا", "مرحباً", "السلام") || q.trim() === "hi")
+  if (has("salam", "assalam", "hello", "hi ", "hey", "hola", "merhaba", "bonjour", "hallo", "مرحبا", "مرحباً", "السلام") || q.trim() === "hi")
     return { key: "greeting" };
 
   if (
     has(
       "price", "cost", "how much", "kitne", "kitna paisa", "kitni", "kinni", "kinna",
-      "charges", "rate", "budget", "qemat", "mehnga", "sasta", "package", "precio", "cuesta", "costo", "سعر", "تكلفة", "كم"
+      "charges", "rate", "budget", "qemat", "mehnga", "sasta", "package", "precio", "cuesta", "costo", "fiyat", "prix", "combien", "preis", "kosten", "kostet", "سعر", "تكلفة", "كم"
     )
   )
     return { key: "price" };
@@ -385,7 +405,7 @@ function detect(raw) {
   if (
     has(
       "time", "how long", "kitna time", "kitne din", "kinna time", "duration",
-      "kab tak", "kadon", "jaldi", "deadline", "days", "weeks", "hafte", "tiempo", "cuánto tiempo", "وقت", "متى"
+      "kab tak", "kadon", "jaldi", "deadline", "days", "weeks", "hafte", "tiempo", "cuánto tiempo", "süre", "ne kadar sürer", "délai", "combien de temps", "dauer", "wie lange", "وقت", "متى"
     )
   )
     return { key: "time" };
@@ -393,7 +413,7 @@ function detect(raw) {
   if (has("portfolio", "work", "kaam dikhao", "kaam vikhao", "dikhao", "vikhao", "sample", "previous", "examples", "showcase", "show", "portafolio", "أعمال", "معرض"))
     return { key: "portfolio", link: { to: "/services", labelKey: "services" } };
 
-  if (has("contact", "call", "phone", "number", "whatsapp", "email", "rabta", "baat karni", "gall karni", "contacto", "تواصل", "اتصال"))
+  if (has("contact", "call", "phone", "number", "whatsapp", "email", "rabta", "baat karni", "gall karni", "contacto", "iletişim", "kontakt", "تواصل", "اتصال"))
     return { key: "contact" };
 
   if (has("location", "address", "kahan", "kithe", "lahore", "office", "pakistan", "ubicación", "dirección", "عنوان"))
@@ -423,13 +443,13 @@ function detect(raw) {
   if (has("graphic", "design", "flyer", "brochure", "poster", "packaging", "diseño", "تصميم"))
     return { key: "graphic", link: { to: "/services/graphic-design", labelKey: "graphic" } };
 
-  if (has("service", "kya karte", "ki karde", "kya kya", "ki ki", "offer", "kaam kya", "servicios", "خدمات"))
+  if (has("service", "kya karte", "ki karde", "kya kya", "ki ki", "offer", "kaam kya", "servicios", "hizmet", "services", "leistungen", "خدمات"))
     return { key: "services", link: { to: "/services", labelKey: "allServices" } };
 
   if (has("start", "shuru", "order", "book", "hire", "kaise", "kiven", "how to", "empezar", "بدء", "أبدأ"))
     return { key: "start" };
 
-  if (has("shukriya", "thank", "thanks", "acha", "theek hai", "theek hai ji", "ok", "gracias", "شكرا", "شكراً"))
+  if (has("shukriya", "thank", "thanks", "acha", "theek hai", "theek hai ji", "ok", "gracias", "teşekkür", "merci", "danke", "شكرا", "شكراً"))
     return { key: "thanks" };
 
   return { key: "fallback" };

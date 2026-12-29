@@ -331,7 +331,7 @@ export default function Services() {
             <div className="w-full max-w-2xl mx-auto mb-8 rounded-2xl overflow-hidden border border-blue-100 shadow-lg bg-[#F1F5F9]">
               <img
                 src={item.img}
-                alt={item.name}
+                alt={`${item.name} services in Lahore, Pakistan by Arxolon Technologies`}
                 onError={handleImgError}
                 className="w-full h-72 sm:h-96 object-cover live-motion-img"
               />
@@ -457,7 +457,7 @@ export default function Services() {
               <div className="w-full max-w-xl mb-6 overflow-hidden rounded-2xl border border-blue-100 shadow-md">
                 <img
                   src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80"
-                  alt="Handshake and Project Discussion"
+                  alt="Arxolon Technologies team discussing a digital project with a client in Lahore"
                   onError={handleImgError}
                   className="w-full h-60 object-cover rounded-2xl live-motion-img"
                 />

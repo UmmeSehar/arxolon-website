@@ -10,10 +10,12 @@ export default function BlogPost() {
   const { slug } = useParams();
   const post = postBySlug(slug);
   if (!post) return <Navigate to="/blog" replace />;
-  const others = posts.filter((p) => p.slug !== slug);
+  const others = posts.filter((p) => p.slug !== slug).slice(0, 4);
 
   const schema = {
     "@context": "https://schema.org",
+    "@graph": [
+    {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.metaDescription,
@@ -22,15 +24,26 @@ export default function BlogPost() {
     author: { "@type": "Organization", name: "Arxolon Technologies", url: SITE },
     publisher: { "@type": "Organization", name: "Arxolon Technologies", url: SITE },
     mainEntityOfPage: `${SITE}/blog/${post.slug}`,
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+        { "@type": "ListItem", position: 2, name: "Blog", item: SITE + "/blog" },
+        { "@type": "ListItem", position: 3, name: post.title, item: `${SITE}/blog/${post.slug}` },
+      ],
+    },
+    ],
   };
 
   return (
     <div className="pt-20 bg-[#F8FAFC] text-[#051836] min-h-screen">
-      <Seo title={post.metaTitle} description={post.metaDescription} path={`/blog/${post.slug}`} image={post.img} schema={schema} />
+      <Seo title={post.metaTitle} description={post.metaDescription} path={`/blog/${post.slug}`} image={post.img} schema={schema} type="article" />
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <p className="text-xs font-bold text-slate-500 mb-3">
+        <nav aria-label="Breadcrumb" className="text-xs font-bold text-slate-500 mb-3">
+          <Link to="/" className="text-[#0B5ED7]">Home</Link> {" / "}
           <Link to="/blog" className="text-[#0B5ED7]">Blog</Link> · {post.date} · {post.readTime}
-        </p>
+        </nav>
         <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-6">{post.title}</h1>
         <img src={post.img} alt={post.imgAlt} className="w-full h-72 sm:h-96 object-cover rounded-3xl border border-blue-100 shadow-md mb-10" />
         {post.sections.map((sec) => (
@@ -41,6 +54,15 @@ export default function BlogPost() {
             ))}
           </section>
         ))}
+        {post.relatedService && (
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed mt-10">
+            Related service:{" "}
+            <Link to={`/services/${post.relatedService}`} className="text-[#0B5ED7] font-extrabold">
+              explore this service at Arxolon Technologies
+            </Link>{" "}
+            or see <Link to="/services" className="text-[#0B5ED7] font-extrabold">all our digital services in Lahore</Link>.
+          </p>
+        )}
         <div className="bg-white rounded-3xl border border-blue-100 p-6 sm:p-8 text-center mt-12">
           <h2 className="text-xl sm:text-2xl font-extrabold mb-3">Need help with your website or marketing?</h2>
           <p className="text-sm sm:text-base text-slate-600 mb-5">

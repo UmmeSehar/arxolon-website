@@ -183,7 +183,7 @@ export default function About() {
           <div className="w-full max-w-xl overflow-hidden rounded-xl">
             <img
               src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80"
-              alt="Our Approach"
+              alt="Arxolon Technologies approach to web design and digital marketing in Lahore"
               onError={handleImgError}
               className="w-full h-64 object-cover rounded-xl live-motion-img"
             />
@@ -200,7 +200,7 @@ export default function About() {
           <div className="w-full max-w-xl overflow-hidden rounded-xl">
             <img
               src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80"
-              alt="Our Mission"
+              alt="Arxolon Technologies mission to help businesses in Pakistan grow online"
               onError={handleImgError}
               className="w-full h-64 object-cover rounded-xl live-motion-img"
             />
@@ -217,7 +217,7 @@ export default function About() {
           <div className="w-full max-w-xl overflow-hidden rounded-xl mb-6">
             <img
               src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80"
-              alt="Long Term Trust"
+              alt="Long-term client trust at Arxolon Technologies digital agency Lahore"
               onError={handleImgError}
               className="w-full h-64 object-cover rounded-xl live-motion-img"
             />
@@ -260,7 +260,7 @@ export default function About() {
           <div className="w-full max-w-xl mb-8 overflow-hidden rounded-2xl border border-blue-200 shadow-md bg-[#DCEEFF] p-2">
             <img
               src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80"
-              alt="We always strive to provide the best service"
+              alt="Arxolon Technologies team providing website and marketing services in Pakistan"
               onError={handleImgError}
               className="w-full h-72 sm:h-80 object-cover rounded-xl live-motion-img"
             />

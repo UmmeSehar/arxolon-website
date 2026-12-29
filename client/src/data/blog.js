@@ -5,7 +5,7 @@ export const posts = [
     title: "How Much Does a Website Cost in Pakistan? An Honest Guide for Small Businesses",
     metaTitle: "Website Cost in Pakistan — Honest Price Guide | Arxolon Technologies",
     metaDescription:
-      "What does a business website really cost in Pakistan? Arxolon Technologies explains the factors behind website prices, hidden costs to watch for, and how to choose the right package.",
+      "What does a business website cost in Pakistan? Arxolon Technologies explains price factors, hidden costs to watch for, and how to choose the right package.",
     date: "2026-12-30",
     readTime: "5 min read",
     img: "/web-dev.jpg",
@@ -41,7 +41,7 @@ export const posts = [
     title: "Social Media Marketing for Small Businesses in Pakistan: Where to Start",
     metaTitle: "Social Media Marketing for Small Businesses in Pakistan | Arxolon Technologies",
     metaDescription:
-      "A practical starting guide to social media marketing for small businesses in Pakistan — choosing platforms, posting consistently, and running ads that bring WhatsApp enquiries.",
+      "Social media marketing for small businesses in Pakistan: choosing platforms, posting consistently, and running ads that bring WhatsApp enquiries.",
     date: "2026-12-30",
     readTime: "5 min read",
     img: "/social-marketing.jpg",
@@ -77,7 +77,7 @@ export const posts = [
     title: "Instagram Page vs Website: Why Pakistani Businesses Need Both",
     metaTitle: "Instagram Page vs Website for Businesses in Pakistan | Arxolon Technologies",
     metaDescription:
-      "Many Pakistani businesses rely only on Instagram or Facebook. Arxolon Technologies explains why a website still matters for Google search, trust and long-term growth.",
+      "Relying only on Instagram or Facebook? Arxolon Technologies explains why Pakistani businesses still need a website for Google search, trust and growth.",
     date: "2026-12-30",
     readTime: "4 min read",
     img: "/web-design.jpg",
@@ -104,6 +104,226 @@ export const posts = [
         p: [
           "This is not website versus Instagram. Social media creates demand and keeps your brand visible; your website captures searches, explains your offer properly and converts visitors into WhatsApp enquiries and orders. Link them both ways and each makes the other stronger.",
           "Arxolon Technologies builds websites and manages social media under one roof in Lahore, so your pages, posts and Google presence all tell the same story. Message us on WhatsApp if you want an honest review of what your business needs first.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "website-design-company-lahore-guide",
+    title: "How to Choose a Website Design Company in Lahore",
+    metaTitle: "Website Design Company in Lahore — How to Choose | Arxolon Technologies",
+    metaDescription:
+      "Choosing a website design company in Lahore? Judge portfolios, process, mobile design, SEO basics and ownership before you hire. Guide by Arxolon Technologies.",
+    date: "2026-12-30",
+    readTime: "4 min read",
+    img: "/web-design.jpg",
+    imgAlt: "Website design company in Lahore guide for choosing a web design agency in Pakistan",
+    excerpt:
+      "Every agency promises a beautiful website. Here is how Lahore business owners can judge portfolio, process, technical quality and ownership before choosing a website design company.",
+    relatedService: "web-design",
+    sections: [
+      {
+        h: "Look beyond the sales presentation",
+        p: [
+          "Choosing a website design company in Lahore can feel confusing because every agency promises a beautiful website, fast delivery and complete support. The real difference appears in how well a team understands your business, your customers and the action you want visitors to take. A good partner asks questions before showing designs and explains choices in simple, honest language.",
+          "Look at previous work with a practical eye rather than only admiring colours and animations. Can you quickly understand what each business offers, find contact details and move towards an enquiry without getting lost? Ask whether the examples are live websites, whether they work well on mobile phones, and whether the agency can design for your industry instead of copying one repeated layout everywhere.",
+        ],
+      },
+      {
+        h: "Ask how the project will actually run",
+        p: [
+          "A reliable website design company should explain its process before work begins, from gathering content and planning pages to design, development, testing and launch. You should know what material you need to provide, when you will review progress, and how revisions are handled. Clear stages prevent misunderstandings and help both sides keep the project moving without unnecessary delays or confusion.",
+          "Communication matters as much as design skill, especially when you are busy running your business. Notice whether replies are clear, whether technical terms are explained, and whether the team listens before suggesting features. If simple questions receive vague answers during the sales stage, support after launch may also be difficult. Choose people who make decisions easier, not people who add pressure.",
+        ],
+      },
+      {
+        h: "Check mobile, speed, SEO and ownership",
+        p: [
+          "Ask about the technical foundations behind the design, including mobile responsiveness, loading speed, secure browsing, search engine basics and easy editing after launch. Your pages should have clear headings, useful titles and descriptions, and a structure that helps Google understand your services. A website that looks impressive on a desktop but frustrates phone users will lose enquiries before they begin.",
+          "Ownership is another detail many business owners discover too late. Your domain, hosting account, website files and important logins should remain under your control, with access shared safely when needed. Ask what happens if you later change developers, who provides training, and how backups are handled. A professional agency will welcome these questions because transparency protects both the client and the relationship.",
+        ],
+      },
+      {
+        h: "Compare value, not empty promises",
+        p: [
+          "When comparing proposals, look beyond the total figure and study what is actually included. Content writing, product uploads, basic search setup, training and post-launch support can change the real value of an offer. Be careful with promises that sound too certain, especially claims about instant rankings or certain sales. Honest agencies explain possibilities, timelines and responsibilities without exaggerating expected results.",
+          "At Arxolon Technologies, we design websites for businesses in Lahore, across Pakistan and for clients abroad, with clear communication and practical guidance at every stage. If you are planning a new website or improving an existing one, message us on WhatsApp and tell us about your business. We will discuss suitable options honestly and help you choose a direction that fits your goals.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "social-media-marketing-agency-pakistan",
+    title: "What a Social Media Marketing Agency in Pakistan Actually Does for Your Business",
+    metaTitle: "Social Media Marketing Agency in Pakistan — What It Does | Arxolon Technologies",
+    metaDescription:
+      "What does a social media marketing agency in Pakistan do? Content, design, Reels, ads, community management and reporting, explained by Arxolon Technologies.",
+    date: "2026-12-30",
+    readTime: "4 min read",
+    img: "/social-marketing.jpg",
+    imgAlt: "Social media marketing agency in Pakistan managing content, ads and WhatsApp enquiries",
+    excerpt:
+      "Posting pictures is only a small part of the job. Here is what a social media marketing agency in Pakistan should plan, create, manage and report for your business.",
+    relatedService: "social-media-marketing",
+    sections: [
+      {
+        h: "It starts with strategy, not random posts",
+        p: [
+          "A social media marketing agency in Pakistan does much more than upload attractive posts whenever time allows. Its work begins with understanding your products, customers, competitors and business goals, then turning that knowledge into a clear content direction. Good planning decides what to publish, which platforms deserve attention, how your brand should sound, and what action each post should encourage from viewers.",
+          "For a local shop, the goal may be visits, calls or WhatsApp enquiries, while an online store may focus on product discovery and orders. A service business may need trust, education and bookings instead. When goals are clear from the beginning, content stops being random decoration and becomes part of a practical system that supports enquiries, sales conversations and repeat customer relationships.",
+        ],
+      },
+      {
+        h: "Content creation and consistent posting",
+        p: [
+          "Content creation includes writing captions, designing graphics, planning short videos, choosing suitable images and preparing posts in your brand style. The agency should make your business easy to recognise while keeping every message simple for customers to understand. Strong content answers common questions, shows real products or work, explains benefits clearly, and gives people a reason to contact you instead of scrolling past.",
+          "Consistency is where many businesses struggle because daily operations leave little time for planning and design. An agency prepares a content calendar, schedules approved posts and keeps your pages active even during busy weeks. This steady presence reassures customers that your business is open and responsive, while repeated useful content gradually builds familiarity with your name, services, location and way of working.",
+        ],
+      },
+      {
+        h: "Advertising and customer conversations",
+        p: [
+          "Paid advertising is another important part of agency work when it is planned carefully. Campaigns can introduce your business to nearby customers, promote selected products, or encourage direct messages from people showing interest. A responsible agency defines the audience, prepares clear creative, monitors responses and adjusts campaigns based on enquiry quality rather than chasing empty clicks, likes or comments that never become customers.",
+          "Community management also matters because comments and messages are often where buying decisions begin. Customers may ask about availability, location, delivery or booking before they trust a business enough to continue. An agency can help organise replies, highlight repeated questions for future content, and keep communication polite and consistent. Fast, helpful responses often make the difference between an enquiry and a lost opportunity.",
+        ],
+      },
+      {
+        h: "Reporting you can actually understand",
+        p: [
+          "Reporting should explain what was published, which content attracted meaningful attention, and what should change next. You do not need complicated charts filled with technical language; you need honest insight into enquiries, audience response and campaign direction. A good agency connects activity with business goals, admits what did not work, and uses those lessons to improve future content and advertising decisions.",
+          "Arxolon Technologies helps businesses in Pakistan and abroad plan social media content, manage pages and run focused campaigns without unnecessary confusion. If your pages feel inactive or your posts are not bringing enquiries, message us on WhatsApp and share a little about your business. We will review your current presence and suggest a practical next step suited to your goals and audience.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "logo-design-guide-small-business",
+    title: "Logo Design Guide: What Makes a Logo Work for a Small Business",
+    metaTitle: "Logo Design Guide for Small Businesses | Arxolon Technologies",
+    metaDescription:
+      "Logo design guide for small businesses: simplicity, versatility, colour, typography and process, from Arxolon Technologies, brand identity agency in Pakistan.",
+    date: "2026-12-30",
+    readTime: "4 min read",
+    img: "/brand-logo.jpg",
+    imgAlt: "Logo design and brand identity guide for small businesses in Pakistan",
+    excerpt:
+      "A logo has to work on a shop sign, a phone screen and a delivery box. Here is what makes a small business logo simple, memorable and professional.",
+    relatedService: "logos-brand-identity",
+    sections: [
+      {
+        h: "A logo should be recognised in seconds",
+        p: [
+          "A good logo helps customers recognise your small business quickly, whether they see it on a shop sign, packaging, social media profile or website. It should communicate personality without trying to explain every service you offer. Simple shapes, readable lettering and a clear idea usually work better than detailed artwork that becomes confusing when reduced, printed small or viewed from a distance.",
+          "Your logo also creates a first impression before customers read reviews or speak to your team. A polished, appropriate design suggests care and professionalism, while an unclear or copied mark can make even a reliable business look temporary. The goal is not to follow every design trend, but to create something suitable for your customers, industry and long-term plans for growth.",
+        ],
+      },
+      {
+        h: "Simplicity and versatility come first",
+        p: [
+          "Simplicity makes a logo flexible across the places a small business actually uses it. It should remain clear on invoices, delivery boxes, uniforms, stickers, profile pictures and website headers. Ask to see the design in small sizes and in plain black and white. If the idea disappears without colour, gradients or fine details, it may struggle in everyday printing and digital use.",
+          "Versatility also means having suitable versions for light and dark backgrounds, horizontal spaces and square profile areas. A complete logo set may include a main version, a compact symbol and clear guidance for spacing and colours. These practical variations prevent stretching, awkward cropping and inconsistent presentation, helping your business look organised wherever customers encounter it online, in print or in person.",
+        ],
+      },
+      {
+        h: "Colour and typography carry the personality",
+        p: [
+          "Colour should support the feeling you want customers to associate with your business, not simply reflect a personal favourite. Calm colours may suit professional services, while energetic combinations can work well for food, fashion or entertainment. Whatever you choose, contrast matters because customers must read your name easily. Consistent colours across packaging, posts and signage also strengthen recognition over time.",
+          "Typography deserves the same careful attention as the symbol beside it. Letters should be readable, balanced and appropriate for your audience, without decorative effects that distract from the name. If your business name is long, the designer should test spacing and line breaks carefully. A memorable logo often succeeds because every element feels deliberate, comfortable and easy for customers to recall later.",
+        ],
+      },
+      {
+        h: "Judge concepts in real situations",
+        p: [
+          "A thoughtful design process starts with questions about your customers, competitors, values and future plans. Share examples you like, but explain what attracts you instead of asking for a copy of another brand. Review concepts in real situations, request sensible refinements, and make sure final files are suitable for print, websites and social media before approving the completed identity for launch.",
+          "Arxolon Technologies creates logos and brand identities for small businesses in Pakistan and international clients who want a professional, memorable presence. If you are starting a business or refreshing an old logo, message us on WhatsApp and tell us what you sell and who you serve. We will discuss suitable design directions and help you build a brand customers can recognise with confidence.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "start-online-store-pakistan-guide",
+    title: "How to Start an Online Store in Pakistan: Shopify vs WooCommerce, COD and Delivery",
+    metaTitle: "Start an Online Store in Pakistan — Shopify vs WooCommerce | Arxolon Technologies",
+    metaDescription:
+      "Start an online store in Pakistan: Shopify vs WooCommerce, cash on delivery, courier delivery and launch checks, explained by Arxolon Technologies.",
+    date: "2026-12-30",
+    readTime: "4 min read",
+    img: "/ecommerce-store.jpg",
+    imgAlt: "Starting an online store in Pakistan with Shopify or WooCommerce, COD and delivery",
+    excerpt:
+      "Platform choice is only one part of selling online in Pakistan. Here is how to compare Shopify and WooCommerce, plan cash on delivery, and organise delivery properly.",
+    relatedService: "ecommerce-fashion-retail",
+    sections: [
+      {
+        h: "Start with products, customers and operations",
+        p: [
+          "Starting an online store in Pakistan begins with clarity about what you will sell, who will buy it and how orders will reach customers. Product quality, clear photographs, accurate descriptions and honest availability matter before any platform decision. Customers need confidence about sizes, materials, delivery areas, returns and payment choices, especially when they are ordering from a business for the first time.",
+          "Think carefully about your catalogue and daily operations as well. A small collection with frequent updates needs a different setup from a large store with many categories and variations. Consider who will add products, answer messages, confirm orders and manage stock. The right system should make routine work easier for your team instead of creating technical problems during every busy sales period.",
+        ],
+      },
+      {
+        h: "Shopify vs WooCommerce: which suits you?",
+        p: [
+          "Shopify is often chosen by owners who want a managed platform with hosting, security and checkout tools handled in one place. It can be easier for beginners, although design choices and extra features may depend on available themes and applications. Before deciding, review the ongoing requirements, payment options and flexibility your store will need as products, staff and customer expectations continue to grow.",
+          "WooCommerce runs with WordPress and offers wide flexibility for design, content and store features. It can suit businesses that want greater control or already use a WordPress website, but hosting, updates, security and backups require responsible management. Neither platform is automatically better for everyone; the right choice depends on your skills, support arrangements, catalogue, integrations and long-term plans for the store.",
+        ],
+      },
+      {
+        h: "Cash on delivery and delivery planning",
+        p: [
+          "Cash on delivery remains important for many Pakistani customers who prefer paying when their parcel arrives. Offer it clearly where feasible, explain any conditions before checkout, and confirm orders politely to reduce confusion. Also provide suitable prepaid options when available, with instructions customers can follow easily. Transparent payment choices build trust and prevent abandoned orders caused by uncertainty at the final step.",
+          "Delivery planning deserves equal attention because a smooth purchase can still fail through poor dispatch communication. Choose courier partners according to your cities, parcel type and service needs, then explain expected delivery arrangements without making promises you cannot control. Share tracking information when available, pack products carefully, and prepare a simple process for damaged items, exchanges and customer questions after dispatch.",
+        ],
+      },
+      {
+        h: "Test the buying journey before launch",
+        p: [
+          "Before launch, test the complete buying journey on a mobile phone, from finding a product to receiving order confirmation. Check images, product details, delivery information, contact buttons and checkout fields as a customer would. Then connect your store with social media, search basics and WhatsApp support so visitors can discover products, ask questions and complete orders with confidence from any device they use.",
+          "Arxolon Technologies builds online stores for fashion, retail and other businesses in Pakistan and abroad, with practical guidance on platform choice, store setup and customer experience. If you are planning to sell online, message us on WhatsApp and tell us about your products and delivery areas. We will help you compare suitable options and plan a store your customers can use comfortably.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "video-editing-for-brands-reels-guide",
+    title: "Video Editing for Brands: How Reels and Short Videos Bring Customers",
+    metaTitle: "Video Editing for Brands — Reels That Bring Customers | Arxolon Technologies",
+    metaDescription:
+      "Video editing for brands: how Reels and short videos bring enquiries with clear storytelling and brand consistency, by Arxolon Technologies in Pakistan.",
+    date: "2026-12-30",
+    readTime: "4 min read",
+    img: "/video-editing.jpg",
+    imgAlt: "Video editing for brands creating Reels and short videos that bring customers",
+    excerpt:
+      "Raw clips sitting in your phone gallery cannot sell anything. Here is how edited Reels and short videos help customers understand, trust and contact your brand.",
+    relatedService: "video-editing",
+    sections: [
+      {
+        h: "Short video shows what text cannot",
+        p: [
+          "Short videos help customers understand your brand quickly because they can see products, people and processes instead of only reading claims. A Reel can show how something works, how it looks in real light, or why a service matters in everyday life. This visual proof reduces uncertainty and gives viewers a clearer reason to visit your page, ask questions or place an enquiry.",
+          "Reels and other short formats also travel easily across Instagram, Facebook, TikTok and YouTube, allowing one well-planned video to support several platforms. The opening moments should make the subject clear, while captions help people who watch without sound. When each video focuses on one useful message, viewers are more likely to remember your business and understand what they should do next.",
+        ],
+      },
+      {
+        h: "What good editing actually does",
+        p: [
+          "Good video editing is not only about transitions, effects or trending audio. It shapes raw footage into a clear story by removing weak moments, arranging scenes logically and keeping attention on the product or message. Clean cuts, readable text, balanced sound and suitable pacing make a brand look professional while helping customers follow the video without effort from beginning to end.",
+          "Editing should also protect your brand identity through consistent colours, fonts, logo placement and tone. A fashion label, restaurant and technology company should not sound or look identical simply because they use the same platform. When viewers repeatedly recognise your style, they begin connecting that style with your products and service, which supports trust before they are ready to buy.",
+        ],
+      },
+      {
+        h: "Content ideas customers actually value",
+        p: [
+          "Useful video ideas often come from questions customers already ask your team. Show product comparisons, packing orders, before-and-after results, common mistakes, care instructions or a quick tour of your workspace. Educational videos build confidence, while behind-the-scenes content makes your business feel human. A balanced calendar prevents every post from sounding like an advertisement and gives followers reasons to return regularly.",
+          "Customer stories and demonstrations can be especially persuasive when they are honest and clearly presented. Show the problem, the process and the result without exaggerating outcomes or hiding important details. Always obtain permission before featuring customers, staff or private locations. Authentic material, edited carefully, usually creates stronger trust than polished claims that viewers cannot connect with real experience or visible evidence.",
+        ],
+      },
+      {
+        h: "Consistency turns views into enquiries",
+        p: [
+          "Consistency matters because one successful video rarely builds a dependable customer pipeline by itself. Plan filming in batches, prepare captions and covers carefully, and publish according to a schedule your team can maintain. Review which topics create saves, shares, profile visits and enquiries, then make more of what helps customers decide instead of copying unrelated trends that attract the wrong audience.",
+          "Arxolon Technologies provides video editing for brands in Pakistan and abroad, helping businesses turn raw clips into clear Reels and short videos for social media. If you have footage sitting unused or want a stronger video presence, message us on WhatsApp and tell us about your brand. We will discuss suitable content ideas and an editing style that fits your customers and goals.",
         ],
       },
     ],

@@ -61,15 +61,15 @@ export default function Home() {
   }, []);
 
   const featuredWorks = [
-    { title: "Website Development", img: "/separate_image_1.png" },
-    { title: "Social Media Marketing", img: "/separate_image_2.png" },
-    { title: "Mobile App Development", img: "/separate_image_3.png" },
-    { title: "Graphic Design", img: "/separate_image_4.png" },
-    { title: "Web Design", img: "/separate_image_5.png" },
-    { title: "Social Media Management", img: "/separate_image_6.png" },
-    { title: "Video Editing", img: "/separate_image_7.png" },
-    { title: "E-Commerce Fashion & Retail Store", img: "/separate_image_8.png" },
-    { title: "Logos & Brand Identity", img: "/separate_image_9.png" },
+    { title: "Website Development", slug: "website-development", img: "/separate_image_1.png" },
+    { title: "Social Media Marketing", slug: "social-media-marketing", img: "/separate_image_2.png" },
+    { title: "Mobile App Development", slug: "mobile-app-development", img: "/separate_image_3.png" },
+    { title: "Graphic Design", slug: "graphic-design", img: "/separate_image_4.png" },
+    { title: "Web Design", slug: "web-design", img: "/separate_image_5.png" },
+    { title: "Social Media Management", slug: "social-media-management", img: "/separate_image_6.png" },
+    { title: "Video Editing", slug: "video-editing", img: "/separate_image_7.png" },
+    { title: "E-Commerce Fashion & Retail Store", slug: "ecommerce-fashion-retail", img: "/separate_image_8.png" },
+    { title: "Logos & Brand Identity", slug: "logos-brand-identity", img: "/separate_image_9.png" },
   ];
 
   useEffect(() => {
@@ -88,46 +88,55 @@ export default function Home() {
   const services = [
     {
       title: "Website Development",
+      slug: "website-development",
       desc: "Fast, reliable business websites and web applications built for smooth performance across devices.",
       img: "/web-dev.jpg",
     },
     {
       title: "Social Media Marketing",
+      slug: "social-media-marketing",
       desc: "Targeted campaigns on social platforms to reach real audiences, inquiries, and brand growth.",
       img: "/social-marketing.jpg",
     },
     {
       title: "Mobile App Development",
+      slug: "mobile-app-development",
       desc: "Clean, user-friendly mobile applications crafted for everyday customer convenience.",
       img: "/mobile-app.jpg",
     },
     {
       title: "Graphic Design",
+      slug: "graphic-design",
       desc: "Clear, modern social posts, banners, flyers, and visual creatives tailored to your brand.",
       img: "/graphic-design.jpg",
     },
     {
       title: "Web Design",
+      slug: "web-design",
       desc: "Structured, attractive page layouts and clear visual hierarchy that visitors easily understand.",
       img: "/web-design.jpg",
     },
     {
       title: "Social Media Account Management",
+      slug: "social-media-management",
       desc: "Consistent posting, profile care, and multi-account handling across Instagram, Facebook, and TikTok.",
       img: "/social-management.jpg",
     },
     {
       title: "Video Editing",
+      slug: "video-editing",
       desc: "Engaging short-form reels, promos, and clean video edits with smooth pacing and sound.",
       img: "/video-editing.jpg",
     },
     {
       title: "E-Commerce Fashion & Retail Store",
+      slug: "ecommerce-fashion-retail",
       desc: "Online storefronts for fashion and retail brands with clean product displays and easy shopping flow.",
       img: "/ecommerce-store.jpg",
     },
     {
       title: "Logos & Brand Identity",
+      slug: "logos-brand-identity",
       desc: "Distinctive logos, color palettes, and cohesive visual identity elements for lasting recognition.",
       img: "/brand-logo.jpg",
     },
@@ -244,12 +253,23 @@ export default function Home() {
         path="/"
         schema={{
           "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.q,
-            acceptedAnswer: { "@type": "Answer", text: f.a },
-          })),
+          "@graph": [
+            {
+              "@type": "WebSite",
+              name: "Arxolon Technologies",
+              url: "https://www.arxolontechnologies.com/",
+              publisher: { "@type": "Organization", name: "Arxolon Technologies" },
+              inLanguage: "en-PK",
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ],
         }}
       />
       {/* 1. HERO SECTION (Centered Main Heading & Content) */}
@@ -345,7 +365,7 @@ export default function Home() {
                     <div className="overflow-hidden">
                       <img
                         src={srv.img}
-                        alt={srv.title}
+                        alt={`${srv.title} services in Lahore, Pakistan by Arxolon Technologies`}
                         onError={handleImgError}
                         className="w-full h-48 object-cover live-motion-img"
                       />
@@ -361,10 +381,10 @@ export default function Home() {
                   </div>
                   <div className="px-6 pb-6 flex justify-center">
                     <Link
-                      to="/contact"
+                      to={`/services/${srv.slug}`}
                       className="inline-flex items-center gap-1.5 text-sm font-extrabold text-sky-300 hover:text-white"
                     >
-                      Get Started <ArrowRight className="w-4 h-4" />
+                      {srv.title} in Lahore <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
                 </RevealBox>
@@ -491,7 +511,7 @@ export default function Home() {
                   <div className="overflow-hidden rounded-2xl flex items-center justify-center px-4">
                     <img
                       src={work.img}
-                      alt={work.title}
+                      alt={`${work.title} work by Arxolon Technologies, digital agency in Lahore`}
                       className="max-h-72 sm:max-h-[370px] md:max-h-[430px] w-auto object-contain showcase-clean-img"
                     />
                   </div>
@@ -518,6 +538,42 @@ export default function Home() {
               />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* SEO CONTENT: digital agency in Lahore */}
+      <section className="py-20 bg-white text-[#051836]">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-5">
+            A Digital Agency in Lahore for Businesses in Pakistan and Worldwide
+          </h2>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+            Arxolon Technologies is a web design and digital marketing agency based in Model Town, Lahore,
+            working with startups, shops, clinics, boutiques and service businesses across Pakistan — and with
+            international clients who want a reliable remote team. Whether you need a fast business website from
+            our <Link to="/services/website-development" className="text-[#0B5ED7] font-extrabold">website development company in Lahore</Link>,
+            a modern layout from our <Link to="/services/web-design" className="text-[#0B5ED7] font-extrabold">web design agency</Link>,
+            or enquiries through a <Link to="/services/social-media-marketing" className="text-[#0B5ED7] font-extrabold">social media marketing agency in Lahore</Link>,
+            every project is planned in simple words, delivered in milestones and supported after launch.
+          </p>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+            Our team also builds <Link to="/services/mobile-app-development" className="text-[#0B5ED7] font-extrabold">Android and iOS mobile apps</Link>,
+            <Link to="/services/ecommerce-fashion-retail" className="text-[#0B5ED7] font-extrabold"> e-commerce stores for fashion and retail brands</Link> with
+            cash on delivery, <Link to="/services/logos-brand-identity" className="text-[#0B5ED7] font-extrabold">logos and complete brand identities</Link>,
+            <Link to="/services/graphic-design" className="text-[#0B5ED7] font-extrabold"> graphic design</Link> for social media and print,
+            <Link to="/services/video-editing" className="text-[#0B5ED7] font-extrabold"> video editing</Link> for Reels, TikTok and YouTube, and
+            <Link to="/services/social-media-management" className="text-[#0B5ED7] font-extrabold"> social media account management</Link> that keeps your
+            pages active every week. One team for your website, branding, content and marketing means your business
+            looks consistent everywhere customers find you — on Google, Instagram, Facebook or WhatsApp.
+          </p>
+          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Not sure where to start? Read our practical guides on the{" "}
+            <Link to="/blog" className="text-[#0B5ED7] font-extrabold">Arxolon blog</Link> — including website costs in
+            Pakistan, choosing a website design company in Lahore, and starting an online store — learn more{" "}
+            <Link to="/about" className="text-[#0B5ED7] font-extrabold">about our agency</Link>, or{" "}
+            <Link to="/contact" className="text-[#0B5ED7] font-extrabold">contact us</Link> for honest advice and a clear
+            quote before any work begins.
+          </p>
         </div>
       </section>
 
@@ -611,8 +667,8 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
           <RevealBox direction="up" className="w-full mb-8 flex justify-center">
             <img
-              src="/cta-visual.png"
-              alt="Trusted Business Partnership"
+              src="/cta-visual.jpg"
+              alt="Arxolon Technologies digital agency team partnering with businesses in Lahore, Pakistan"
               onError={handleImgError}
               className="w-full max-h-80 sm:max-h-96 object-contain drop-shadow-[0_18px_24px_rgba(5,24,54,0.18)]"
             />

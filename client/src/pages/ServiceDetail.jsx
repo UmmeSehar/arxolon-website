@@ -34,8 +34,16 @@ export default function ServiceDetail() {
         url: `${SITE}/services/${service.slug}`,
       },
       {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+          { "@type": "ListItem", position: 2, name: "Services", item: SITE + "/services" },
+          { "@type": "ListItem", position: 3, name: service.name, item: `${SITE}/services/${service.slug}` },
+        ],
+      },
+      {
         "@type": "FAQPage",
-        mainEntity: service.faqs.map((f) => ({
+        mainEntity: [...service.faqs, ...(service.extraFaqs || [])].map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -86,14 +94,28 @@ export default function ServiceDetail() {
       </section>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <nav aria-label="Breadcrumb" className="text-xs sm:text-sm font-bold text-slate-500 mb-6">
+          <Link to="/" className="text-[#0B5ED7]">Home</Link> {" / "}
+          <Link to="/services" className="text-[#0B5ED7]">Services</Link> {" / "}
+          <span>{service.name}</span>
+        </nav>
         <div className="rounded-3xl overflow-hidden border border-blue-100 shadow-lg mb-10">
-          <img src={service.img} alt={service.imgAlt} className="w-full h-72 sm:h-96 object-cover" />
+          <img src={service.img} alt={service.imgAlt} className="w-full h-72 sm:h-96 object-cover" loading="lazy" />
         </div>
 
         {service.body.map((para, i) => (
           <p key={i} className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
             {para}
           </p>
+        ))}
+
+        {(service.sections || []).map((sec) => (
+          <section key={sec.h} className="mt-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-4">{sec.h}</h2>
+            {sec.p.map((para, i) => (
+              <p key={i} className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">{para}</p>
+            ))}
+          </section>
         ))}
 
         <h2 className="text-2xl sm:text-3xl font-extrabold mt-10 mb-5">
@@ -125,13 +147,21 @@ export default function ServiceDetail() {
           {service.name} — common questions
         </h2>
         <div className="space-y-4 mb-14">
-          {service.faqs.map((f) => (
+          {[...service.faqs, ...(service.extraFaqs || [])].map((f) => (
             <div key={f.q} className="bg-white rounded-2xl border border-blue-100 p-5 sm:p-6">
               <h3 className="font-extrabold text-base sm:text-lg mb-2">{f.q}</h3>
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{f.a}</p>
             </div>
           ))}
         </div>
+
+        <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-12">
+          Planning your next step? Read practical guides on our{" "}
+          <Link to="/blog" className="text-[#0B5ED7] font-extrabold">digital marketing blog</Link>, learn more{" "}
+          <Link to="/about" className="text-[#0B5ED7] font-extrabold">about Arxolon Technologies</Link>, or{" "}
+          <Link to="/contact" className="text-[#0B5ED7] font-extrabold">contact our Lahore team</Link>{" "}
+          for a clear quote on {service.name.toLowerCase()} for your business in Pakistan or anywhere in the world.
+        </p>
 
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">Explore more services</h2>
         <div className="grid sm:grid-cols-3 gap-4">

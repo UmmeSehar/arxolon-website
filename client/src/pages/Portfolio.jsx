@@ -100,7 +100,7 @@ export default function Portfolio() {
                 <div className="overflow-hidden">
                   <img
                     src={item.img}
-                    alt={item.service}
+                    alt={`${item.service} portfolio work by Arxolon Technologies in Lahore, Pakistan`}
                     onError={handleImgError}
                     className="w-full h-44 object-cover live-motion-img"
                   />

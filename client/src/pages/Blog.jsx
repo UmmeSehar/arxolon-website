@@ -8,7 +8,7 @@ export default function Blog() {
     <div className="pt-20 bg-[#F8FAFC] text-[#051836] min-h-screen">
       <Seo
         title="Blog — Website, Marketing & Design Tips for Businesses in Pakistan | Arxolon Technologies"
-        description="Practical guides from Arxolon Technologies, Lahore: website costs in Pakistan, social media marketing for small businesses, and why your business needs a website alongside Instagram."
+        description="Practical guides from Arxolon Technologies, Lahore: website costs in Pakistan, choosing a website design company, social media marketing, logo design, online stores and video editing for brands."
         path="/blog"
       />
       <section className="py-16 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white text-center">

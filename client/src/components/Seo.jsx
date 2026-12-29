@@ -14,7 +14,7 @@ function setMeta(name, content, attr = "name") {
 }
 
 // Har page ka unique title, meta description, canonical, Open Graph aur JSON-LD schema
-export default function Seo({ title, description, path = "/", image = "/logo.png", schema }) {
+export default function Seo({ title, description, path = "/", image = "/logo.png", schema, type = "website" }) {
   useEffect(() => {
     const url = SITE + path;
     if (title) document.title = title;
@@ -22,7 +22,10 @@ export default function Seo({ title, description, path = "/", image = "/logo.png
     setMeta("robots", "index, follow");
     setMeta("og:title", title, "property");
     setMeta("og:description", description, "property");
-    setMeta("og:type", "website", "property");
+    setMeta("og:type", type, "property");
+    setMeta("og:locale", "en_PK", "property");
+    setMeta("geo.region", "PK-PB");
+    setMeta("geo.placename", "Lahore");
     setMeta("og:url", url, "property");
     setMeta("og:image", SITE + image, "property");
     setMeta("og:site_name", "Arxolon Technologies", "property");
@@ -49,7 +52,7 @@ export default function Seo({ title, description, path = "/", image = "/logo.png
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     }
-  }, [title, description, path, image, schema]);
+  }, [title, description, path, image, schema, type]);
 
   return null;
 }

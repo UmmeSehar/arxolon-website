@@ -101,6 +101,10 @@ export default function Portfolio() {
                   <img
                     src={item.img}
                     alt={`${item.service} portfolio work by Arxolon Technologies in Lahore, Pakistan`}
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
                     onError={handleImgError}
                     className="w-full h-44 object-cover live-motion-img"
                   />

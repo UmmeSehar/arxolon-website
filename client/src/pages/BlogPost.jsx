@@ -48,7 +48,7 @@ export default function BlogPost() {
           <Link to="/blog" className="text-[#0B5ED7]">Blog</Link> · {post.date} · {post.readTime}
         </nav>
         <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-6">{post.title}</h1>
-        <img src={post.img} alt={post.imgAlt} className="w-full h-72 sm:h-96 object-cover rounded-3xl border border-blue-100 shadow-md mb-10" />
+        <img src={post.img} alt={post.imgAlt} width="1280" height="720" loading="eager" fetchPriority="high" decoding="async" className="w-full h-72 sm:h-96 object-cover rounded-3xl border border-blue-100 shadow-md mb-10" />
         {post.sections.map((sec) => (
           <section key={sec.h} className="mb-8">
             <h2 className="text-xl sm:text-2xl font-extrabold mb-3">{sec.h}</h2>

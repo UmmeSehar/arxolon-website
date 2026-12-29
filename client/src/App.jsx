@@ -1,17 +1,47 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState, Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Chatbot from "./components/Chatbot";
 import LeftSocialBar from "./components/LeftSocialBar";
 import Home from "./pages/Home";
-import Services from "./pages/Services";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import ServiceDetail from "./pages/ServiceDetail";
-import Blog from "./pages/Blog";
-import BlogPost from "./pages/BlogPost";
-import NotFound from "./pages/NotFound";
+
+// Code-split: Home stays eager for LCP; every other page and the
+// (large) Chatbot load as separate chunks only when needed.
+const Services = lazy(() => import("./pages/Services"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const ServiceDetail = lazy(() => import("./pages/ServiceDetail"));
+const Blog = lazy(() => import("./pages/Blog"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const Chatbot = lazy(() => import("./components/Chatbot"));
+
+// Mount the chatbot after the browser goes idle (max ~2s) so its
+// chunk never competes with first paint / LCP.
+function DeferredChatbot() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idleId;
+    let timerId;
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(() => setReady(true), { timeout: 2000 });
+    } else {
+      timerId = setTimeout(() => setReady(true), 1200);
+    }
+    return () => {
+      if (idleId !== undefined && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== undefined) clearTimeout(timerId);
+    };
+  }, []);
+  if (!ready) return null;
+  return (
+    <Suspense fallback={null}>
+      <Chatbot />
+    </Suspense>
+  );
+}
 
 function LayoutAndMotionManager() {
   const { pathname } = useLocation();
@@ -94,6 +124,11 @@ export default function App() {
         <Navbar />
         <LayoutAndMotionManager />
         <main className="flex-grow">
+          <Suspense
+            fallback={
+              <div className="min-h-[70vh] bg-[#051836]" role="status" aria-label="Loading page" />
+            }
+          >
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -104,9 +139,10 @@ export default function App() {
             <Route path="/blog/:slug" element={<BlogPost />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </main>
         <Footer />
-        <Chatbot />
+        <DeferredChatbot />
       </div>
     </BrowserRouter>
   );

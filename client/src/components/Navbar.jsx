@@ -62,6 +62,10 @@ export default function Navbar() {
           <img
             src="/logo.png"
             alt="Arxolon Technologies"
+            width="2172"
+            height="724"
+            loading="eager"
+            decoding="async"
             className="h-12 sm:h-[60px] md:h-[64px] w-auto object-contain contrast-110 brightness-105 drop-shadow-[0_1px_4px_rgba(56,189,248,0.25)] live-motion-img"
           />
         </Link>

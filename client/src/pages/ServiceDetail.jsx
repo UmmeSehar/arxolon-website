@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from "react-router-dom";
 import { CheckSquare, MessageCircle, ArrowRight } from "lucide-react";
 import Seo from "../components/Seo";
 import { services, serviceBySlug } from "../data/services";
+import { posts } from "../data/blog";
 
 const SITE = "https://www.arxolontechnologies.com";
 
@@ -12,6 +13,8 @@ export default function ServiceDetail() {
   if (!service) return <Navigate to="/services" replace />;
 
   const others = services.filter((s) => s.slug !== slug).slice(0, 3);
+  const relatedPosts = posts.filter((p) => p.relatedService === slug);
+  const relatedArticles = relatedPosts.length > 0 ? relatedPosts : [...posts].slice(-2).reverse();
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -162,6 +165,39 @@ export default function ServiceDetail() {
           <Link to="/contact" className="text-[#0B5ED7] font-extrabold">contact our Lahore team</Link>{" "}
           for a clear quote on {service.name.toLowerCase()} for your business in Pakistan or anywhere in the world.
         </p>
+
+        <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">
+          Related articles on {service.name.toLowerCase()} in Pakistan
+        </h2>
+        <div className="grid sm:grid-cols-2 gap-4 mb-14">
+          {relatedArticles.map((post) => (
+            <article
+              key={post.slug}
+              className="bg-white rounded-2xl border border-blue-100 overflow-hidden hover:border-[#0B5ED7] transition"
+            >
+              <Link to={`/blog/${post.slug}`} className="block">
+                <img src={post.img} alt={post.imgAlt} className="w-full h-44 object-cover" loading="lazy" />
+              </Link>
+              <div className="p-5">
+                <p className="text-xs font-bold text-slate-500 mb-2">
+                  {post.date} · {post.readTime}
+                </p>
+                <h3 className="font-extrabold text-base sm:text-lg leading-snug mb-2">
+                  <Link to={`/blog/${post.slug}`} className="hover:text-[#0B5ED7] transition">
+                    {post.title}
+                  </Link>
+                </h3>
+                <p className="text-sm text-slate-700 leading-relaxed mb-3">{post.excerpt}</p>
+                <Link
+                  to={`/blog/${post.slug}`}
+                  className="text-sm font-extrabold text-[#0B5ED7] hover:underline"
+                >
+                  Read our {service.name.toLowerCase()} guide for businesses in Pakistan →
+                </Link>
+              </div>
+            </article>
+          ))}
+        </div>
 
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">Explore more services</h2>
         <div className="grid sm:grid-cols-3 gap-4">

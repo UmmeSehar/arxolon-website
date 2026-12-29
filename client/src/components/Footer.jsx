@@ -96,6 +96,10 @@ export default function Footer() {
               <img
                 src="/logo.png"
                 alt="Arxolon Technologies"
+                width="2172"
+                height="724"
+                loading="lazy"
+                decoding="async"
                 className="h-14 sm:h-16 w-auto object-contain mx-auto"
               />
             </Link>

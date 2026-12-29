@@ -11,7 +11,7 @@ export default function NotFound() {
         path="/404"
       />
       <div className="max-w-xl mx-auto px-4 py-20">
-        <img src="/logo.png" alt="Arxolon Technologies" className="h-16 w-auto mx-auto mb-6 object-contain" />
+        <img src="/logo.png" alt="Arxolon Technologies" width="2172" height="724" loading="eager" decoding="async" className="h-16 w-auto mx-auto mb-6 object-contain" />
         <p className="text-sky-300 font-extrabold uppercase tracking-widest text-sm mb-2">404</p>
         <h1 className="text-3xl sm:text-5xl font-extrabold mb-4">Page Not Found</h1>
         <p className="text-blue-100 text-sm sm:text-base leading-relaxed mb-8">

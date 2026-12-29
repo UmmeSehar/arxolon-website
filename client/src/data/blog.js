@@ -12,6 +12,7 @@ export const posts = [
     imgAlt: "Website development cost guide for small businesses in Pakistan",
     excerpt:
       "Website prices in Pakistan vary wildly. Here is what actually decides the cost, what hidden charges to watch for, and how to get a website that earns its money back.",
+    relatedService: "website-development",
     sections: [
       {
         h: "Why website prices in Pakistan vary so much",
@@ -48,6 +49,7 @@ export const posts = [
     imgAlt: "Social media marketing guide for small businesses in Pakistan",
     excerpt:
       "You do not need to be on every platform or post every day. Here is a realistic starting plan for Pakistani small businesses that want enquiries, not just likes.",
+    relatedService: "social-media-marketing",
     sections: [
       {
         h: "Start where your customers already are",
@@ -84,6 +86,7 @@ export const posts = [
     imgAlt: "Why businesses in Pakistan need a website alongside Instagram",
     excerpt:
       "Your Instagram page is rented space. A website is property you own — and it is where Google sends customers who are ready to buy.",
+    relatedService: "web-design",
     sections: [
       {
         h: "Social media is rented, your website is owned",
@@ -416,7 +419,138 @@ export const posts = [
       },
     ],
   },
-
+  {
+    slug: "graphic-design-services-pakistan-guide",
+    title: "Graphic Design Services in Pakistan: What Your Business Actually Needs",
+    metaTitle: "Graphic Design Services in Pakistan — Complete Guide | Arxolon Technologies",
+    metaDescription:
+      "Graphic design services in Pakistan for social media posts, banners and branding: what to include, how to judge quality, explained by Arxolon Technologies.",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    img: "/graphic-design.jpg",
+    imgAlt: "Graphic design services in Pakistan for social media posts, banners and business branding",
+    excerpt:
+      "Good design is not decoration. Here is what graphic design services in Pakistan should cover for a small business, and how to judge quality before you hire a designer.",
+    relatedService: "graphic-design",
+    sections: [
+      {
+        h: "Design is how customers judge you first",
+        p: [
+          "Before a customer reads your caption, checks your prices or messages you on WhatsApp, they have already formed an impression from your design. A tidy, consistent post suggests an organised business that cares about quality, while blurry images, clashing colours and crowded text quietly suggest the opposite. For businesses in Lahore and across Pakistan competing in busy Instagram and Facebook feeds, that first impression often decides whether someone stops scrolling or moves on.",
+          "Graphic design services in Pakistan therefore cover much more than making pictures look attractive. Good design organises information so the offer, product and next step are clear within moments. It guides the eye towards what matters, keeps your name recognisable, and removes the small doubts that stop a visitor from enquiring. When design does this job properly, every post, banner and package works harder for your business.",
+        ],
+      },
+      {
+        h: "What graphic design services should cover",
+        p: [
+          "Most small businesses need a practical mix rather than one isolated design. Social media posts and story templates keep your pages active and recognisable, while banners support offers, launches and seasonal campaigns. Depending on your business, you may also need flyers, brochures, menus, price lists, packaging labels, shop signage or presentation slides. A good designer asks where each design will be used before choosing sizes, colours and file formats.",
+          "Ask what final files you will receive and whether editable source files are included for future updates. Print work needs different preparation from social media graphics, and a design that looks sharp on a phone can disappoint on a large banner if it was prepared incorrectly. Clear deliverables agreed at the start prevent confusion later, especially when you need the same design resized for a new platform or campaign. Keeping an organised folder of final designs, logos and brand colours also saves time whenever a new offer, branch or product range needs fresh material prepared quickly.",
+        ],
+      },
+      {
+        h: "Consistency builds recognition across Pakistan",
+        p: [
+          "Customers rarely buy the first time they see a business. They notice your post, see your story a few days later, then recognise your packaging or shop board when they are ready to enquire. That recognition only builds when your colours, fonts, logo use and overall style stay consistent everywhere. Changing style with every post forces customers to learn your brand again and weakens the trust you are trying to create.",
+          "A simple brand style guide makes consistency easy even when different people create content. It records your colours, fonts, logo spacing and examples of correct use, so new posts, print material and website graphics all feel connected. Businesses in Pakistan selling through Instagram, WhatsApp and a physical shop benefit especially, because customers moving between those channels immediately know they are dealing with the same business.",
+        ],
+      },
+      {
+        h: "How to brief a designer and judge quality",
+        p: [
+          "A clear brief produces better design faster. Share your logo files, brand colours, exact text, product photos and examples of styles you like, and explain what the design must achieve. Tell the designer who the audience is, where the design will appear, and what action viewers should take. Vague instructions usually lead to extra revisions, while honest feedback about specific elements helps the designer improve the work quickly. Reviewing the first draft on your phone, at the size customers will actually see it, is a simple habit that catches readability problems before the design is published anywhere.",
+          "Judge a portfolio by clarity and suitability, not only by decoration. Can you read the main message at a glance, recognise each brand, and imagine the design working for your customers? Arxolon Technologies provides graphic design services in Lahore and across Pakistan for social media, branding and marketing material. Message us on WhatsApp with your requirements, and we will discuss suitable design support for your business.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ecommerce-fashion-store-pakistan-guide",
+    title: "E-Commerce for Fashion Stores in Pakistan: Selling Clothes Online Properly",
+    metaTitle: "E-Commerce Fashion Store in Pakistan — Selling Guide | Arxolon Technologies",
+    metaDescription:
+      "E-commerce for fashion stores in Pakistan: product photos, size guides, COD, returns and Instagram traffic that sells, explained by Arxolon Technologies.",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    img: "/ecommerce-store.jpg",
+    imgAlt: "E-commerce fashion store in Pakistan selling clothes online with cash on delivery",
+    excerpt:
+      "Fashion sells on trust, fit and presentation. Here is how clothing stores in Pakistan can build an online store that turns Instagram visitors into confirmed orders.",
+    relatedService: "ecommerce-fashion-retail",
+    sections: [
+      {
+        h: "Fashion customers buy with their eyes first",
+        p: [
+          "An e-commerce fashion store in Pakistan succeeds or fails on presentation. Customers cannot touch the fabric, check the stitching or try the fit, so your photographs and descriptions must answer those questions for them. Clear images in good light, close views of fabric and detailing, and honest colour representation reduce hesitation and prevent the disappointment that leads to refused parcels and difficult return conversations after delivery.",
+          "Each product page should state the fabric, available sizes, colours, measurements and care guidance in simple language. If a design is unstitched, say exactly what pieces are included; if it is ready to wear, explain the fit. Customers comparing your store with Instagram sellers in Lahore, Karachi or elsewhere in Pakistan will choose the business that removes uncertainty and makes ordering feel safe and straightforward. Showing the garment worn, alongside a flat view of the fabric, helps customers imagine the final look and reduces the guesswork that often stops an order.",
+        ],
+      },
+      {
+        h: "Size guides, stock and easy ordering",
+        p: [
+          "Incorrect sizing is one of the most common reasons fashion orders go wrong, so a clear size guide is essential rather than optional. Show measurements for each size, explain how to measure, and note when a style runs fitted or relaxed. Keep stock information accurate as well, because accepting orders for sold-out sizes damages trust quickly and creates extra work for your team answering disappointed customers.",
+          "Ordering should stay simple on a mobile phone, since that is where most customers will browse your collection. Product categories, search, filters for size and colour, and an obvious WhatsApp button for questions all help visitors reach checkout without friction. Test the full journey yourself, from opening a product to receiving order confirmation, and fix every confusing step before promoting the store to your audience. Clear delivery information, visible contact options and a short checkout form matter just as much, because fashion buyers often decide quickly and abandon pages that make them work hard for basic answers.",
+        ],
+      },
+      {
+        h: "Cash on delivery, returns and trust",
+        p: [
+          "Cash on delivery remains important for many fashion customers in Pakistan who prefer paying when the parcel arrives. Explain clearly where COD is available, how orders are confirmed, and what happens if a customer is unavailable at delivery. A polite confirmation message before dispatch reduces refused parcels and gives customers a chance to correct their address, size or colour before the order leaves your store.",
+          "A fair, clearly written exchange and return policy also builds confidence, especially for first-time buyers. State the conditions, time limits and process in plain words on the product page and at checkout, rather than hiding them where nobody looks. Honest policies will not remove every dispute, but they set expectations early and show customers that your fashion store is a serious, reachable business. Keeping your WhatsApp number, shop address where relevant, and business hours easy to find adds another layer of reassurance for buyers who want to confirm you are real before ordering.",
+        ],
+      },
+      {
+        h: "Bringing Instagram traffic to your store",
+        p: [
+          "Instagram and Facebook are powerful discovery channels for fashion, but social posts disappear quickly and ordering through direct messages becomes hard to manage as enquiries grow. Your online store gives every collection a permanent, organised home that Google can also find. Link each post, story and Reel to the relevant product or category page so interested viewers land exactly where they can check sizes and place an order.",
+          "Arxolon Technologies builds e-commerce stores for fashion and retail businesses in Pakistan, with product structure, mobile-friendly design and WhatsApp support planned around how your customers actually shop. If you sell clothing through social media and want a proper online store, message us on WhatsApp and tell us about your collection. We will discuss a practical setup suited to your products and delivery areas.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "social-media-management-pakistan-guide",
+    title: "Social Media Management in Pakistan: What It Includes and Why Businesses Need It",
+    metaTitle: "Social Media Management in Pakistan — Complete Guide | Arxolon Technologies",
+    metaDescription:
+      "Social media management in Pakistan: content calendars, daily posting, comments, Reels and monthly reporting for busy businesses, by Arxolon Technologies.",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    img: "/social-management.jpg",
+    imgAlt: "Social media management in Pakistan with content calendar, posting and community management",
+    excerpt:
+      "Running a business leaves little time for daily posting. Here is what social media management in Pakistan should include, from content calendars to honest monthly reporting.",
+    relatedService: "social-media-management",
+    sections: [
+      {
+        h: "Why busy businesses struggle with social media",
+        p: [
+          "Most business owners in Pakistan know their Facebook and Instagram pages should stay active, but daily operations always come first. Stock, staff, customers and deliveries fill the day, so posting happens in bursts and then stops for weeks. Customers visiting a silent page wonder whether the business is still open, while competitors who post consistently stay visible and collect the enquiries that should have come to you.",
+          "Social media management solves this by giving your pages a planned system instead of relying on spare time. Content is prepared in advance, approved calmly, and published on schedule even during your busiest weeks. That steady presence reassures customers, keeps your products in view, and frees you to run the business while your pages continue working in the background every day. Instead of wondering what to post each morning, you simply review prepared content, share product updates when needed, and focus your energy on serving the customers your pages bring in.",
+        ],
+      },
+      {
+        h: "Content calendars and consistent posting",
+        p: [
+          "A content calendar maps out what will be published, on which platform, and why. It balances product posts with useful tips, customer questions, behind-the-scenes content and seasonal offers, so your page feels like a real business rather than a repeating price list. Planning ahead also means designs, captions and hashtags are ready before important dates, instead of being rushed at the last moment.",
+          "Consistency matters more than posting constantly. A realistic schedule your audience can rely on, maintained month after month, builds familiarity with your name, services and location. For businesses in Lahore and across Pakistan, that familiarity is valuable: when a follower finally needs your product or service, your business is the one they already recognise and feel comfortable messaging first.",
+        ],
+      },
+      {
+        h: "Comments, messages and community care",
+        p: [
+          "Management is not only about publishing posts. Comments and messages are where buying decisions often begin, as customers ask about availability, location, delivery or booking before committing. Polite, prompt replies keep those conversations moving towards an order or visit, while unanswered questions quietly send customers to a competitor who responded faster. A managed page treats every enquiry as a sales opportunity worth handling properly.",
+          "Repeated questions are useful information as well. If customers keep asking the same thing, that topic deserves a post, a highlight or clearer information on your profile and website. Good social media management feeds these insights back into your content plan, so your pages gradually answer objections before they are asked and each new visitor finds the details they need without waiting. Saved replies for common questions can speed up responses, but they should still sound personal and helpful rather than robotic, because customers can tell when nobody is really listening to them.",
+        ],
+      },
+      {
+        h: "Reels, reporting and choosing support",
+        p: [
+          "Short videos deserve a place in most content plans because Reels show products, processes and people in a way static posts cannot. A managed service can plan simple video ideas around your stock, shop or services, prepare captions and covers, and publish them alongside regular posts. The goal is not chasing every trend, but creating recognisable, useful videos that help customers understand and trust your business.",
+          "Monthly reporting should explain what was published, which content brought meaningful responses, and what will improve next, in language you can actually follow. You should be able to see what was done, what response it received, and which topics deserve more attention, without needing marketing knowledge to understand the summary or question the next steps being suggested. Arxolon Technologies provides social media management in Pakistan for businesses that want active, professional pages without daily stress. Message us on WhatsApp and tell us about your business, and we will discuss a management plan suited to your goals and audience.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const postBySlug = (slug) => posts.find((p) => p.slug === slug);

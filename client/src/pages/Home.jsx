@@ -326,6 +326,11 @@ export default function Home() {
               <img
                 src="/hero-team.jpg"
                 alt="Arxolon Technologies digital agency team in Lahore, Pakistan"
+                width="740"
+                height="493"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 onError={handleImgError}
                 onClick={() => setHeroZoomed(!heroZoomed)}
                 className={`w-full h-72 sm:h-96 object-cover rounded-2xl hero-motion-img ${
@@ -367,6 +372,10 @@ export default function Home() {
                       <img
                         src={srv.img}
                         alt={`${srv.title} services in Lahore, Pakistan by Arxolon Technologies`}
+                        width="768"
+                        height="384"
+                        loading="lazy"
+                        decoding="async"
                         onError={handleImgError}
                         className="w-full h-48 object-cover live-motion-img"
                       />
@@ -513,6 +522,10 @@ export default function Home() {
                     <img
                       src={work.img}
                       alt={`${work.title} work by Arxolon Technologies, digital agency in Lahore`}
+                      width="552"
+                      height="381"
+                      loading="lazy"
+                      decoding="async"
                       className="max-h-72 sm:max-h-[370px] md:max-h-[430px] w-auto object-contain showcase-clean-img"
                     />
                   </div>
@@ -673,7 +686,7 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.slice(-3).reverse().map((post) => (
               <Link key={post.slug} to={`/blog/${post.slug}`} className="group bg-[#F8FAFC] rounded-3xl border border-blue-100 overflow-hidden hover:border-[#0B5ED7] hover:shadow-lg transition">
-                <img src={post.img} alt={post.imgAlt} loading="lazy" className="w-full h-44 object-cover" />
+                <img src={post.img} alt={post.imgAlt} width="640" height="352" loading="lazy" decoding="async" className="w-full h-44 object-cover" />
                 <div className="p-6">
                   <h3 className="font-extrabold text-base leading-snug group-hover:text-[#0B5ED7] transition">{post.title}</h3>
                   <p className="text-sm text-slate-600 leading-relaxed mt-2">{post.excerpt}</p>
@@ -695,6 +708,10 @@ export default function Home() {
             <img
               src="/cta-visual.jpg"
               alt="Arxolon Technologies digital agency team partnering with businesses in Lahore, Pakistan"
+              width="1280"
+              height="696"
+              loading="lazy"
+              decoding="async"
               onError={handleImgError}
               className="w-full max-h-80 sm:max-h-96 object-contain drop-shadow-[0_18px_24px_rgba(5,24,54,0.18)]"
             />

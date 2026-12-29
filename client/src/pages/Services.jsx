@@ -332,6 +332,10 @@ export default function Services() {
               <img
                 src={item.img}
                 alt={`${item.name} services in Lahore, Pakistan by Arxolon Technologies`}
+                width="1024"
+                height="576"
+                loading="lazy"
+                decoding="async"
                 onError={handleImgError}
                 className="w-full h-72 sm:h-96 object-cover live-motion-img"
               />
@@ -458,6 +462,10 @@ export default function Services() {
                 <img
                   src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=900&q=80"
                   alt="Arxolon Technologies team discussing a digital project with a client in Lahore"
+                  width="900"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
                   onError={handleImgError}
                   className="w-full h-60 object-cover rounded-2xl live-motion-img"
                 />

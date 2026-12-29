@@ -44,8 +44,8 @@ const CALL_STR = {
   ur: {
     call: "Voice call",
     endCall: "Call Khatam Karein",
-    listening: "Sun raha hoon… boliye",
-    speaking: "Bol raha hoon…",
+    listening: "Sun rahi hoon… boliye",
+    speaking: "Bol rahi hoon…",
     unsupported:
       "Is browser mein voice call support nahi hai. Chrome use karein, ya neeche apna sawal type karein.",
     denied:
@@ -102,6 +102,128 @@ const CALL_STR = {
       "Der Mikrofonzugriff wurde blockiert. Bitte erlauben Sie das Mikrofon oder schreiben Sie Ihre Frage unten.",
   },
 };
+
+
+// Spoken Urdu: TTS reads Urdu script clearly; Roman Urdu sounds broken.
+// Chat text stays Roman Urdu, only the voice uses these Urdu-script versions.
+const URDU_SPOKEN = {
+  welcome:
+    "ہائے! میں آرکسلون ٹیکنالوجیز کی اسسٹنٹ ہوں۔ ویب سائٹ، سوشل میڈیا، لوگو یا ویڈیو، جو پوچھنا ہے بول دیجیے یا لکھ دیجیے۔",
+  greeting:
+    "ہائے! میں آرکسلون ٹیکنالوجیز کی اسسٹنٹ ہوں۔ آپ ویب سائٹ، سوشل میڈیا، لوگو، ویڈیو یا ایپ کے بارے میں کچھ بھی پوچھ سکتے ہیں، یا نیچے دیے گئے بٹن دبائیے۔",
+  price:
+    "قیمت پروجیکٹ دیکھ کر بتائی جاتی ہے، کیونکہ ہر کاروبار کی ضرورت الگ ہوتی ہے۔ مثال کے طور پر پانچ صفحات کی ویب سائٹ اور آن لائن اسٹور کی قیمت ایک جیسی نہیں ہوتی۔ آپ واٹس ایپ پر ہم سے رابطہ کر کے اپنی ضرورت بھیج دیجیے، ہم صاف اور آخری قیمت بتا دیں گے، کوئی چھپے ہوئے چارجز نہیں ہوں گے۔",
+  time:
+    "وقت پروجیکٹ پر منحصر ہے۔ عام کاروباری ویب سائٹ عام طور پر ایک سے تین ہفتوں میں تیار ہو جاتی ہے جب مواد تیار ہو۔ لوگو اور ڈیزائن کا کام کچھ دنوں میں ہو جاتا ہے، اور سوشل میڈیا کی دیکھ بھال ماہانہ چلتی ہے۔ اپنا پروجیکٹ بتائیے، ہم واضح وقت بتا دیں گے۔",
+  portfolio:
+    "ہمارا کام ہوم پیج کے کری ایٹو شو کیس میں دیکھا جا سکتا ہے، اور ہر سروس کے صفحے پر اس کی تفصیل بھی ہے۔ اگر آپ اپنے شعبے جیسا خاص نمونہ دیکھنا چاہتے ہیں تو واٹس ایپ پر پیغام کیجیے، ہم متعلقہ کام بھیج دیں گے۔",
+  contact:
+    "آپ ہم سے واٹس ایپ پر رابطہ کر سکتے ہیں۔ ہمارا نمبر ہے: نو دو، تین دو چار، ایک دو آٹھ دو، چھ تین تین۔ یا ای میل کیجیے۔ ہم ماڈل ٹاؤن، لاہور میں ہیں اور پورے پاکستان کے گاہکوں کے ساتھ آن لائن کام کرتے ہیں۔",
+  location:
+    "آرکسلون ٹیکنالوجیز ماڈل ٹاؤن، لاہور، پاکستان میں ہے۔ ہم لاہور کے علاوہ پورے پاکستان اور باہر کے گاہکوں کے ساتھ بھی آن لائن کام کرتے ہیں۔ ملاقاتیں واٹس ایپ پر ہو جاتی ہیں۔",
+  seo:
+    "ہر ویب سائٹ کے ساتھ ہم بنیادی ایس ای او سیٹ اپ کرتے ہیں، صفحات کے عنوان، تفصیل، سرخیاں اور سائٹ میپ، تاکہ گوگل آپ کے صفحات کو شامل کر سکے۔ زیادہ ٹریفک کے لیے سروس کے صفحات، بلاگ کا مواد اور باقاعدہ سوشل پوسٹس مدد کرتی ہیں، جس میں ہم رہنمائی بھی کرتے ہیں۔",
+  website:
+    "ہم تیز اور موبائل کے لیے موزوں کاروباری ویب سائٹس بناتے ہیں۔ کمپنی پروفائل، سروس کے صفحات، آن لائن اسٹور یا خاص ویب ایپ۔ ہر ویب سائٹ میں واٹس ایپ بٹن، رابطہ فارم اور بنیادی ایس ای او شامل ہوتا ہے تاکہ آنے والے سیدھا آپ سے رابطہ کر سکیں۔",
+  app:
+    "ہم اینڈرائیڈ اور آئی او ایس دونوں کے لیے موبائل ایپس بناتے ہیں، صاف ڈیزائن اور محفوظ لاگ ان کے ساتھ۔ پلے اسٹور اور ایپ اسٹور پر شائع کرنے میں بھی مدد کرتے ہیں۔ اگر آپ کے بار بار آنے والے گاہک زیادہ ہیں تو ایپ فائدہ مند ہے، ورنہ پہلے ویب سائٹ بہتر رہتی ہے۔ ہم ایمانداری سے رہنمائی کریں گے۔",
+  logo:
+    "ہم لوگو کے کئی اصل نمونے دیتے ہیں، پھر آپ کی پسند کو بہتر بناتے ہیں۔ آخری فائلوں میں شفاف پی این جی، چھپائی کے لیے تیار اور قابلِ ترمیم ویکٹر فائلیں ملتی ہیں جو آپ کی ملکیت ہوتی ہیں۔ کاروباری کارڈ اور سوشل میڈیا کٹ بھی شامل ہو سکتی ہے۔",
+  video:
+    "ہم انسٹاگرام ریلز، ٹک ٹاک کی مختصر ویڈیوز، تشہیری اشتہارات اور یوٹیوب ویڈیوز ایڈٹ کرتے ہیں، ذیلی عنوانات، ہموار تبدیلیوں اور صاف آواز کے ساتھ۔ آپ اپنی خام کلپس بھیج دیجیے، ہم پوسٹ کرنے کے لیے تیار ویڈیو دے دیں گے۔ ماہانہ پیکجز بھی ہیں۔",
+  ecommerce:
+    "ہم فیشن اور خوردہ فروشی کے برانڈز کے لیے شاپیفائی یا وو کامرس پر آن لائن اسٹور بناتے ہیں۔ مصنوعات کی فہرست، سائز اور رنگ کے اختیارات، تیز ادائیگی اور کیش آن ڈیلیوری کے ساتھ۔ آرڈر سنبھالنا بھی آسان رکھا جاتا ہے۔",
+  social:
+    "ہم سوشل میڈیا کی دونوں چیزیں کرتے ہیں۔ اکاؤنٹ کی دیکھ بھال، یعنی ماہانہ کیلنڈر، باقاعدہ پوسٹس اور کیپشنز، اور ادا شدہ مارکیٹنگ، یعنی فیس بک، انسٹاگرام اور ٹک ٹاک کے اشتہارات جو واٹس ایپ پر پوچھ گچھ لائیں۔ ہفتہ وار رپورٹ سے آپ کو پتا رہتا ہے کہ پیسہ کہاں جا رہا ہے۔",
+  graphic:
+    "ہم گرافک ڈیزائن میں سوشل میڈیا پوسٹس، فلائرز، بروشرز، اشتہاری بینرز، پیکجنگ اور کمپنی پروفائلز بناتے ہیں، آپ کے برانڈ کے رنگوں کے ساتھ ہم آہنگ۔ چھپائی کے لیے تیار اور اعلیٰ معیار کی فائلیں ملتی ہیں۔",
+  services:
+    "آرکسلون ٹیکنالوجیز کی نو خدمات ہیں: ویب سائٹ ڈیویلپمنٹ، ویب ڈیزائن، سوشل میڈیا مارکیٹنگ، سوشل میڈیا اکاؤنٹ مینجمنٹ، موبائل ایپ ڈیویلپمنٹ، گرافک ڈیزائن، ویڈیو ایڈیٹنگ، ای کامرس فیشن اور ریٹیل اسٹور، اور لوگو اور برانڈ شناخت۔ کس خدمت کی تفصیل چاہیے؟",
+  start:
+    "شروع کرنا بہت آسان ہے۔ واٹس ایپ پر اپنی ضرورت بھیج دیجیے۔ ہم پہلے آپ کی ضرورت سمجھیں گے، پھر صاف قیمت اور وقت بتائیں گے۔ کام مراحل میں ہوتا ہے تاکہ آپ ہر قدم پر پیش رفت دیکھ سکیں۔",
+  thanks:
+    "بہت شکریہ! اگر اور کچھ پوچھنا ہو تو یہیں لکھ دیجیے یا بول دیجیے، یا سیدھا واٹس ایپ پر بات کر لیجیے۔ ہم خوشی سے رہنمائی کریں گے۔",
+  fallback:
+    "سمجھ گئی۔ اس بارے میں بہتر جواب کے لیے آپ واٹس ایپ پر ہماری ٹیم سے سیدھا بات کر لیجیے، یا نیچے دیے گئے بٹنوں میں سے کوئی چن لیجیے، خدمات، قیمت، وقت یا رابطہ۔ میں یہیں ہوں مدد کے لیے۔",
+  confirm:
+    "ٹھیک ہے، اب میں آپ سے اردو میں بات کروں گی۔ بتائیے، میں آپ کی کیا مدد کر سکتی ہوں؟",
+};
+
+// Confirmation spoken/shown after an auto language switch, in the new language.
+const LANG_CONFIRM = {
+  en: "Sure! I will speak in English now. How can I help you?",
+  ur: "Theek hai! Ab main aap se Urdu mein baat karoon gi. Bataiye, main aap ki kya madad kar sakti hoon?",
+  es: "¡Claro! Ahora hablaré en español. ¿En qué puedo ayudarte?",
+  ar: "بالتأكيد! سأتحدث بالعربية الآن. كيف يمكنني مساعدتك؟",
+  tr: "Tabii! Artık Türkçe konuşacağım. Size nasıl yardımcı olabilirim?",
+  fr: "Bien sûr ! Je vais parler en français maintenant. Comment puis-je vous aider ?",
+  de: "Natürlich! Ich spreche jetzt Deutsch. Wie kann ich Ihnen helfen?",
+};
+
+// Auto language switch: "Urdu mein baat karo", "speak in Urdu", "reply in
+// Spanish", "Türkçe konuş" etc. switch without using the language buttons.
+const LANG_NAMES = [
+  ["ur", ["urdu", "اردو"]],
+  ["en", ["english", "angrezi", "inglish", "انگریزی", "ingilizce", "inglés", "ingles", "anglais", "englisch"]],
+  ["es", ["spanish", "español", "espanol", "spanisch", "ispanyolca", "espagnol"]],
+  ["ar", ["arabic", "العربية", "عربي", "arabisch", "arapça", "arapca", "árabe", "arabe"]],
+  ["tr", ["turkish", "türkçe", "turkce", "turco", "türkisch", "turc"]],
+  ["fr", ["french", "français", "francais", "französisch", "francés", "frances", "fransızca"]],
+  ["de", ["german", "deutsch", "alemán", "aleman", "almanca", "allemand"]],
+];
+const LANG_INTENT = [
+  "speak", "talk", "reply", "answer", "switch", "change", "chat",
+  "baat", "bolo", "bolain", "bolen", "batao", "jawab", "karo", "karein", "karain",
+  "zubaan", "zaban", "language", "please",
+  "konuş", "konus", "dilinde",
+  "habla", "hablar", "responde", "idioma",
+  "parle", "parler", "réponds", "reponds", "langue",
+  "sprich", "sprechen", "antworte", "sprache",
+  "تحدث", "تكلم", "لغة", "باللغة",
+];
+function detectLangSwitch(raw) {
+  const q = raw.toLowerCase().trim();
+  for (const [id, names] of LANG_NAMES) {
+    if (!names.some((n) => q.includes(n))) continue;
+    const hasIntent = LANG_INTENT.some((w) => q.includes(w));
+    if (hasIntent || q.split(/\s+/).length <= 3) return id;
+  }
+  return null;
+}
+
+// Female voice selection: prefer that language's best female voice
+// (Google voices first), avoid known male voices.
+const FEMALE_VOICE_NAMES = [
+  "zira", "aria", "jenny", "ana", "michelle", "samantha", "karen", "moira",
+  "sana", "aisha", "fatima", "uzma", "hoda", "salma", "amina", "zeina",
+  "emel", "sevim", "filiz", "amel", "katja", "hedda", "sabina", "helena",
+  "laura", "elena", "elvira", "paulina", "dalia", "hortense", "denise",
+  "julie", "female", "woman",
+];
+const MALE_VOICE_NAMES = [
+  "david", "mark", "guy", "christopher", "eric", "roger", "george", "ravi",
+  "hamid", "naayf", "shakir", "ahmet", "cem", "conrad", "stefan", "male", "man",
+];
+function pickVoice(langId) {
+  if (!("speechSynthesis" in window)) return null;
+  const locale = (VOICE_LOCALE[langId] || "en-US").toLowerCase();
+  const prefix = locale.slice(0, 2);
+  const candidates = window.speechSynthesis
+    .getVoices()
+    .filter((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+  if (!candidates.length) return null;
+  const score = (v) => {
+    const name = (v.name || "").toLowerCase();
+    let s = 0;
+    if (v.lang.toLowerCase() === locale) s += 4;
+    if (name.includes("google")) s += 3;
+    if (FEMALE_VOICE_NAMES.some((n) => name.includes(n))) s += 6;
+    if (MALE_VOICE_NAMES.some((n) => name.includes(n))) s -= 12;
+    if (/natural|neural|online/.test(name)) s += 2;
+    return s;
+  };
+  return candidates.slice().sort((a, b) => score(b) - score(a))[0];
+}
 
 function waLink(topic) {
   return `${WA}?text=${encodeURIComponent(`Hello Arxolon Technologies! ${topic}`)}`;
@@ -203,7 +325,7 @@ const STR = {
     openLabel: "Let's Chat",
     closeLabel: "Band Karein",
     headerSub: "Online · jawab foran milta hai",
-    typing: "Likh raha hai…",
+    typing: "Likh rahi hai…",
     placeholder: "Apna sawal likhein…",
     sendLabel: "Message bhejein",
     closeChat: "Chat band karein",
@@ -285,7 +407,7 @@ const STR = {
       thanks:
         "Bohat shukriya! Agar aur kuch poochna ho to yahin likh dein, ya seedha WhatsApp par baat kar lein — hum khushi se guide karein ge.",
       fallback:
-        "Samajh gaya. Is baare mein behtar jawab ke liye aap WhatsApp par humari team se seedha baat kar lein, ya neeche diye buttons mein se koi chun lein — services, price, time ya contact. Main yahin hoon madad ke liye.",
+        "Samajh gayi. Is baare mein behtar jawab ke liye aap WhatsApp par humari team se seedha baat kar lein, ya neeche diye buttons mein se koi chun lein — services, price, time ya contact. Main yahin hoon madad ke liye.",
     },
   },
   es: {
@@ -540,12 +662,21 @@ function detect(raw) {
 }
 
 function answer(raw, lang) {
+  const switchTo = detectLangSwitch(raw);
+  if (switchTo) {
+    return {
+      text: LANG_CONFIRM[switchTo],
+      spoken: switchTo === "ur" ? URDU_SPOKEN.confirm : LANG_CONFIRM[switchTo],
+      langSwitch: switchTo,
+    };
+  }
   const s = STR[lang];
   const d = detect(raw);
   const topic =
     d.key === "fallback" ? s.waTopics.fallback(raw) : s.waTopics[d.key];
   return {
     text: s.answers[d.key],
+    spoken: lang === "ur" ? URDU_SPOKEN[d.key] || s.answers[d.key] : s.answers[d.key],
     link: d.link ? { to: d.link.to, label: s.linkLabels[d.link.labelKey] } : undefined,
     wa: d.key === "greeting" ? undefined : waLink(topic),
   };
@@ -571,23 +702,31 @@ export default function Chatbot() {
   }, [lang]);
 
   useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () =>
+      window.speechSynthesis.getVoices();
+  }, []);
+
+  useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, typing, open]);
 
 // ---- Voice call mode (free browser speech APIs, no paid service) ----
-  const speak = (text, onDone) => {
+  const speak = (text, onDone, langId, spokenText) => {
     if (!("speechSynthesis" in window)) {
       onDone && onDone();
       return;
     }
+    const speakLang = langId || langRef.current;
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = VOICE_LOCALE[langRef.current] || "en-US";
-    const voice = window.speechSynthesis
-      .getVoices()
-      .find((v) => v.lang && v.lang.toLowerCase().startsWith(utter.lang.slice(0, 2)));
+    const utter = new SpeechSynthesisUtterance(spokenText || text);
+    utter.lang = VOICE_LOCALE[speakLang] || "en-US";
+    utter.rate = 0.95; // slightly slow so every word is clear
+    utter.pitch = 1.05; // natural female-agent feel
+    const voice = pickVoice(speakLang);
     if (voice) utter.voice = voice;
     let finished = false;
     const finish = () => {
@@ -608,27 +747,42 @@ export default function Chatbot() {
     recognitionRef.current = recognition;
     recognition.lang = VOICE_LOCALE[langRef.current] || "en-US";
     recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+    recognition.maxAlternatives = 3;
     let gotResult = false;
     let fatalError = false;
 
     recognition.onresult = (event) => {
       gotResult = true;
-      const transcript = event.results[0][0].transcript.trim();
+      // Check alternatives too: a language-switch request spoken in another
+      // language is often only clear in the 2nd/3rd alternative.
+      const alternatives = Array.from(event.results[0]).map((a) =>
+        a.transcript.trim()
+      );
+      const transcript =
+        alternatives.find((t) => detectLangSwitch(t)) || alternatives[0] || "";
       if (!transcript) {
         startListening();
         return;
       }
       setMessages((m) => [...m, { from: "user", text: transcript }]);
       const reply = answer(transcript, langRef.current);
+      if (reply.langSwitch) {
+        langRef.current = reply.langSwitch;
+        setLang(reply.langSwitch);
+      }
       setMessages((m) => [...m, { from: "bot", ...reply }]);
       setCallStatus("speaking");
-      speak(reply.text, () => {
-        if (callActiveRef.current) {
-          setCallStatus("listening");
-          startListening();
-        }
-      });
+      speak(
+        reply.text,
+        () => {
+          if (callActiveRef.current) {
+            setCallStatus("listening");
+            startListening();
+          }
+        },
+        langRef.current,
+        reply.spoken
+      );
     };
 
     recognition.onerror = (event) => {
@@ -683,9 +837,14 @@ export default function Chatbot() {
     callActiveRef.current = true;
     setCallActive(true);
     setCallStatus("speaking");
-    speak(s.welcome, () => {
-      if (callActiveRef.current) startListening();
-    });
+    speak(
+      s.welcome,
+      () => {
+        if (callActiveRef.current) startListening();
+      },
+      lang,
+      lang === "ur" ? URDU_SPOKEN.welcome : s.welcome
+    );
   };
 
   // Stop the call when the chat closes or the component unmounts.
@@ -722,6 +881,10 @@ export default function Chatbot() {
     setInput("");
     setTyping(true);
     const reply = answer(text, lang);
+    if (reply.langSwitch) {
+      langRef.current = reply.langSwitch;
+      setLang(reply.langSwitch);
+    }
     setTimeout(() => {
       setMessages((m) => [...m, { from: "bot", ...reply }]);
       setTyping(false);

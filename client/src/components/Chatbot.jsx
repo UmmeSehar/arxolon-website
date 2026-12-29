@@ -35,7 +35,7 @@ const CALL_STR = {
     call: "Voice call",
     endCall: "End Call",
     listening: "Listening… speak now",
-    speaking: "Speaking…",
+    speaking: "Speaking… speak anytime to interrupt",
     unsupported:
       "Voice call is not supported in this browser. Please use Chrome, or type your question below.",
     denied:
@@ -45,7 +45,7 @@ const CALL_STR = {
     call: "Voice call",
     endCall: "Call Khatam Karein",
     listening: "Sun rahi hoon… boliye",
-    speaking: "Bol rahi hoon…",
+    speaking: "Bol rahi hoon… beech mein bol sakte hain",
     unsupported:
       "Is browser mein voice call support nahi hai. Chrome use karein, ya neeche apna sawal type karein.",
     denied:
@@ -55,7 +55,7 @@ const CALL_STR = {
     call: "Llamada de voz",
     endCall: "Finalizar llamada",
     listening: "Escuchando… habla ahora",
-    speaking: "Hablando…",
+    speaking: "Hablando… habla para interrumpir",
     unsupported:
       "La llamada de voz no es compatible con este navegador. Usa Chrome o escribe tu pregunta abajo.",
     denied:
@@ -65,7 +65,7 @@ const CALL_STR = {
     call: "مكالمة صوتية",
     endCall: "إنهاء المكالمة",
     listening: "أستمع… تحدث الآن",
-    speaking: "أتحدث…",
+    speaking: "أتحدث… تحدث للمقاطعة",
     unsupported:
       "المكالمة الصوتية غير مدعومة في هذا المتصفح. استخدم Chrome أو اكتب سؤالك بالأسفل.",
     denied:
@@ -75,7 +75,7 @@ const CALL_STR = {
     call: "Sesli arama",
     endCall: "Aramayı Bitir",
     listening: "Dinliyorum… şimdi konuşun",
-    speaking: "Konuşuyorum…",
+    speaking: "Konuşuyorum… bölmek için konuşun",
     unsupported:
       "Sesli arama bu tarayıcıda desteklenmiyor. Lütfen Chrome kullanın veya sorunuzu aşağıya yazın.",
     denied:
@@ -85,7 +85,7 @@ const CALL_STR = {
     call: "Appel vocal",
     endCall: "Terminer l'appel",
     listening: "À l'écoute… parlez maintenant",
-    speaking: "Je parle…",
+    speaking: "Je parle… parlez pour interrompre",
     unsupported:
       "L'appel vocal n'est pas pris en charge dans ce navigateur. Utilisez Chrome ou écrivez votre question ci-dessous.",
     denied:
@@ -95,7 +95,7 @@ const CALL_STR = {
     call: "Sprachanruf",
     endCall: "Anruf beenden",
     listening: "Ich höre zu… sprechen Sie jetzt",
-    speaking: "Ich spreche…",
+    speaking: "Ich spreche… sprechen Sie zum Unterbrechen",
     unsupported:
       "Sprachanrufe werden in diesem Browser nicht unterstützt. Bitte verwenden Sie Chrome oder schreiben Sie Ihre Frage unten.",
     denied:
@@ -190,6 +190,273 @@ function detectLangSwitch(raw) {
   }
   return null;
 }
+
+
+// ---- Auto language detection ----
+// The visitor should not have to pick a language: if they speak Arabic,
+// Spanish, Urdu etc., the agent recognises it from the words/script and
+// answers in that language on the call. Script first (Urdu-specific letters
+// vs Arabic), then distinctive common words/phrases per language, including
+// romanised greetings (recognition in English locale often returns those).
+const LANG_SIGNALS = {
+  en: [["how are you", 4], ["what services", 3], ["tell me", 3], ["i want", 3], ["i need", 3], ["how much", 3], ["your number", 3], ["thank you", 3], ["hello", 3], ["please", 2], ["price", 2], ["services", 2], ["website", 1], ["logo", 1], ["video", 1], ["contact", 1]],
+  ur: [["assalam o alaikum", 5], ["assalamualaikum", 5], ["kya haal", 4], ["kaise ho", 4], ["kaisay ho", 4], ["banwani", 4], ["chup karo", 4], ["number batao", 4], ["mujhe", 3], ["chahiye", 3], ["batao", 3], ["bataein", 3], ["karwana", 3], ["theek hai", 3], ["shukriya", 3], ["kitna", 2], ["kitni", 2], ["aap", 2], ["ruko", 2]],
+  es: [["cómo estás", 5], ["como estas", 5], ["qué tal", 4], ["que tal", 4], ["hola", 4], ["quiero", 3], ["necesito", 3], ["precio", 3], ["cuánto", 3], ["cuanto", 3], ["servicios", 3], ["gracias", 3], ["por favor", 3], ["dime", 3], ["número", 3], ["sitio web", 3], ["tienda", 3], ["numero", 2]],
+  ar: [["marhaba", 5], ["kaifa halak", 5], ["kayf halak", 5], ["ahlan", 4], ["shukran", 4], ["urid", 3]],
+  tr: [["merhaba", 5], ["nasılsın", 5], ["nasilsin", 5], ["istiyorum", 3], ["fiyat", 3], ["ne kadar", 3], ["hizmet", 3], ["teşekkür", 3], ["tesekkur", 3], ["lütfen", 3], ["lutfen", 3], ["numara", 3], ["söyle", 3], ["web sitesi", 3]],
+  fr: [["bonjour", 5], ["comment allez", 5], ["je voudrais", 4], ["s'il vous plaît", 4], ["je veux", 3], ["combien", 3], ["prix", 3], ["merci", 3], ["numéro", 3], ["site web", 3], ["services", 2], ["numero", 2]],
+  de: [["wie geht", 5], ["guten tag", 5], ["ich möchte", 4], ["ich moechte", 4], ["wie viel", 3], ["preis", 3], ["danke", 3], ["nummer", 3], ["leistungen", 3], ["hallo", 3], ["bitte", 2], ["website", 1]],
+};
+const ARABIC_WORDS = ["مرحبا", "كيف حالك", "كيف", "شكرا", "أهلا", "اهلا", "هل", "أريد", "اريد", "عندكم", "خدماتكم", "خدمات", "رقم", "سعر", "موقع", "ما هي", "صباح الخير", "مساء الخير"];
+const URDU_SCRIPT_WORDS = ["آپ", "کیسے", "ہیں", "مجھے", "چاہیے", "بتائیں", "کتنا", "کتنی", "میرا", "میری", "ہماری", "نمبر", "شکریہ", "ویب سائٹ", "بنانی", "کرنا", "ہے", "ہو"];
+
+function detectSpokenLanguage(raw, currentLang) {
+  const text = (raw || "").trim();
+  if (!text) return null;
+  // Urdu-specific letters only exist in Urdu, never in Arabic.
+  if (/[ےھٹڈڑچپگں]/.test(text)) return "ur";
+  const arabicChars = (text.match(/[\u0600-\u06FF]/g) || []).length;
+  if (arabicChars >= 2) {
+    const norm = normalizeText(text);
+    const arScore = ARABIC_WORDS.filter((w) => norm.includes(normalizeText(w))).length;
+    const urScore = URDU_SCRIPT_WORDS.filter((w) => norm.includes(normalizeText(w))).length;
+    if (urScore > arScore) return "ur";
+    // Already in Urdu and nothing clearly Arabic: stay in Urdu.
+    if (currentLang === "ur" && arScore < 2) return "ur";
+    return "ar";
+  }
+  const q = normalizeText(text);
+  const tokens = new Set(q.split(/[^a-zà-ÿğışçöüñ]+/i).filter(Boolean));
+  const scores = {};
+  for (const [id, signals] of Object.entries(LANG_SIGNALS)) {
+    let score = 0;
+    for (const [phrase, weight] of signals) {
+      if (phrase.includes(" ") ? q.includes(phrase) : tokens.has(phrase)) score += weight;
+    }
+    scores[id] = score;
+  }
+  // Diacritic hints from the transcript itself.
+  if (/[ñ¿¡]/.test(text)) scores.es += 3;
+  if (/[şğışİ]/.test(text)) scores.tr += 3;
+  if (/[äöüß]/.test(text)) scores.de += 2;
+  const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const [bestId, bestScore] = ranked[0];
+  if (bestScore < 3) return null;
+  if (bestId === currentLang) return bestId;
+  // Switch only on a clear signal, not one shared word like "logo".
+  if (bestScore < (scores[currentLang] || 0) + 2) return null;
+  return bestId;
+}
+
+// ---- Stop / interrupt words, every language ----
+// "Chup karo, mujhe number batao" -> stop talking, then answer the rest.
+const STOP_PHRASES = [
+  "chup karo", "chup karain", "chup karein", "khamosh ho jao", "khamosh", "ruk jao", "ruko", "bas karo",
+  "be quiet", "hold on", "stop", "wait", "pause", "shut up", "listen to me", "listen",
+  "cállate", "callate", "detente", "espera", "silencio",
+  "tais-toi", "tais toi", "arrête", "arrete", "attends", "silence",
+  "sei still", "stopp", "halt", "warte", "ruhig",
+  "sessiz ol", "bekle", "sus", "dur",
+  "چپ کرو", "چپ کریں", "خاموش", "رک جاؤ", "رکو", "بس کرو",
+  "اسكت", "اصمت", "توقف", "انتظر", "لحظة",
+];
+function detectStop(raw) {
+  let q = normalizeText(raw || "");
+  let stopped = false;
+  for (const phrase of STOP_PHRASES) {
+    const p = normalizeText(phrase);
+    const isLatin = /^[a-zà-ÿ' -]+$/i.test(p);
+    const re = isLatin
+      ? new RegExp(`\\b${p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "g")
+      : null;
+    if (re ? re.test(q) : q.includes(p)) {
+      stopped = true;
+      q = re ? q.replace(re, " ") : q.split(p).join(" ");
+    }
+  }
+  if (!stopped) return { stopped: false, rest: "" };
+  const rest = q
+    .replace(/[,.;:!?؟۔]/g, " ")
+    .replace(/\b(please|now|then|ab|abhi|filhal|phir|aur|zara|ek minute|one minute|just)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return { stopped: true, rest: rest.split(" ").filter(Boolean).length ? rest : "" };
+}
+
+const STOP_ACK = {
+  en: "Okay, I'm listening. Go ahead.",
+  ur: "ٹھیک ہے، میں سن رہی ہوں۔ بتائیے۔",
+  es: "Vale, te escucho. Adelante.",
+  ar: "حسناً، أنا أستمع. تفضل.",
+  tr: "Tamam, dinliyorum. Buyurun.",
+  fr: "D'accord, je vous écoute. Allez-y.",
+  de: "Gut, ich höre zu. Bitte sprechen Sie.",
+};
+const STOP_ACK_TEXT = {
+  ...STOP_ACK,
+  ur: "Theek hai, main sun rahi hoon. Bataiye.",
+};
+const FOLLOW_UP = {
+  en: "Anything else you'd like to know?",
+  ur: "اور کچھ پوچھنا چاہتے ہیں؟",
+  es: "¿Quieres saber algo más?",
+  ar: "هل تريد معرفة شيء آخر؟",
+  tr: "Başka bir şey öğrenmek ister misiniz?",
+  fr: "Souhaitez-vous savoir autre chose ?",
+  de: "Möchten Sie noch etwas wissen?",
+};
+
+// Short, natural call answers: one or two sentences, never a paragraph.
+// Chat keeps the full written answer; the voice uses these.
+const SHORT_ANSWERS = {
+  en: {
+    welcome: "Hi! I'm the Arxolon assistant. What would you like to know — website, social media, logo or video?",
+    greeting: "Hi! How can I help you today?",
+    price: "The price depends on your project. Please message us on WhatsApp with your requirement for a clear final quote.",
+    time: "A typical website takes one to three weeks. Logo and design work takes a few days.",
+    portfolio: "You can see our work in the Creative Showcase on the homepage.",
+    contact: "You can call or WhatsApp us at plus nine two, three two four, one two eight two, six three three.",
+    location: "We are in Model Town, Lahore, and work online across Pakistan and abroad.",
+    seo: "We set up basic SEO with every website so Google can find your pages.",
+    website: "We build fast, mobile-friendly websites with a WhatsApp button and contact form.",
+    app: "We build Android and iOS apps, and help you publish them.",
+    logo: "We design original logos and give you print-ready files that you own.",
+    video: "We edit Reels, TikTok, ads and YouTube videos, ready to post.",
+    ecommerce: "We build Shopify or WooCommerce stores with Cash on Delivery.",
+    social: "We manage social media accounts and run ads that bring WhatsApp enquiries.",
+    graphic: "We design posts, flyers, brochures and packaging in your brand colours.",
+    services: "We offer websites, social media, apps, design, video, e-commerce and logos. Which one do you need?",
+    start: "Send your requirement on WhatsApp, and we will give you a clear quote and timeline.",
+    thanks: "You're welcome!",
+    fallback: "I understand. For a detailed answer, please message our team on WhatsApp.",
+  },
+  ur: {
+    welcome: "ہائے! میں آرکسلون کی اسسٹنٹ ہوں۔ ویب سائٹ، سوشل میڈیا، لوگو یا ویڈیو، کیا جاننا چاہتے ہیں؟",
+    greeting: "ہائے! بتائیے، میں آپ کی کیا مدد کر سکتی ہوں؟",
+    price: "قیمت پروجیکٹ دیکھ کر بتائی جاتی ہے۔ واٹس ایپ پر اپنی ضرورت بھیج دیجیے، ہم صاف اور آخری قیمت بتا دیں گے۔",
+    time: "عام ویب سائٹ ایک سے تین ہفتوں میں تیار ہو جاتی ہے۔ لوگو کا کام کچھ دنوں میں ہو جاتا ہے۔",
+    portfolio: "ہمارا کام ہوم پیج کے کری ایٹو شو کیس میں دیکھا جا سکتا ہے۔",
+    contact: "ہمارا نمبر ہے: نو دو، تین دو چار، ایک دو آٹھ دو، چھ تین تین۔ اسی پر واٹس ایپ بھی ہے۔",
+    location: "ہم ماڈل ٹاؤن، لاہور میں ہیں اور پورے پاکستان کے ساتھ آن لائن کام کرتے ہیں۔",
+    seo: "ہر ویب سائٹ کے ساتھ بنیادی ایس ای او لگاتے ہیں تاکہ گوگل آپ کے صفحات ڈھونڈ سکے۔",
+    website: "ہم تیز اور موبائل کے لیے موزوں ویب سائٹس بناتے ہیں، واٹس ایپ بٹن کے ساتھ۔",
+    app: "ہم اینڈرائیڈ اور آئی او ایس دونوں کی ایپس بناتے ہیں۔",
+    logo: "ہم اصل لوگو بناتے ہیں اور چھپائی کے لیے تیار فائلیں دیتے ہیں جو آپ کی ملکیت ہوتی ہیں۔",
+    video: "ہم ریلز، ٹک ٹاک، اشتہار اور یوٹیوب ویڈیوز ایڈٹ کرتے ہیں۔",
+    ecommerce: "ہم شاپیفائی یا وو کامرس پر آن لائن اسٹور بناتے ہیں، کیش آن ڈیلیوری کے ساتھ۔",
+    social: "ہم سوشل میڈیا اکاؤنٹ سنبھالتے ہیں اور اشتہار چلاتے ہیں جو واٹس ایپ پر پوچھ گچھ لائیں۔",
+    graphic: "ہم پوسٹس، فلائرز، بروشرز اور پیکجنگ آپ کے برانڈ کے رنگوں میں بناتے ہیں۔",
+    services: "ہماری خدمات ہیں: ویب سائٹ، سوشل میڈیا، ایپ، ڈیزائن، ویڈیو، آن لائن اسٹور اور لوگو۔ آپ کو کس کی تفصیل چاہیے؟",
+    start: "واٹس ایپ پر اپنی ضرورت بھیج دیجیے، ہم صاف قیمت اور وقت بتا دیں گے۔",
+    thanks: "بہت شکریہ!",
+    fallback: "سمجھ گئی۔ تفصیلی جواب کے لیے واٹس ایپ پر ہماری ٹیم سے بات کر لیجیے۔",
+  },
+  es: {
+    welcome: "¡Hola! Soy la asistente de Arxolon. ¿Qué quieres saber: sitio web, redes sociales, logotipo o video?",
+    greeting: "¡Hola! ¿En qué puedo ayudarte hoy?",
+    price: "El precio depende de tu proyecto. Escríbenos por WhatsApp con tu requisito y te daremos una cotización clara.",
+    time: "Un sitio web típico tarda de una a tres semanas. El diseño tarda unos días.",
+    portfolio: "Puedes ver nuestro trabajo en la vitrina creativa de la página principal.",
+    contact: "Puedes llamarnos o escribirnos por WhatsApp al +92 324 1282633.",
+    location: "Estamos en Model Town, Lahore, y trabajamos en línea en todo Pakistán y el extranjero.",
+    seo: "Configuramos el SEO básico en cada sitio web para que Google encuentre tus páginas.",
+    website: "Creamos sitios web rápidos y adaptados al móvil, con botón de WhatsApp y formulario de contacto.",
+    app: "Desarrollamos aplicaciones para Android e iOS y ayudamos a publicarlas.",
+    logo: "Diseñamos logotipos originales y te entregamos archivos listos para imprimir.",
+    video: "Editamos Reels, TikTok, anuncios y videos de YouTube, listos para publicar.",
+    ecommerce: "Creamos tiendas en Shopify o WooCommerce con pago contra entrega.",
+    social: "Gestionamos redes sociales y hacemos publicidad que trae consultas por WhatsApp.",
+    graphic: "Diseñamos publicaciones, folletos y empaques con los colores de tu marca.",
+    services: "Ofrecemos sitios web, redes sociales, aplicaciones, diseño, video, comercio electrónico y logotipos. ¿Cuál necesitas?",
+    start: "Envíanos tu requisito por WhatsApp y te daremos precio y plazo claros.",
+    thanks: "¡De nada!",
+    fallback: "Entiendo. Para una respuesta detallada, escribe a nuestro equipo por WhatsApp.",
+  },
+  ar: {
+    welcome: "مرحباً! أنا مساعدة أركسولون. ماذا تريد أن تعرف: موقع إلكتروني، وسائل التواصل، شعار أم فيديو؟",
+    greeting: "مرحباً! كيف يمكنني مساعدتك اليوم؟",
+    price: "السعر يعتمد على مشروعك. راسلنا على واتساب بمتطلباتك وسنعطيك عرض سعر واضحاً.",
+    time: "الموقع الإلكتروني عادة يستغرق من أسبوع إلى ثلاثة أسابيع. التصميم يستغرق أياماً قليلة.",
+    portfolio: "يمكنك رؤية أعمالنا في معرض الأعمال في الصفحة الرئيسية.",
+    contact: "يمكنك الاتصال بنا أو مراسلتنا على واتساب على الرقم +92 324 1282633.",
+    location: "نحن في مودل تاون، لاهور، ونعمل عبر الإنترنت في باكستان وخارجها.",
+    seo: "نضبط أساسيات تحسين محركات البحث في كل موقع حتى يجد جوجل صفحاتك.",
+    website: "نبني مواقع سريعة ومناسبة للجوال مع زر واتساب ونموذج تواصل.",
+    app: "نطور تطبيقات أندرويد وآيفون ونساعد في نشرها.",
+    logo: "نصمم شعارات أصلية ونسلمك ملفات جاهزة للطباعة تملكها أنت.",
+    video: "نحرر فيديوهات ريلز وتيك توك وإعلانات ويوتيوب جاهزة للنشر.",
+    ecommerce: "نبني متاجر على شوبيفاي أو ووكومرس مع الدفع عند الاستلام.",
+    social: "ندير حسابات التواصل الاجتماعي ونشغل إعلانات تجلب استفسارات على واتساب.",
+    graphic: "نصمم منشورات ونشرات وتغليفاً بألوان علامتك التجارية.",
+    services: "نقدم المواقع الإلكترونية، التواصل الاجتماعي، التطبيقات، التصميم، الفيديو، المتاجر الإلكترونية والشعارات. أي خدمة تحتاج؟",
+    start: "أرسل متطلباتك على واتساب وسنعطيك سعراً ومدة واضحين.",
+    thanks: "على الرحب والسعة!",
+    fallback: "فهمت عليك. لإجابة مفصلة، راسل فريقنا على واتساب.",
+  },
+  tr: {
+    welcome: "Merhaba! Ben Arxolon asistanıyım. Ne öğrenmek istersiniz: web sitesi, sosyal medya, logo mu video mu?",
+    greeting: "Merhaba! Bugün size nasıl yardımcı olabilirim?",
+    price: "Fiyat projenize bağlıdır. Gereksiniminizi WhatsApp'tan gönderin, size net bir teklif verelim.",
+    time: "Tipik bir web sitesi bir ila üç hafta sürer. Logo ve tasarım birkaç gün sürer.",
+    portfolio: "Çalışmalarımızı ana sayfadaki yaratıcı vitrinde görebilirsiniz.",
+    contact: "Bizi +92 324 1282633 numarasından arayabilir veya WhatsApp'tan yazabilirsiniz.",
+    location: "Model Town, Lahor'dayız ve Pakistan genelinde ve yurt dışında çevrimiçi çalışıyoruz.",
+    seo: "Google sayfalarınızı bulabilsin diye her web sitesine temel SEO kuruyoruz.",
+    website: "WhatsApp düğmesi ve iletişim formuyla hızlı, mobil uyumlu web siteleri yapıyoruz.",
+    app: "Android ve iOS uygulamaları geliştiriyor, yayınlamanıza da yardım ediyoruz.",
+    logo: "Özgün logolar tasarlıyor, baskıya hazır dosyaları size teslim ediyoruz.",
+    video: "Reels, TikTok, reklam ve YouTube videolarını yayınlamaya hazır düzenliyoruz.",
+    ecommerce: "Kapıda ödeme ile Shopify veya WooCommerce mağazaları kuruyoruz.",
+    social: "Sosyal medya hesaplarını yönetiyor, WhatsApp soruları getiren reklamlar yapıyoruz.",
+    graphic: "Marka renklerinizle gönderiler, broşürler ve ambalaj tasarlıyoruz.",
+    services: "Web sitesi, sosyal medya, uygulama, tasarım, video, e-ticaret ve logo sunuyoruz. Hangisine ihtiyacınız var?",
+    start: "Gereksiniminizi WhatsApp'tan gönderin, size net fiyat ve süre verelim.",
+    thanks: "Rica ederim!",
+    fallback: "Anladım. Ayrıntılı cevap için ekibimize WhatsApp'tan yazın.",
+  },
+  fr: {
+    welcome: "Bonjour ! Je suis l'assistante d'Arxolon. Que voulez-vous savoir : site web, réseaux sociaux, logo ou vidéo ?",
+    greeting: "Bonjour ! Comment puis-je vous aider aujourd'hui ?",
+    price: "Le prix dépend de votre projet. Écrivez-nous sur WhatsApp avec votre besoin pour un devis clair.",
+    time: "Un site web prend en général une à trois semaines. Le design prend quelques jours.",
+    portfolio: "Vous pouvez voir nos travaux dans la vitrine créative de la page d'accueil.",
+    contact: "Vous pouvez nous appeler ou nous écrire sur WhatsApp au +92 324 1282633.",
+    location: "Nous sommes à Model Town, Lahore, et nous travaillons en ligne au Pakistan et à l'étranger.",
+    seo: "Nous configurons le SEO de base sur chaque site pour que Google trouve vos pages.",
+    website: "Nous créons des sites rapides et adaptés au mobile, avec bouton WhatsApp et formulaire de contact.",
+    app: "Nous développons des applications Android et iOS et aidons à les publier.",
+    logo: "Nous créons des logos originaux et vous remettons des fichiers prêts à imprimer.",
+    video: "Nous montons des Reels, TikTok, publicités et vidéos YouTube, prêts à publier.",
+    ecommerce: "Nous créons des boutiques Shopify ou WooCommerce avec paiement à la livraison.",
+    social: "Nous gérons les réseaux sociaux et la publicité qui apporte des demandes sur WhatsApp.",
+    graphic: "Nous concevons publications, flyers, brochures et emballages aux couleurs de votre marque.",
+    services: "Nous proposons sites web, réseaux sociaux, applications, design, vidéo, e-commerce et logos. Lequel vous faut-il ?",
+    start: "Envoyez votre besoin sur WhatsApp et nous vous donnerons un prix et un délai clairs.",
+    thanks: "Avec plaisir !",
+    fallback: "Je comprends. Pour une réponse détaillée, écrivez à notre équipe sur WhatsApp.",
+  },
+  de: {
+    welcome: "Hallo! Ich bin die Arxolon-Assistentin. Was möchten Sie wissen: Website, Social Media, Logo oder Video?",
+    greeting: "Hallo! Wie kann ich Ihnen heute helfen?",
+    price: "Der Preis hängt von Ihrem Projekt ab. Schreiben Sie uns auf WhatsApp mit Ihrer Anforderung für ein klares Angebot.",
+    time: "Eine typische Website dauert ein bis drei Wochen. Design dauert wenige Tage.",
+    portfolio: "Unsere Arbeiten sehen Sie in der kreativen Galerie auf der Startseite.",
+    contact: "Sie können uns unter +92 324 1282633 anrufen oder auf WhatsApp schreiben.",
+    location: "Wir sind in Model Town, Lahore, und arbeiten online in ganz Pakistan und im Ausland.",
+    seo: "Wir richten grundlegendes SEO auf jeder Website ein, damit Google Ihre Seiten findet.",
+    website: "Wir bauen schnelle, mobilfreundliche Websites mit WhatsApp-Button und Kontaktformular.",
+    app: "Wir entwickeln Android- und iOS-Apps und helfen beim Veröffentlichen.",
+    logo: "Wir gestalten originelle Logos und übergeben Ihnen druckfertige Dateien.",
+    video: "Wir schneiden Reels, TikTok, Werbung und YouTube-Videos, bereit zum Posten.",
+    ecommerce: "Wir bauen Shopify- oder WooCommerce-Shops mit Zahlung bei Lieferung.",
+    social: "Wir betreuen Social-Media-Konten und schalten Werbung, die WhatsApp-Anfragen bringt.",
+    graphic: "Wir gestalten Beiträge, Flyer, Broschüren und Verpackungen in Ihren Markenfarben.",
+    services: "Wir bieten Websites, Social Media, Apps, Design, Video, E-Commerce und Logos. Was brauchen Sie?",
+    start: "Senden Sie Ihre Anforderung auf WhatsApp, wir geben Ihnen Preis und Zeitrahmen klar an.",
+    thanks: "Gern geschehen!",
+    fallback: "Verstanden. Für eine ausführliche Antwort schreiben Sie unserem Team auf WhatsApp.",
+  },
+};
 
 // Female voice selection: prefer that language's best female voice
 // (Google voices first), avoid known male voices.
@@ -620,9 +887,6 @@ function detect(raw) {
       return q.includes(kw);
     });
 
-  if (has("salam", "assalam", "hello", "hi ", "hey", "hola", "merhaba", "bonjour", "hallo", "مرحبا", "السلام", "سلام", "ہیلو", "ہائے") || q === "hi")
-    return { key: "greeting" };
-
   if (
     has(
       "time", "how long", "kitna time", "kitne din", "kinna time", "duration",
@@ -642,7 +906,7 @@ function detect(raw) {
   if (has("portfolio", "work", "kaam dikhao", "kaam vikhao", "dikhao", "vikhao", "sample", "previous", "examples", "showcase", "show", "portafolio", "أعمال", "معرض", "پورٹ فولیو", "کام دکھاؤ", "کام دکھائیں", "نمونہ", "دکھاؤ", "دکھائیں"))
     return { key: "portfolio", link: { to: "/services", labelKey: "services" } };
 
-  if (has("contact", "call", "phone", "number", "whatsapp", "email", "rabta", "baat karni", "gall karni", "contacto", "iletişim", "kontakt", "تواصل", "اتصال", "رابطہ", "نمبر", "فون", "واٹس ایپ", "ای میل", "بات کرنی"))
+  if (has("contact", "call", "phone", "number", "whatsapp", "email", "rabta", "baat karni", "gall karni", "contacto", "iletişim", "kontakt", "تواصل", "اتصال", "رقم", "número", "numéro", "nummer", "numara", "رابطہ", "نمبر", "فون", "واٹس ایپ", "ای میل", "بات کرنی"))
     return { key: "contact" };
 
   if (has("location", "address", "kahan", "kithe", "lahore", "office", "pakistan", "ubicación", "dirección", "عنوان", "کہاں", "پتہ", "لاہور", "آفس", "دفتر", "پاکستان"))
@@ -678,32 +942,72 @@ function detect(raw) {
   if (has("start", "shuru", "order", "book", "hire", "kaise", "kiven", "how to", "empezar", "بدء", "أبدأ", "شروع", "کیسے", "آرڈر"))
     return { key: "start" };
 
+  if (has("salam", "assalam", "hello", "hi ", "hey", "hola", "merhaba", "bonjour", "hallo", "مرحبا", "كيف حالك", "أهلا", "cómo estás", "nasılsın", "comment allez", "wie geht", "kya haal", "kaise ho", "marhaba", "kaifa halak", "السلام", "سلام", "ہیلو", "ہائے") || q === "hi")
+    return { key: "greeting" };
+
   if (has("shukriya", "thank", "thanks", "acha", "theek hai", "theek hai ji", "ok", "gracias", "teşekkür", "merci", "danke", "شكرا", "شکریہ", "اچھا", "ٹھیک ہے"))
     return { key: "thanks" };
 
   return { key: "fallback" };
 }
 
-function answer(raw, lang) {
-  // Spoken Urdu (Urdu-specific letters) while set to English: reply in Urdu
-  // automatically instead of an English fallback.
-  if (lang === "en" && /[ےھٹڈڑچپگں]/.test(raw)) lang = "ur";
-  const switchTo = detectLangSwitch(raw);
-  if (switchTo) {
+function answer(raw, lang, options = {}) {
+  const voice = !!options.voice;
+  // 1) Observe the visitor's language and reply in it automatically —
+  //    Arabic speech gets an Arabic answer, no manual selection needed.
+  const detected = detectSpokenLanguage(raw, lang);
+  let effectiveLang = detected || lang;
+  // 2) "Chup karo / stop / ruko ...": stop, then answer what was asked.
+  const stop = detectStop(raw);
+  if (stop.stopped && !stop.rest) {
     return {
-      text: LANG_CONFIRM[switchTo],
-      spoken: switchTo === "ur" ? URDU_SPOKEN.confirm : LANG_CONFIRM[switchTo],
-      langSwitch: switchTo,
+      replyLang: effectiveLang,
+      key: "stop",
+      stopped: true,
+      text: STOP_ACK_TEXT[effectiveLang],
+      spoken: STOP_ACK[effectiveLang],
     };
   }
-  const s = STR[lang];
-  const d = detect(raw);
+  const question = stop.stopped && stop.rest ? stop.rest : raw;
+  // 3) Explicit "speak in X" request. If they also asked a real question,
+  //    answer it in that language instead of only confirming.
+  const switchTo = detectLangSwitch(raw);
+  if (switchTo) {
+    effectiveLang = switchTo;
+    const d0 = detect(question);
+    if (d0.key === "fallback") {
+      return {
+        replyLang: switchTo,
+        key: "confirm",
+        text: LANG_CONFIRM[switchTo],
+        spoken: voice
+          ? SHORT_ANSWERS[switchTo].greeting
+          : switchTo === "ur"
+            ? URDU_SPOKEN.confirm
+            : LANG_CONFIRM[switchTo],
+        langSwitch: switchTo,
+      };
+    }
+  }
+  const s = STR[effectiveLang];
+  const d = detect(question);
   const topic =
     d.key === "fallback" ? s.waTopics.fallback(raw) : s.waTopics[d.key];
+  // Call answers are short and natural, then ask if they want more.
+  // Chat keeps the full written answer.
+  const short = SHORT_ANSWERS[effectiveLang][d.key];
+  const noFollowUp = ["welcome", "greeting", "services", "thanks", "fallback"];
+  const spoken = voice
+    ? short + (noFollowUp.includes(d.key) ? "" : " " + FOLLOW_UP[effectiveLang])
+    : effectiveLang === "ur"
+      ? URDU_SPOKEN[d.key] || s.answers[d.key]
+      : s.answers[d.key];
   return {
-    replyLang: lang,
+    replyLang: effectiveLang,
+    key: d.key,
+    stopped: stop.stopped,
     text: s.answers[d.key],
-    spoken: lang === "ur" ? URDU_SPOKEN[d.key] || s.answers[d.key] : s.answers[d.key],
+    spoken,
     link: d.link ? { to: d.link.to, label: s.linkLabels[d.link.labelKey] } : undefined,
     wa: d.key === "greeting" ? undefined : waLink(topic),
   };
@@ -751,10 +1055,32 @@ export default function Chatbot() {
   //   safety timeout always hand control back so listening restarts.
   const utterancesRef = useRef([]);
   const speakTimersRef = useRef([]);
+  const speakingRef = useRef(false);
+  const speakGenRef = useRef(0);
+  const lastSpokenRef = useRef({ text: "", endedAt: 0 });
+  const recognitionRunningRef = useRef(false);
+  const restartTimerRef = useRef(null);
+  const lastFinalRef = useRef({ text: "", at: 0 });
 
   const clearSpeakTimers = () => {
-    speakTimersRef.current.forEach((t) => clearTimeout(t));
+    speakTimersRef.current.forEach((t) => {
+      clearTimeout(t);
+      clearInterval(t);
+    });
     speakTimersRef.current = [];
+  };
+
+  // Barge-in: the visitor can interrupt the agent mid-sentence, like a
+  // human call. Recognition keeps running while the agent speaks; as soon
+  // as the visitor starts talking (interim transcript), speech is cut.
+  const interruptSpeech = () => {
+    speakGenRef.current += 1;
+    clearSpeakTimers();
+    utterancesRef.current = [];
+    speakingRef.current = false;
+    lastSpokenRef.current.endedAt = Date.now();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (callActiveRef.current) setCallStatus("listening");
   };
 
   const speak = (text, onDone, langId, spokenText) => {
@@ -769,15 +1095,19 @@ export default function Chatbot() {
       onDone && onDone();
       return;
     }
-    // Short chunks: sentence by sentence, max ~160 chars each.
+    const gen = ++speakGenRef.current;
+    speakingRef.current = true;
+    lastSpokenRef.current = { text: fullText, endedAt: 0 };
+    setCallStatus("speaking");
+    // Short chunks: sentence by sentence, max ~120 chars each.
     const chunks = [];
     fullText
       .split(/(?<=[.!?؟۔])\s+/)
       .forEach((sentence) => {
         let rest = sentence.trim();
-        while (rest.length > 160) {
-          let cut = rest.lastIndexOf(" ", 160);
-          if (cut < 60) cut = 160;
+        while (rest.length > 120) {
+          let cut = rest.lastIndexOf(" ", 120);
+          if (cut < 50) cut = 120;
           chunks.push(rest.slice(0, cut).trim());
           rest = rest.slice(cut).trim();
         }
@@ -791,19 +1121,23 @@ export default function Chatbot() {
     let started = false;
     let retried = false;
     const finish = () => {
-      if (finished) return;
+      if (finished || gen !== speakGenRef.current) return;
       finished = true;
       clearSpeakTimers();
       utterancesRef.current = [];
+      speakingRef.current = false;
+      lastSpokenRef.current.endedAt = Date.now();
+      if (callActiveRef.current) setCallStatus("listening");
       onDone && onDone();
     };
 
     const queueChunks = () => {
+      if (gen !== speakGenRef.current) return;
       const voice = pickVoice(speakLang);
       utterancesRef.current = chunks.map((chunk, i) => {
         const utter = new SpeechSynthesisUtterance(chunk);
         utter.lang = VOICE_LOCALE[speakLang] || "en-US";
-        utter.rate = 0.95; // slightly slow so every word is clear
+        utter.rate = 1.0; // natural pace; short answers keep it clear
         utter.pitch = 1.05; // natural female-agent feel
         if (voice) utter.voice = voice;
         utter.onstart = () => {
@@ -811,8 +1145,8 @@ export default function Chatbot() {
         };
         if (i === chunks.length - 1) {
           utter.onend = finish;
-          utter.onerror = (e) => {
-            if (!started && !retried) retry();
+          utter.onerror = () => {
+            if (!started && !retried && gen === speakGenRef.current) retry();
             else finish();
           };
         }
@@ -822,9 +1156,8 @@ export default function Chatbot() {
       try {
         synth.resume();
       } catch (e) {}
-      // Watchdog: Android Chrome sometimes leaves synthesis paused.
       const watchdog = setInterval(() => {
-        if (finished) {
+        if (finished || gen !== speakGenRef.current) {
           clearInterval(watchdog);
           return;
         }
@@ -835,8 +1168,6 @@ export default function Chatbot() {
         }
       }, 1000);
       speakTimersRef.current.push(watchdog);
-      // If speech never started, retry once; then give up gracefully so
-      // listening restarts instead of the call hanging in "Speaking…".
       speakTimersRef.current.push(
         setTimeout(() => {
           if (!finished && !started && !synth.speaking && !synth.pending) {
@@ -845,12 +1176,12 @@ export default function Chatbot() {
           }
         }, 900)
       );
-      // Safety net: estimated speaking time + buffer.
-      const estMs = Math.max(4000, fullText.length * 110) + 6000;
+      const estMs = Math.max(3000, fullText.length * 85) + 4000;
       speakTimersRef.current.push(setTimeout(finish, estMs));
     };
 
     const retry = () => {
+      if (gen !== speakGenRef.current) return;
       retried = true;
       started = false;
       clearSpeakTimers();
@@ -860,67 +1191,106 @@ export default function Chatbot() {
 
     // Delay after cancel(): speaking in the same tick is dropped on
     // mobile Chrome, which made replies appear as text only.
-    speakTimersRef.current.push(setTimeout(queueChunks, 150));
+    speakTimersRef.current.push(setTimeout(queueChunks, 120));
   };
 
-  const startListening = () => {
-    if (!callActiveRef.current) return;
+  // Echo guard: the mic can hear the agent's own voice from the speaker.
+  // If a transcript mostly repeats what the agent just said, ignore it —
+  // unless the visitor said a stop word, which always interrupts.
+  const isEcho = (transcript) => {
+    const spoken = lastSpokenRef.current.text;
+    if (!spoken) return false;
+    const words = normalizeText(transcript)
+      .split(/[^a-zà-ÿğışçöüñ\u0600-\u06FF]+/i)
+      .filter((w) => w.length > 2);
+    if (words.length < 3) return false;
+    const spokenWords = new Set(
+      normalizeText(spoken).split(/[^a-zà-ÿğışçöüñ\u0600-\u06FF]+/i)
+    );
+    const overlap = words.filter((w) => spokenWords.has(w)).length / words.length;
+    const recent =
+      speakingRef.current || Date.now() - lastSpokenRef.current.endedAt < 1500;
+    return recent && overlap >= 0.65;
+  };
+
+  const handleFinalTranscript = (transcript) => {
+    const now = Date.now();
+    if (
+      transcript === lastFinalRef.current.text &&
+      now - lastFinalRef.current.at < 2500
+    )
+      return; // duplicate final result
+    lastFinalRef.current = { text: transcript, at: now };
+    const stop = detectStop(transcript);
+    if (!stop.stopped && isEcho(transcript)) return;
+    if (speakingRef.current) interruptSpeech();
+    setMessages((m) => [...m, { from: "user", text: transcript }]);
+    const reply = answer(transcript, langRef.current, { voice: true });
+    const newLang = reply.langSwitch || reply.replyLang;
+    const langChanged = newLang && newLang !== langRef.current;
+    if (langChanged) {
+      langRef.current = newLang;
+      setLang(newLang);
+    }
+    setMessages((m) => [...m, { from: "bot", ...reply }]);
+    // Answer in the visitor's language, short and natural. Recognition
+    // keeps running during speech so they can interrupt anytime.
+    speak(reply.text, null, langRef.current, reply.spoken);
+    if (langChanged) restartRecognitionForLang();
+  };
+
+  const createRecognition = () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) return;
+    if (!SR) return null;
     const recognition = new SR();
-    recognitionRef.current = recognition;
-    recognition.lang = VOICE_LOCALE[langRef.current] || "en-US";
-    recognition.interimResults = false;
+    recognition.continuous = true;
+    recognition.interimResults = true;
     recognition.maxAlternatives = 3;
-    let gotResult = false;
-    let fatalError = false;
+    recognition.lang = VOICE_LOCALE[langRef.current] || "en-US";
 
     recognition.onresult = (event) => {
-      gotResult = true;
-      // Check alternatives too: a language-switch request spoken in another
-      // language is often only clear in the 2nd/3rd alternative.
-      const alternatives = Array.from(event.results[0]).map((a) =>
-        a.transcript.trim()
-      );
-      const transcript =
-        alternatives.find((t) => detectLangSwitch(t)) || alternatives[0] || "";
-      if (!transcript) {
-        startListening();
-        return;
-      }
-      setMessages((m) => [...m, { from: "user", text: transcript }]);
-      const reply = answer(transcript, langRef.current);
-      if (reply.replyLang && reply.replyLang !== langRef.current) {
-        langRef.current = reply.replyLang;
-        setLang(reply.replyLang);
-      }
-      if (reply.langSwitch) {
-        langRef.current = reply.langSwitch;
-        setLang(reply.langSwitch);
-      }
-      setMessages((m) => [...m, { from: "bot", ...reply }]);
-      try {
-        recognition.stop();
-      } catch (e) {}
-      setCallStatus("speaking");
-      speak(
-        reply.text,
-        () => {
-          if (callActiveRef.current) {
-            setCallStatus("listening");
-            startListening();
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        const alternatives = Array.from(result)
+          .map((a) => a.transcript.trim())
+          .filter(Boolean);
+        if (!alternatives.length) continue;
+        if (!result.isFinal) {
+          // Barge-in: visitor started speaking while the agent talks.
+          const interim = alternatives[0];
+          if (!speakingRef.current) continue;
+          const stop = detectStop(interim);
+          const words = interim.split(/\s+/).filter(Boolean);
+          if (stop.stopped) {
+            interruptSpeech();
+          } else if (words.length >= 2 && interim.length >= 8 && !isEcho(interim)) {
+            interruptSpeech();
           }
-        },
-        langRef.current,
-        reply.spoken
-      );
+          continue;
+        }
+        // Pick the most meaningful alternative: stop request, language
+        // switch/detection, or a known topic beats a garbled transcript.
+        const scoreAlt = (t) => {
+          let score = 0;
+          if (detectStop(t).stopped) score += 5;
+          if (detectLangSwitch(t)) score += 5;
+          const det = detectSpokenLanguage(t, langRef.current);
+          if (det && det !== langRef.current) score += 3;
+          if (detect(t).key !== "fallback") score += 2;
+          return score;
+        };
+        const transcript = alternatives
+          .slice()
+          .sort((a, b) => scoreAlt(b) - scoreAlt(a))[0];
+        if (transcript) handleFinalTranscript(transcript);
+      }
     };
 
     recognition.onerror = (event) => {
       if (event.error === "not-allowed" || event.error === "service-not-allowed") {
-        fatalError = true;
         callActiveRef.current = false;
         setCallActive(false);
+        interruptSpeech();
         setMessages((m) => [
           ...m,
           { from: "bot", text: CALL_STR[langRef.current].denied },
@@ -930,33 +1300,55 @@ export default function Chatbot() {
     };
 
     recognition.onend = () => {
-      if (!callActiveRef.current || gotResult || fatalError) return;
-      // Nothing heard yet — keep the call loop going.
-      setTimeout(() => {
+      recognitionRunningRef.current = false;
+      if (!callActiveRef.current) return;
+      // Keep the call loop alive (also picks up a new language locale).
+      clearTimeout(restartTimerRef.current);
+      restartTimerRef.current = setTimeout(() => {
         if (callActiveRef.current) startListening();
-      }, 400);
+      }, 300);
     };
+    return recognition;
+  };
 
-    setCallStatus("listening");
+  const startListening = () => {
+    if (!callActiveRef.current || recognitionRunningRef.current) return;
+    if (!recognitionRef.current) {
+      recognitionRef.current = createRecognition();
+      if (!recognitionRef.current) return;
+    }
+    recognitionRef.current.lang = VOICE_LOCALE[langRef.current] || "en-US";
+    if (!speakingRef.current) setCallStatus("listening");
     try {
-      recognition.start();
+      recognitionRef.current.start();
+      recognitionRunningRef.current = true;
     } catch (e) {
       // Already started; ignore.
     }
   };
 
+  // Language changed mid-call: restart recognition in the new locale so
+  // the next thing the visitor says is heard in their language.
+  const restartRecognitionForLang = () => {
+    if (!recognitionRef.current) return;
+    try {
+      recognitionRef.current.stop();
+    } catch (e) {}
+    // onend restarts it with langRef's new locale.
+  };
+
   const endCall = () => {
-    clearSpeakTimers();
-    utterancesRef.current = [];
     callActiveRef.current = false;
     setCallActive(false);
+    clearTimeout(restartTimerRef.current);
+    interruptSpeech();
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
       } catch (e) {}
       recognitionRef.current = null;
+      recognitionRunningRef.current = false;
     }
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   };
 
   const startCall = () => {
@@ -969,15 +1361,9 @@ export default function Chatbot() {
     }
     callActiveRef.current = true;
     setCallActive(true);
-    setCallStatus("speaking");
-    speak(
-      s.welcome,
-      () => {
-        if (callActiveRef.current) startListening();
-      },
-      lang,
-      lang === "ur" ? URDU_SPOKEN.welcome : s.welcome
-    );
+    // Listen from the very start so the visitor can interrupt the welcome.
+    startListening();
+    speak(s.welcome, null, lang, SHORT_ANSWERS[lang].welcome);
   };
 
   // Stop the call when the chat closes or the component unmounts.

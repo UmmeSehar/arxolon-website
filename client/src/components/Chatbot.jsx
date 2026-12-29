@@ -266,12 +266,12 @@ function detectLangSwitch(raw) {
 // romanised greetings (recognition in English locale often returns those).
 const LANG_SIGNALS = {
   en: [["how are you", 4], ["what services", 3], ["tell me", 3], ["i want", 3], ["i need", 3], ["how much", 3], ["your number", 3], ["thank you", 3], ["hello", 3], ["please", 2], ["price", 2], ["services", 2], ["website", 1], ["logo", 1], ["video", 1], ["contact", 1]],
-  ur: [["assalam o alaikum", 5], ["assalamualaikum", 5], ["kya haal", 4], ["kaise ho", 4], ["kaisay ho", 4], ["banwani", 4], ["chup karo", 4], ["number batao", 4], ["mujhe", 3], ["chahiye", 3], ["batao", 3], ["bataein", 3], ["karwana", 3], ["theek hai", 3], ["shukriya", 3], ["kitna", 2], ["kitni", 2], ["aap", 2], ["ruko", 2]],
-  es: [["cómo estás", 5], ["como estas", 5], ["qué tal", 4], ["que tal", 4], ["hola", 4], ["quiero", 3], ["necesito", 3], ["precio", 3], ["cuánto", 3], ["cuanto", 3], ["servicios", 3], ["gracias", 3], ["por favor", 3], ["dime", 3], ["número", 3], ["sitio web", 3], ["tienda", 3], ["numero", 2]],
-  ar: [["marhaba", 5], ["kaifa halak", 5], ["kayf halak", 5], ["ahlan", 4], ["shukran", 4], ["urid", 3]],
-  tr: [["merhaba", 5], ["nasılsın", 5], ["nasilsin", 5], ["istiyorum", 3], ["fiyat", 3], ["ne kadar", 3], ["hizmet", 3], ["teşekkür", 3], ["tesekkur", 3], ["lütfen", 3], ["lutfen", 3], ["numara", 3], ["söyle", 3], ["web sitesi", 3]],
-  fr: [["bonjour", 5], ["comment allez", 5], ["je voudrais", 4], ["s'il vous plaît", 4], ["je veux", 3], ["combien", 3], ["prix", 3], ["merci", 3], ["numéro", 3], ["site web", 3], ["services", 2], ["numero", 2]],
-  de: [["wie geht", 5], ["guten tag", 5], ["ich möchte", 4], ["ich moechte", 4], ["wie viel", 3], ["preis", 3], ["danke", 3], ["nummer", 3], ["leistungen", 3], ["hallo", 3], ["bitte", 2], ["website", 1]],
+  ur: [["assalam o alaikum", 5], ["assalamualaikum", 5], ["kya haal", 4], ["kaise ho", 4], ["kaisay ho", 4], ["banwani", 4], ["banwana", 4], ["chup karo", 4], ["number batao", 4], ["mujhe", 3], ["mujhay", 3], ["muje", 3], ["chahiye", 3], ["chahye", 3], ["chaiye", 3], ["batao", 3], ["bataein", 3], ["bataen", 3], ["batayein", 3], ["karwana", 3], ["karwani", 3], ["theek hai", 3], ["theek", 2], ["shukriya", 3], ["kitna", 2], ["kitni", 2], ["kitne", 2], ["aap", 2], ["ap", 1], ["ruko", 2], ["kya", 2], ["hai", 1], ["hain", 2], ["kaise", 2], ["kaisay", 2], ["liye", 2], ["apne", 2], ["apnay", 2], ["apni", 2], ["baare", 2], ["bare", 1], ["mein", 1], ["sakte", 2], ["sakty", 2], ["karna", 2], ["karni", 2], ["bana", 1], ["nahi", 2], ["nahin", 2], ["aur", 1], ["bhi", 1], ["mera", 2], ["meri", 2], ["hamari", 2], ["hamara", 2], ["yeh", 1], ["ye", 1], ["woh", 1], ["wo", 1], ["kuch", 1], ["sab", 1], ["abhi", 1], ["phir", 1], ["acha", 1], ["accha", 1], ["detail batao", 4], ["tafseel", 3], ["maloomat", 3]],
+  es: [["cómo estás", 5], ["como estas", 5], ["qué tal", 4], ["que tal", 4], ["hola", 4], ["quiero", 3], ["necesito", 3], ["precio", 3], ["cuánto", 3], ["cuanto", 3], ["servicios", 3], ["gracias", 3], ["por favor", 3], ["dime", 3], ["número", 3], ["sitio web", 3], ["tienda", 3], ["numero", 2], ["para mi", 2], ["negocio", 3], ["quiero una", 3], ["cuesta", 3]],
+  ar: [["marhaba", 5], ["kaifa halak", 5], ["kayf halak", 5], ["ahlan", 4], ["shukran", 4], ["urid", 3], ["ana", 1], ["min fadlak", 3], ["kam", 1], ["saaer", 3], ["khadamat", 3], ["raqam", 3], ["mawqi", 3]],
+  tr: [["merhaba", 5], ["nasılsın", 5], ["nasilsin", 5], ["istiyorum", 3], ["fiyat", 3], ["ne kadar", 3], ["hizmet", 3], ["teşekkür", 3], ["tesekkur", 3], ["lütfen", 3], ["lutfen", 3], ["numara", 3], ["söyle", 3], ["web sitesi", 3], ["benim", 2], ["icin", 2], ["istiyorum", 3], ["anlat", 3]],
+  fr: [["bonjour", 5], ["comment allez", 5], ["je voudrais", 4], ["s'il vous plaît", 4], ["je veux", 3], ["combien", 3], ["prix", 3], ["merci", 3], ["numéro", 3], ["site web", 3], ["services", 2], ["numero", 2], ["pour mon", 3], ["entreprise", 3], ["je cherche", 3]],
+  de: [["wie geht", 5], ["guten tag", 5], ["ich möchte", 4], ["ich moechte", 4], ["wie viel", 3], ["preis", 3], ["danke", 3], ["nummer", 3], ["leistungen", 3], ["hallo", 3], ["bitte", 2], ["website", 1], ["fur mein", 2], ["fuer mein", 2], ["geschaft", 3], ["ich brauche", 3]],
   hi: [["namaste", 5], ["kaise hain", 4], ["mujhe chahiye", 3], ["kitna hoga", 3], ["dhanyavaad", 4], ["shukriya", 2], ["website banwani", 3]],
   bn: [["kemon achen", 5], ["ami chai", 3], ["koto hobe", 3], ["dhonnobad", 4], ["website banate", 3]],
   pt: [["olá", 4], ["ola", 3], ["como você está", 5], ["quero", 3], ["preciso", 3], ["quanto custa", 4], ["preço", 3], ["obrigado", 3], ["obrigada", 3], ["serviços", 3], ["número", 2]],
@@ -332,6 +332,14 @@ function detectSpokenLanguage(raw, currentLang) {
   if (/[äöüß]/.test(text)) scores.de += 2;
   if (/[ãõ]/.test(text)) scores.pt += 3;
   if (/[àèéìòù]/.test(text) && scores.it) scores.it += 1;
+  // Roman Urdu spoken into an English-locale recogniser comes back as
+  // English-looking words, so count distinct Roman Urdu words: two or more
+  // in one sentence means Urdu, whatever the English score says. Hindi-only
+  // greetings (namaste/dhanyavaad) keep it Hindi.
+  const ROMAN_URDU = ["mujhe","mujhay","chahiye","chahye","batao","bataein","bataen","kya","hai","hain","aap","kaise","kaisay","liye","apne","apnay","apni","baare","sakte","karna","karwana","banwana","banwani","nahi","mera","meri","hamari","tafseel","maloomat","shukriya","theek","kitna","kitni","ruko","chup"];
+  const urduHits = ROMAN_URDU.filter((w) => tokens.has(w)).length;
+  if (tokens.has("namaste") || tokens.has("dhanyavaad")) return "hi";
+  if (urduHits >= 2) return "ur";
   const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   const [bestId, bestScore] = ranked[0];
   if (bestScore < 3) return null;
@@ -1983,15 +1991,15 @@ export default function Chatbot() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex flex-col items-end gap-2.5">
       {open && (
         <div
-          className="w-[calc(100vw-2rem)] max-w-[360px] rounded-3xl bg-white text-[#051836] border border-blue-100 shadow-2xl overflow-hidden flex flex-col"
+          className="w-full sm:w-[360px] max-w-[420px] max-h-[calc(100dvh-5.5rem)] rounded-3xl bg-white text-[#051836] border border-blue-100 shadow-2xl overflow-hidden flex flex-col"
           role="dialog"
           dir={["ar", "fa", "ps"].includes(lang) ? "rtl" : "ltr"}
           aria-label="Arxolon Technologies chat assistant"
         >
-          <div className="bg-gradient-to-r from-[#051836] to-[#0B428A] text-white p-4">
+          <div className="bg-gradient-to-r from-[#051836] to-[#0B428A] text-white p-3 sm:p-4 shrink-0">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <span className="w-9 h-9 rounded-full bg-sky-400/20 border border-sky-300/40 flex items-center justify-center">
@@ -2006,32 +2014,14 @@ export default function Chatbot() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={s.closeChat}
-                className="p-1.5 rounded-full hover:bg-white/15 transition"
+                className="w-10 h-10 shrink-0 rounded-full hover:bg-white/15 transition flex items-center justify-center"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold text-sky-200 mr-0.5">{s.selectLanguage}:</span>
-              {LANGS.map((l) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => changeLang(l.id)}
-                  aria-pressed={lang === l.id}
-                  className={
-                    lang === l.id
-                      ? "px-2.5 py-1 rounded-full bg-white text-[#0B428A] text-[11px] font-extrabold transition"
-                      : "px-2.5 py-1 rounded-full bg-white/15 text-white text-[11px] font-bold hover:bg-white/30 transition"
-                  }
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
           </div>
 
-          <div ref={scrollRef} className="h-[320px] overflow-y-auto p-3.5 space-y-2.5 bg-[#F8FAFC]">
+          <div ref={scrollRef} className="flex-1 min-h-[180px] sm:h-[320px] sm:flex-none overflow-y-auto p-3 sm:p-3.5 space-y-2.5 bg-[#F8FAFC]">
             {messages.map((msg, i) =>
               msg.from === "user" ? (
                 <div key={i} className="flex justify-end">
@@ -2079,13 +2069,13 @@ export default function Chatbot() {
             )}
           </div>
 
-          <div className="px-3 pt-2 pb-1 flex flex-wrap gap-1.5 bg-white">
+          <div className="px-3 pt-2 pb-1 flex gap-1.5 bg-white overflow-x-auto shrink-0">
             {s.quick.map((q) => (
               <button
                 key={q}
                 type="button"
                 onClick={() => send(q)}
-                className="px-2.5 py-1.5 rounded-full border border-blue-200 text-[11px] font-bold text-[#0B5ED7] hover:bg-[#EBF4FF] transition"
+                className="px-3 py-2 min-h-[36px] shrink-0 whitespace-nowrap rounded-full border border-blue-200 text-[11px] font-bold text-[#0B5ED7] hover:bg-[#EBF4FF] transition"
               >
                 {q}
               </button>
@@ -2123,7 +2113,7 @@ export default function Chatbot() {
           )}
 
           <form
-            className="p-3 flex items-center gap-2 bg-white"
+            className="p-2.5 sm:p-3 flex items-center gap-2 bg-white shrink-0"
             onSubmit={(e) => {
               e.preventDefault();
               send();
@@ -2135,7 +2125,7 @@ export default function Chatbot() {
                 onClick={startCall}
                 aria-label={cs.call}
                 title={cs.call}
-                className="w-10 h-10 shrink-0 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition"
+                className="w-11 h-11 shrink-0 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition"
               >
                 <Phone className="w-4 h-4" />
               </button>
@@ -2145,12 +2135,12 @@ export default function Chatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder={s.placeholder}
               aria-label={s.placeholder}
-              className="flex-grow min-w-0 px-3.5 py-2.5 rounded-full border border-blue-200 text-sm focus:outline-none focus:border-[#0B5ED7]"
+              className="flex-grow min-w-0 h-11 px-3.5 rounded-full border border-blue-200 text-base sm:text-sm focus:outline-none focus:border-[#0B5ED7]"
             />
             <button
               type="submit"
               aria-label={s.sendLabel}
-              className="w-10 h-10 shrink-0 rounded-full bg-[#0B5ED7] hover:bg-[#082A5E] text-white flex items-center justify-center transition"
+              className="w-11 h-11 shrink-0 rounded-full bg-[#0B5ED7] hover:bg-[#082A5E] text-white flex items-center justify-center transition"
             >
               <Send className="w-4 h-4" />
             </button>

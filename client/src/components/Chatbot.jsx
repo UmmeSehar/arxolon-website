@@ -438,7 +438,6 @@ const STR = {
       "What services do you offer?",
       "How much does it cost?",
       "How long will it take?",
-      "Show portfolio",
       "Contact",
     ],
     welcome:
@@ -601,7 +600,6 @@ const STR = {
       "Services kya hain?",
       "Price kitni hogi?",
       "Time kitna lagega?",
-      "Portfolio dikhao",
       "Contact",
     ],
     welcome:

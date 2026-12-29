@@ -592,76 +592,102 @@ const STR = {
   },
 };
 
-// Keyword matching: English + Roman Urdu, same in every language.
-function detect(raw) {
-  const q = raw.toLowerCase();
-  const has = (...words) => words.some((w) => q.includes(w));
+// Keyword matching: English + Roman Urdu + Urdu script, same in every
+// language. Urdu speech recognition returns Urdu script, so those keywords
+// must match too or every spoken Urdu question falls back.
+function normalizeText(raw) {
+  return raw
+    .toLowerCase()
+    .replace(/[ً-ٰٟ]/g, "") // Arabic diacritics
+    .replace(/ي/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/ة/g, "ہ")
+    .replace(/ؤ/g, "و")
+    .replace(/‌/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
 
-  if (has("salam", "assalam", "hello", "hi ", "hey", "hola", "merhaba", "bonjour", "hallo", "مرحبا", "مرحباً", "السلام") || q.trim() === "hi")
+function detect(raw) {
+  const q = normalizeText(raw);
+  const has = (...words) =>
+    words.some((w) => {
+      const kw = normalizeText(w);
+      // Short Latin keywords (hi, ios, app, seo, ok) must match whole words,
+      // otherwise "servicios" matches "ios" and "hizmet" matches "hi".
+      if (/^[a-z]{2,3}$/.test(kw))
+        return new RegExp(`\\b${kw}\\b`).test(q);
+      return q.includes(kw);
+    });
+
+  if (has("salam", "assalam", "hello", "hi ", "hey", "hola", "merhaba", "bonjour", "hallo", "مرحبا", "السلام", "سلام", "ہیلو", "ہائے") || q === "hi")
     return { key: "greeting" };
 
   if (
     has(
-      "price", "cost", "how much", "kitne", "kitna paisa", "kitni", "kinni", "kinna",
-      "charges", "rate", "budget", "qemat", "mehnga", "sasta", "package", "precio", "cuesta", "costo", "fiyat", "prix", "combien", "preis", "kosten", "kostet", "سعر", "تكلفة", "كم"
-    )
-  )
-    return { key: "price" };
-
-  if (
-    has(
       "time", "how long", "kitna time", "kitne din", "kinna time", "duration",
-      "kab tak", "kadon", "jaldi", "deadline", "days", "weeks", "hafte", "tiempo", "cuánto tiempo", "süre", "ne kadar sürer", "délai", "combien de temps", "dauer", "wie lange", "وقت", "متى"
+      "kab tak", "kadon", "jaldi", "deadline", "days", "weeks", "hafte", "tiempo", "cuánto tiempo", "süre", "ne kadar sürer", "délai", "combien de temps", "dauer", "wie lange", "متى", "وقت کتنا", "کتنا وقت", "کتنے دن", "کب تک", "جلدی", "ہفتے", "دن لگیں"
     )
   )
     return { key: "time" };
 
-  if (has("portfolio", "work", "kaam dikhao", "kaam vikhao", "dikhao", "vikhao", "sample", "previous", "examples", "showcase", "show", "portafolio", "أعمال", "معرض"))
+  if (
+    has(
+      "price", "cost", "how much", "kitne", "kitna paisa", "kitni", "kinni", "kinna",
+      "charges", "rate", "budget", "qemat", "mehnga", "sasta", "package", "precio", "cuesta", "costo", "fiyat", "prix", "combien", "preis", "kosten", "kostet", "سعر", "تكلفة", "بكم", "كم سعر", "قیمت", "کتنا", "کتنی", "کتنے", "پیسے", "چارجز", "ریٹ", "بجٹ", "مہنگا", "سستا", "پیکج"
+    )
+  )
+    return { key: "price" };
+
+  if (has("portfolio", "work", "kaam dikhao", "kaam vikhao", "dikhao", "vikhao", "sample", "previous", "examples", "showcase", "show", "portafolio", "أعمال", "معرض", "پورٹ فولیو", "کام دکھاؤ", "کام دکھائیں", "نمونہ", "دکھاؤ", "دکھائیں"))
     return { key: "portfolio", link: { to: "/services", labelKey: "services" } };
 
-  if (has("contact", "call", "phone", "number", "whatsapp", "email", "rabta", "baat karni", "gall karni", "contacto", "iletişim", "kontakt", "تواصل", "اتصال"))
+  if (has("contact", "call", "phone", "number", "whatsapp", "email", "rabta", "baat karni", "gall karni", "contacto", "iletişim", "kontakt", "تواصل", "اتصال", "رابطہ", "نمبر", "فون", "واٹس ایپ", "ای میل", "بات کرنی"))
     return { key: "contact" };
 
-  if (has("location", "address", "kahan", "kithe", "lahore", "office", "pakistan", "ubicación", "dirección", "عنوان"))
+  if (has("location", "address", "kahan", "kithe", "lahore", "office", "pakistan", "ubicación", "dirección", "عنوان", "کہاں", "پتہ", "لاہور", "آفس", "دفتر", "پاکستان"))
     return { key: "location" };
 
-  if (has("seo", "google", "traffic", "rank"))
+  if (has("seo", "google", "traffic", "rank", "ایس ای او", "گوگل", "ٹریفک"))
     return { key: "seo", link: { to: "/blog", labelKey: "seo" } };
 
-  if (has("website", "web site", "site ban", "landing", "sitio web", "página web", "موقع"))
+  if (has("website", "web site", "site ban", "landing", "sitio web", "página web", "موقع", "ویب سائٹ", "ویب سائٹ بنانی", "سائٹ بنانی"))
     return { key: "website", link: { to: "/services/website-development", labelKey: "website" } };
 
-  if (has("app", "android", "ios", "iphone", "mobile app", "aplicación", "تطبيق"))
+  if (has("app", "android", "ios", "iphone", "mobile app", "aplicación", "تطبيق", "ایپ", "موبائل ایپ", "اینڈرائیڈ"))
     return { key: "app", link: { to: "/services/mobile-app-development", labelKey: "app" } };
 
-  if (has("logo", "brand", "identity", "logotipo", "marca", "شعار", "هوية"))
+  if (has("logo", "brand", "identity", "logotipo", "marca", "شعار", "هوية", "لوگو", "برانڈ"))
     return { key: "logo", link: { to: "/services/logos-brand-identity", labelKey: "logo" } };
 
-  if (has("video", "reel", "tiktok", "edit", "youtube", "فيديو"))
+  if (has("video", "reel", "tiktok", "edit", "youtube", "فيديو", "ویڈیو", "ریل", "یوٹیوب", "ایڈٹ"))
     return { key: "video", link: { to: "/services/video-editing", labelKey: "video" } };
 
-  if (has("ecommerce", "e-commerce", "online store", "shopify", "woocommerce", "store", "shop", "tienda", "متجر"))
+  if (has("ecommerce", "e-commerce", "online store", "shopify", "woocommerce", "store", "shop", "tienda", "متجر", "آن لائن اسٹور", "اسٹور", "دکان", "شاپیفائی"))
     return { key: "ecommerce", link: { to: "/services/ecommerce-fashion-retail", labelKey: "ecommerce" } };
 
-  if (has("social", "instagram", "facebook", "marketing", "ads", "post", "redes", "تواصل اجتماعي", "تسويق"))
+  if (has("social", "instagram", "facebook", "marketing", "ads", "post", "redes", "تواصل اجتماعي", "تسويق", "سوشل میڈیا", "انسٹاگرام", "فیس بک", "مارکیٹنگ", "اشتہار", "پوسٹ"))
     return { key: "social", link: { to: "/services/social-media-marketing", labelKey: "social" } };
 
-  if (has("graphic", "design", "flyer", "brochure", "poster", "packaging", "diseño", "تصميم"))
+  if (has("graphic", "design", "flyer", "brochure", "poster", "packaging", "diseño", "تصميم", "گرافک", "ڈیزائن", "فلائر", "بروشر", "پوسٹر"))
     return { key: "graphic", link: { to: "/services/graphic-design", labelKey: "graphic" } };
 
-  if (has("service", "kya karte", "ki karde", "kya kya", "ki ki", "offer", "kaam kya", "servicios", "hizmet", "services", "leistungen", "خدمات"))
+  if (has("service", "kya karte", "ki karde", "kya kya", "ki ki", "offer", "kaam kya", "servicios", "hizmet", "services", "leistungen", "خدمات", "سروسز", "سروس", "کیا کرتے", "کیا کیا", "کام کیا"))
     return { key: "services", link: { to: "/services", labelKey: "allServices" } };
 
-  if (has("start", "shuru", "order", "book", "hire", "kaise", "kiven", "how to", "empezar", "بدء", "أبدأ"))
+  if (has("start", "shuru", "order", "book", "hire", "kaise", "kiven", "how to", "empezar", "بدء", "أبدأ", "شروع", "کیسے", "آرڈر"))
     return { key: "start" };
 
-  if (has("shukriya", "thank", "thanks", "acha", "theek hai", "theek hai ji", "ok", "gracias", "teşekkür", "merci", "danke", "شكرا", "شكراً"))
+  if (has("shukriya", "thank", "thanks", "acha", "theek hai", "theek hai ji", "ok", "gracias", "teşekkür", "merci", "danke", "شكرا", "شکریہ", "اچھا", "ٹھیک ہے"))
     return { key: "thanks" };
 
   return { key: "fallback" };
 }
 
 function answer(raw, lang) {
+  // Spoken Urdu (Urdu-specific letters) while set to English: reply in Urdu
+  // automatically instead of an English fallback.
+  if (lang === "en" && /[ےھٹڈڑچپگں]/.test(raw)) lang = "ur";
   const switchTo = detectLangSwitch(raw);
   if (switchTo) {
     return {
@@ -675,6 +701,7 @@ function answer(raw, lang) {
   const topic =
     d.key === "fallback" ? s.waTopics.fallback(raw) : s.waTopics[d.key];
   return {
+    replyLang: lang,
     text: s.answers[d.key],
     spoken: lang === "ur" ? URDU_SPOKEN[d.key] || s.answers[d.key] : s.answers[d.key],
     link: d.link ? { to: d.link.to, label: s.linkLabels[d.link.labelKey] } : undefined,
@@ -715,28 +742,125 @@ export default function Chatbot() {
   }, [messages, typing, open]);
 
 // ---- Voice call mode (free browser speech APIs, no paid service) ----
+  // Mobile Chrome speechSynthesis quirks handled here:
+  // - speak() right after cancel() is often silently dropped -> small delay.
+  // - The engine can start paused -> resume() before and during speech.
+  // - Long utterances stall/stop on Android -> split into short sentences.
+  // - Utterances kept in a ref so they are not garbage-collected mid-speech.
+  // - If nothing actually starts speaking, retry once; onend/onerror and a
+  //   safety timeout always hand control back so listening restarts.
+  const utterancesRef = useRef([]);
+  const speakTimersRef = useRef([]);
+
+  const clearSpeakTimers = () => {
+    speakTimersRef.current.forEach((t) => clearTimeout(t));
+    speakTimersRef.current = [];
+  };
+
   const speak = (text, onDone, langId, spokenText) => {
     if (!("speechSynthesis" in window)) {
       onDone && onDone();
       return;
     }
+    const synth = window.speechSynthesis;
     const speakLang = langId || langRef.current;
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(spokenText || text);
-    utter.lang = VOICE_LOCALE[speakLang] || "en-US";
-    utter.rate = 0.95; // slightly slow so every word is clear
-    utter.pitch = 1.05; // natural female-agent feel
-    const voice = pickVoice(speakLang);
-    if (voice) utter.voice = voice;
+    const fullText = (spokenText || text || "").trim();
+    if (!fullText) {
+      onDone && onDone();
+      return;
+    }
+    // Short chunks: sentence by sentence, max ~160 chars each.
+    const chunks = [];
+    fullText
+      .split(/(?<=[.!?؟۔])\s+/)
+      .forEach((sentence) => {
+        let rest = sentence.trim();
+        while (rest.length > 160) {
+          let cut = rest.lastIndexOf(" ", 160);
+          if (cut < 60) cut = 160;
+          chunks.push(rest.slice(0, cut).trim());
+          rest = rest.slice(cut).trim();
+        }
+        if (rest) chunks.push(rest);
+      });
+
+    clearSpeakTimers();
+    synth.cancel();
+
     let finished = false;
+    let started = false;
+    let retried = false;
     const finish = () => {
       if (finished) return;
       finished = true;
+      clearSpeakTimers();
+      utterancesRef.current = [];
       onDone && onDone();
     };
-    utter.onend = finish;
-    utter.onerror = finish;
-    window.speechSynthesis.speak(utter);
+
+    const queueChunks = () => {
+      const voice = pickVoice(speakLang);
+      utterancesRef.current = chunks.map((chunk, i) => {
+        const utter = new SpeechSynthesisUtterance(chunk);
+        utter.lang = VOICE_LOCALE[speakLang] || "en-US";
+        utter.rate = 0.95; // slightly slow so every word is clear
+        utter.pitch = 1.05; // natural female-agent feel
+        if (voice) utter.voice = voice;
+        utter.onstart = () => {
+          started = true;
+        };
+        if (i === chunks.length - 1) {
+          utter.onend = finish;
+          utter.onerror = (e) => {
+            if (!started && !retried) retry();
+            else finish();
+          };
+        }
+        return utter;
+      });
+      utterancesRef.current.forEach((u) => synth.speak(u));
+      try {
+        synth.resume();
+      } catch (e) {}
+      // Watchdog: Android Chrome sometimes leaves synthesis paused.
+      const watchdog = setInterval(() => {
+        if (finished) {
+          clearInterval(watchdog);
+          return;
+        }
+        if (synth.paused) {
+          try {
+            synth.resume();
+          } catch (e) {}
+        }
+      }, 1000);
+      speakTimersRef.current.push(watchdog);
+      // If speech never started, retry once; then give up gracefully so
+      // listening restarts instead of the call hanging in "Speaking…".
+      speakTimersRef.current.push(
+        setTimeout(() => {
+          if (!finished && !started && !synth.speaking && !synth.pending) {
+            if (!retried) retry();
+            else finish();
+          }
+        }, 900)
+      );
+      // Safety net: estimated speaking time + buffer.
+      const estMs = Math.max(4000, fullText.length * 110) + 6000;
+      speakTimersRef.current.push(setTimeout(finish, estMs));
+    };
+
+    const retry = () => {
+      retried = true;
+      started = false;
+      clearSpeakTimers();
+      synth.cancel();
+      speakTimersRef.current.push(setTimeout(queueChunks, 200));
+    };
+
+    // Delay after cancel(): speaking in the same tick is dropped on
+    // mobile Chrome, which made replies appear as text only.
+    speakTimersRef.current.push(setTimeout(queueChunks, 150));
   };
 
   const startListening = () => {
@@ -766,11 +890,18 @@ export default function Chatbot() {
       }
       setMessages((m) => [...m, { from: "user", text: transcript }]);
       const reply = answer(transcript, langRef.current);
+      if (reply.replyLang && reply.replyLang !== langRef.current) {
+        langRef.current = reply.replyLang;
+        setLang(reply.replyLang);
+      }
       if (reply.langSwitch) {
         langRef.current = reply.langSwitch;
         setLang(reply.langSwitch);
       }
       setMessages((m) => [...m, { from: "bot", ...reply }]);
+      try {
+        recognition.stop();
+      } catch (e) {}
       setCallStatus("speaking");
       speak(
         reply.text,
@@ -815,6 +946,8 @@ export default function Chatbot() {
   };
 
   const endCall = () => {
+    clearSpeakTimers();
+    utterancesRef.current = [];
     callActiveRef.current = false;
     setCallActive(false);
     if (recognitionRef.current) {
@@ -881,6 +1014,10 @@ export default function Chatbot() {
     setInput("");
     setTyping(true);
     const reply = answer(text, lang);
+    if (reply.replyLang && reply.replyLang !== lang) {
+      langRef.current = reply.replyLang;
+      setLang(reply.replyLang);
+    }
     if (reply.langSwitch) {
       langRef.current = reply.langSwitch;
       setLang(reply.langSwitch);

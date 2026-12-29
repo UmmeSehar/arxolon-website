@@ -10,7 +10,10 @@ export default function BlogPost() {
   const { slug } = useParams();
   const post = postBySlug(slug);
   if (!post) return <Navigate to="/blog" replace />;
-  const others = posts.filter((p) => p.slug !== slug).slice(0, 4);
+  const others = [
+    ...posts.filter((p) => p.slug !== slug && p.relatedService && p.relatedService === post.relatedService),
+    ...posts.filter((p) => p.slug !== slug && p.relatedService !== post.relatedService),
+  ].slice(0, 4);
 
   const schema = {
     "@context": "https://schema.org",

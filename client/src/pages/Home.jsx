@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plus, Minus, Sparkles, CheckCircle2, Star } from "lucide-react";
 import Seo from "../components/Seo";
+import { posts } from "../data/blog";
 
 const FALLBACK_MEDIA =
   "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80";
@@ -659,6 +660,31 @@ export default function Home() {
               </RevealBox>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Latest guides — internal links to blog */}
+      <section className="py-20 bg-white text-[#051836]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
+          <h2 className="text-3xl sm:text-4xl font-extrabold mb-3">Guides for Growing Businesses in Pakistan</h2>
+          <p className="text-sm sm:text-base text-slate-600 max-w-3xl mb-10">
+            Practical advice from our Lahore team on websites, marketing, apps and branding — read a guide, explore the related service, and message us when you are ready.
+          </p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {posts.slice(-3).reverse().map((post) => (
+              <Link key={post.slug} to={`/blog/${post.slug}`} className="group bg-[#F8FAFC] rounded-3xl border border-blue-100 overflow-hidden hover:border-[#0B5ED7] hover:shadow-lg transition">
+                <img src={post.img} alt={post.imgAlt} loading="lazy" className="w-full h-44 object-cover" />
+                <div className="p-6">
+                  <h3 className="font-extrabold text-base leading-snug group-hover:text-[#0B5ED7] transition">{post.title}</h3>
+                  <p className="text-sm text-slate-600 leading-relaxed mt-2">{post.excerpt}</p>
+                  <span className="inline-flex items-center gap-1 text-sm font-extrabold text-[#0B5ED7] mt-4">Read the guide <ArrowRight className="w-4 h-4" /></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-8 text-sm sm:text-base text-slate-600">
+            See all articles on the <Link to="/blog" className="text-[#0B5ED7] font-extrabold">Arxolon Technologies blog</Link> or browse <Link to="/services" className="text-[#0B5ED7] font-extrabold">all digital services in Lahore</Link>.
+          </p>
         </div>
       </section>
 

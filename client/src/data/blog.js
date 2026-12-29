@@ -328,6 +328,95 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: "digital-marketing-agency-lahore-how-to-choose",
+    title: "Digital Marketing Agency in Lahore: How to Choose the Right Partner for Your Business",
+    metaTitle: "Digital Marketing Agency in Lahore — How to Choose | Arxolon Technologies",
+    metaDescription:
+      "Choosing a digital marketing agency in Lahore? Check services, process, communication and honest reporting before you sign, with this practical guide.",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    img: "/social-marketing.jpg",
+    imgAlt: "Digital marketing agency in Lahore planning social media and website growth for a business",
+    excerpt:
+      "Every agency promises growth. This guide shows Lahore business owners what to actually check — services, process, communication and reporting — before choosing a digital marketing partner.",
+    relatedService: "social-media-marketing",
+    sections: [
+      {
+        h: "Start with your goal, not the agency's package",
+        p: [
+          "Before comparing agencies, write down what growth means for your business. A restaurant may need table bookings and delivery orders, a clothing brand may need online sales, and a clinic may need appointment enquiries on WhatsApp. When your goal is clear, you can judge whether an agency's plan actually serves it, instead of buying a bundle of posts and ads that look busy but bring no customers.",
+          "A good digital marketing agency in Lahore will ask about your customers, your city areas, your competitors and how enquiries currently reach you. If the first conversation is only about packages and discounts, be careful. Strategy should come before selling, because the right channels for a local service business are very different from the right channels for an online store selling across Pakistan.",
+        ],
+      },
+      {
+        h: "Check that website and social media work together",
+        p: [
+          "Many businesses lose customers because their Instagram page, Facebook page and website tell different stories. Prices, services, phone numbers and opening hours should match everywhere, and every social profile should point to a fast, clear website where visitors can explore services and contact you in one tap. An agency that only posts on social media, without improving the website those posts send people to, is leaving money on the table.",
+          "Ask how the agency connects content to enquiries. Strong agencies plan posts, Reels and stories around real customer questions, link them to relevant service pages, and make WhatsApp contact obvious on every page. That connection — content that answers, pages that convince, and contact buttons that are easy to find — is what turns followers into relevant traffic that explores your services and actually messages you.",
+        ],
+      },
+      {
+        h: "Communication and honest reporting matter more than promises",
+        p: [
+          "Ask who will handle your account day to day, how quickly they reply, and how often you will receive a report. A trustworthy agency explains what was done, what response it received, and what will change next month, in simple language. Be cautious of anyone guaranteeing first position on Google or a fixed number of sales, because no honest professional can promise that in advance.",
+          "Also ask what you will own. Your website, domain, social accounts, ad accounts and content files should remain in your name, with access shared to the agency — never the other way round. Clear ownership protects your business if you ever change partners, and it is one of the simplest tests of whether an agency works for your long-term growth or only for its own control.",
+        ],
+      },
+      {
+        h: "Questions to ask before you sign",
+        p: [
+          "Useful questions include: Which services do you recommend for my goal and why? What will the first month look like? How will you measure enquiries, not just likes? Can I see examples of similar work? What do you need from my side each week? The quality of the answers tells you more than any brochure, because a professional team explains its process calmly and admits what takes time.",
+          "Arxolon Technologies is a digital marketing agency in Lahore helping businesses across Pakistan with websites, social media marketing, design and video under one roof, so your content and your website grow together. If you are comparing agencies and want honest advice for your business, explore our services or message us on WhatsApp and tell us your goal. We will explain a clear plan before you commit to anything.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "mobile-app-development-pakistan-guide",
+    title: "Mobile App Development in Pakistan: Does Your Business Really Need an App?",
+    metaTitle: "Mobile App Development in Pakistan — Complete Guide | Arxolon Technologies",
+    metaDescription:
+      "Mobile app development in Pakistan explained: when an Android or iOS app makes sense, what affects cost and time, and how to start the right way.",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    img: "/mobile-app.jpg",
+    imgAlt: "Mobile app development in Pakistan for Android and iOS business apps",
+    excerpt:
+      "An app can bring repeat customers back with one tap — or become an expensive icon nobody opens. Here is how Pakistani businesses should decide, and what shapes cost and timeline.",
+    relatedService: "mobile-app-development",
+    sections: [
+      {
+        h: "When an app genuinely helps a business",
+        p: [
+          "A mobile app makes sense when customers interact with you repeatedly: ordering food, booking appointments, tracking deliveries, paying bills, or browsing new stock every week. In those cases an app saves customers time, keeps your brand on their home screen, and lets you send useful notifications about offers or order updates. Repeat behaviour is the key signal — if customers return often, an app can deepen that relationship.",
+          "If customers buy from you once or twice a year, a fast mobile-friendly website usually serves them better and costs far less to maintain. Many businesses in Pakistan grow well with a strong website, WhatsApp ordering and social media first, then build an app once order volume justifies it. Choosing the right order of steps protects your budget and still keeps the door open for an app later.",
+        ],
+      },
+      {
+        h: "Android, iOS, or both?",
+        p: [
+          "Most customers in Pakistan use Android phones, so many businesses launch on Android first and add iOS when demand from iPhone users is clear. Modern development approaches can also build one app that runs on both platforms from a single codebase, which reduces cost and makes updates easier. The right choice depends on your audience, your features and how quickly you need to launch.",
+          "Whatever you choose, plan for the realities of your users: phones with limited storage, variable internet speeds, and customers who prefer Urdu or simple English. An app that loads quickly, works smoothly on mid-range phones and makes contact or checkout obvious will retain far more users than a heavy app full of features nobody asked for.",
+        ],
+      },
+      {
+        h: "What affects cost and timeline",
+        p: [
+          "App cost depends mainly on features, not on the number of screens alone. Simple catalogue and enquiry apps are quicker to build, while online payments, live tracking, chat, admin dashboards and third-party integrations each add design, development and testing time. Clear requirements at the start prevent expensive changes later, so a good agency will first map your user journey and confirm exactly what version one must include.",
+          "Timeline follows the same logic. A focused first version with core features can launch sooner and start collecting real customer feedback, while extra features arrive in planned updates. This approach is usually smarter than waiting many months for a perfect app, because real usage teaches you what customers actually value. Ask any developer how they test on real devices and how updates and support work after launch.",
+        ],
+      },
+      {
+        h: "Start with a clear plan",
+        p: [
+          "Before development begins, you should have a simple document covering your goal, target users, core features, design direction and how the app connects to your website or store. Screens should be designed and approved before heavy coding starts, and you should know who owns the code, the store accounts and the data. These basics prevent most disputes and delays that businesses face with app projects.",
+          "Arxolon Technologies provides mobile app development in Pakistan for Android and iOS, alongside websites, e-commerce stores and social media marketing, so your app launches with the marketing support it needs. If you are unsure whether your business needs an app or a better website first, message us on WhatsApp and describe your idea. We will give you honest guidance on the right starting point.",
+        ],
+      },
+    ],
+  },
+
 ];
 
 export const postBySlug = (slug) => posts.find((p) => p.slug === slug);

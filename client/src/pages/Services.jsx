@@ -17,6 +17,7 @@ import {
   ShoppingBag,
   Award,
 } from "lucide-react";
+import Seo from "../components/Seo";
 
 const FALLBACK_MEDIA =
   "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80";
@@ -96,8 +97,8 @@ export default function Services() {
       ],
     },
     {
-      id: "graphic-designing",
-      name: "Graphic Designing",
+      id: "graphic-design",
+      name: "Graphic Design",
       shortName: "Graphic Design",
       icon: Palette,
       img: "/graphic-design.jpg",
@@ -117,8 +118,8 @@ export default function Services() {
       ],
     },
     {
-      id: "website-designing",
-      name: "Website Designing",
+      id: "web-design",
+      name: "Web Design",
       shortName: "Website Design",
       icon: Layout,
       img: "/web-design.jpg",
@@ -249,11 +250,16 @@ export default function Services() {
 
   return (
     <div className="pt-20 bg-[#F8FAFC] text-[#051836] min-h-screen">
+      <Seo
+        title="Our Services | Website, Marketing, Design & Video Agency in Lahore — Arxolon Technologies"
+        description="Explore 9 services by Arxolon Technologies, Lahore: website development, social media marketing, mobile apps, graphic design, web design, video editing, e-commerce stores and brand identity."
+        path="/services"
+      />
       {/* 1. HERO HEADER (Centered) */}
       <section className="py-16 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center gap-5">
           <div>
-            <h1 className="text-3xl sm:text-5xl font-extrabold">Our Services</h1>
+            <h1 className="text-3xl sm:text-5xl font-extrabold">Digital Services in Lahore, Pakistan</h1>
             <p className="mt-3 text-blue-100 max-w-2xl mx-auto text-sm sm:text-base">
               Explore our complete 9-service digital & creative lineup designed for clear, dependable business growth.
             </p>
@@ -344,6 +350,12 @@ export default function Services() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to={`/services/${item.id}`}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-[#0B5ED7] text-[#0B5ED7] hover:bg-[#0B5ED7] hover:text-white font-extrabold text-sm transition"
+              >
+                View {item.shortName} Details <ArrowRight className="w-4 h-4" />
+              </Link>
               <Link
                 to="/contact"
                 onClick={() => setSelectedService(item.name)}

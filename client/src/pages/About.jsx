@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
 import {
   ArrowRight,
   CheckCircle2,
@@ -33,8 +34,8 @@ export default function About() {
     "Website Development",
     "Social Media Marketing",
     "Mobile App Development",
-    "Graphic Designing",
-    "Website Designing",
+    "Graphic Design",
+    "Web Design",
     "Social Media Account Management",
     "Video Editing",
     "E-Commerce Fashion & Retail Store",
@@ -114,6 +115,11 @@ export default function About() {
 
   return (
     <div className="pt-20 bg-[#DCEEFF] text-[#051836] min-h-screen">
+      <Seo
+        title="About Arxolon Technologies | Digital Agency in Lahore, Pakistan"
+        description="Meet Arxolon Technologies, a creative digital agency in Lahore, Pakistan helping businesses grow with websites, social media marketing, design, video and e-commerce."
+        path="/about"
+      />
       {/* 1. TOP HERO & STATS SECTION (Centered) */}
       <section className="py-20 bg-gradient-to-b from-white via-[#F0F7FF] to-[#DCEEFF] text-[#051836] border-b border-blue-200/80">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">

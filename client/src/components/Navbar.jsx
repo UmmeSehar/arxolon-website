@@ -33,8 +33,8 @@ export default function Navbar() {
     { name: "Website Development", id: "website-development", icon: Globe },
     { name: "Social Media Marketing", id: "social-media-marketing", icon: Megaphone },
     { name: "Mobile App Development", id: "mobile-app-development", icon: Smartphone },
-    { name: "Graphic Designing", id: "graphic-designing", icon: Palette },
-    { name: "Website Designing", id: "website-designing", icon: Layout },
+    { name: "Graphic Design", id: "graphic-design", icon: Palette },
+    { name: "Web Design", id: "web-design", icon: Layout },
     { name: "Social Media Account Management", id: "social-media-management", icon: Share2 },
     { name: "Video Editing", id: "video-editing", icon: Video },
     { name: "E-Commerce Fashion & Retail Store", id: "ecommerce-fashion-retail", icon: ShoppingBag },
@@ -45,6 +45,7 @@ export default function Navbar() {
     { name: "Home", path: "/" },
     { name: "Services", path: "/services", hasDropdown: true },
     { name: "About Us", path: "/about" },
+    { name: "Blog", path: "/blog" },
     { name: "Contact", path: "/contact" },
   ];
 
@@ -100,7 +101,7 @@ export default function Navbar() {
                         return (
                           <Link
                             key={srv.id}
-                            to={`/services#${srv.id}`}
+                            to={`/services/${srv.id}`}
                             onClick={() => setServicesDropdown(false)}
                             className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-[#EBF4FF] transition group"
                           >
@@ -197,7 +198,7 @@ export default function Navbar() {
                     {serviceMenuItems.map((srv) => (
                       <Link
                         key={srv.id}
-                        to={`/services#${srv.id}`}
+                        to={`/services/${srv.id}`}
                         onClick={() => {
                           setOpen(false);
                           setMobileServicesOpen(false);

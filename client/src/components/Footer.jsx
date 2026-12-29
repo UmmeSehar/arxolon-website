@@ -28,18 +28,19 @@ export default function Footer() {
     { label: "Our Services", to: "/services" },
     { label: "About Us", to: "/about" },
     { label: "Contact Hub", to: "/contact" },
+    { label: "Blog", to: "/blog" },
   ];
 
   const nineServices = [
-    "Website Development",
-    "Social Media Marketing",
-    "Mobile App Development",
-    "Graphic Designing",
-    "Website Designing",
-    "Social Media Account Management",
-    "Video Editing",
-    "E-Commerce Fashion & Retail Store",
-    "Logos & Brand Identity",
+    { name: "Website Development", slug: "website-development" },
+    { name: "Social Media Marketing", slug: "social-media-marketing" },
+    { name: "Mobile App Development", slug: "mobile-app-development" },
+    { name: "Graphic Design", slug: "graphic-design" },
+    { name: "Web Design", slug: "web-design" },
+    { name: "Social Media Account Management", slug: "social-media-management" },
+    { name: "Video Editing", slug: "video-editing" },
+    { name: "E-Commerce Fashion & Retail Store", slug: "ecommerce-fashion-retail" },
+    { name: "Logos & Brand Identity", slug: "logos-brand-identity" },
   ];
 
   const socialLinks = [
@@ -99,7 +100,7 @@ export default function Footer() {
               />
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed mb-4 max-w-xs mx-auto text-center">
-              Arxolon Technologies provides clear, dependable digital solutions across web, mobile, design, video, e-commerce, and social media.
+              Arxolon Technologies is a digital agency in Lahore, Pakistan providing clear, dependable solutions across web, mobile, design, video, e-commerce, and social media.
             </p>
             <div className="flex items-center justify-center gap-3 pt-1">
               {socialLinks.map((soc) => (
@@ -159,9 +160,9 @@ export default function Footer() {
             </h3>
             <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300 text-center">
               {nineServices.map((srv) => (
-                <li key={srv}>
-                  <Link to="/services" className="hover:text-sky-300 transition">
-                    {srv}
+                <li key={srv.slug}>
+                  <Link to={`/services/${srv.slug}`} className="hover:text-sky-300 transition">
+                    {srv.name}
                   </Link>
                 </li>
               ))}

@@ -1,0 +1,152 @@
+import React from "react";
+import { Link, useParams, Navigate } from "react-router-dom";
+import { CheckSquare, MessageCircle, ArrowRight } from "lucide-react";
+import Seo from "../components/Seo";
+import { services, serviceBySlug } from "../data/services";
+
+const SITE = "https://www.arxolontechnologies.com";
+
+export default function ServiceDetail() {
+  const { slug } = useParams();
+  const service = serviceBySlug(slug);
+  if (!service) return <Navigate to="/services" replace />;
+
+  const others = services.filter((s) => s.slug !== slug).slice(0, 3);
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.name,
+        description: service.metaDescription,
+        provider: {
+          "@type": "LocalBusiness",
+          name: "Arxolon Technologies",
+          url: SITE,
+          telephone: "+92-324-1282633",
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lahore",
+            addressCountry: "PK",
+          },
+        },
+        areaServed: "Pakistan",
+        url: `${SITE}/services/${service.slug}`,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: service.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+
+  return (
+    <div className="pt-20 bg-[#F8FAFC] text-[#051836] min-h-screen">
+      <Seo
+        title={service.metaTitle}
+        description={service.metaDescription}
+        path={`/services/${service.slug}`}
+        image={service.img}
+        schema={schema}
+      />
+      <section className="py-16 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white text-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sky-300 text-xs sm:text-sm font-extrabold uppercase tracking-widest mb-3">
+            Arxolon Technologies · Lahore, Pakistan
+          </p>
+          <h1 className="text-3xl sm:text-5xl font-extrabold">
+            {service.name} in Lahore, Pakistan
+          </h1>
+          <p className="mt-4 text-blue-100 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+            {service.intro}
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-4">
+            <a
+              href={`https://wa.me/923241282633?text=${encodeURIComponent(
+                `Hello Arxolon Technologies! I am interested in your ${service.name} service.`
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm shadow-md transition"
+            >
+              <MessageCircle className="w-4 h-4" /> Discuss on WhatsApp
+            </a>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-sky-200/50 text-white hover:bg-white/10 font-bold text-sm transition"
+            >
+              Get a Quote <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="rounded-3xl overflow-hidden border border-blue-100 shadow-lg mb-10">
+          <img src={service.img} alt={service.imgAlt} className="w-full h-72 sm:h-96 object-cover" />
+        </div>
+
+        {service.body.map((para, i) => (
+          <p key={i} className="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+            {para}
+          </p>
+        ))}
+
+        <h2 className="text-2xl sm:text-3xl font-extrabold mt-10 mb-5">
+          What is included in our {service.name} service
+        </h2>
+        <div className="grid sm:grid-cols-2 gap-3.5 mb-12">
+          {service.deliverables.map((pt) => (
+            <div
+              key={pt}
+              className="flex items-center gap-2.5 text-xs sm:text-sm font-bold bg-white px-4 py-3 rounded-xl border border-blue-100"
+            >
+              <CheckSquare className="w-4 h-4 text-[#0B5ED7] shrink-0" />
+              <span>{pt}</span>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="text-2xl sm:text-3xl font-extrabold mt-10 mb-5">
+          How we work
+        </h2>
+        <ol className="space-y-3 mb-12 text-sm sm:text-base text-slate-700 leading-relaxed list-none">
+          <li><strong>1. Free consultation:</strong> Message us on WhatsApp and tell us about your business and goals.</li>
+          <li><strong>2. Clear quote:</strong> We explain exactly what is included, the timeline and the price — before any work starts.</li>
+          <li><strong>3. Work in milestones:</strong> You see progress at every step and give feedback along the way.</li>
+          <li><strong>4. Delivery & support:</strong> Final delivery with guidance, plus ongoing support after launch.</li>
+        </ol>
+
+        <h2 className="text-2xl sm:text-3xl font-extrabold mt-10 mb-5">
+          {service.name} — common questions
+        </h2>
+        <div className="space-y-4 mb-14">
+          {service.faqs.map((f) => (
+            <div key={f.q} className="bg-white rounded-2xl border border-blue-100 p-5 sm:p-6">
+              <h3 className="font-extrabold text-base sm:text-lg mb-2">{f.q}</h3>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">Explore more services</h2>
+        <div className="grid sm:grid-cols-3 gap-4">
+          {others.map((s) => (
+            <Link
+              key={s.slug}
+              to={`/services/${s.slug}`}
+              className="bg-white rounded-2xl border border-blue-100 p-5 font-extrabold text-sm hover:border-[#0B5ED7] hover:text-[#0B5ED7] transition"
+            >
+              {s.name} in Lahore
+              <span className="block mt-2 text-xs font-bold text-slate-500">View service →</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -8,6 +8,7 @@ import {
   Clock,
   MessageCircle,
 } from "lucide-react";
+import Seo from "../components/Seo";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -72,6 +73,11 @@ export default function Contact() {
 
   return (
     <div className="pt-20 bg-[#DCEEFF] text-[#051836] min-h-screen">
+      <Seo
+        title="Contact Arxolon Technologies | Digital Agency in Lahore, Pakistan"
+        description="Contact Arxolon Technologies in Model Town, Lahore for website development, social media marketing, design and video services. Call or WhatsApp +92 324 1282633."
+        path="/contact"
+      />
       {/* Header Banner (Centered) */}
       <section className="py-14 sm:py-16 bg-gradient-to-r from-[#051836] via-[#082A5E] to-[#0B428A] text-white text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -210,8 +216,8 @@ export default function Contact() {
                     <option>Website Development</option>
                     <option>Social Media Marketing</option>
                     <option>Mobile App Development</option>
-                    <option>Graphic Designing</option>
-                    <option>Website Designing</option>
+                    <option>Graphic Design</option>
+                    <option>Web Design</option>
                     <option>Social Media Account Management</option>
                     <option>Video Editing</option>
                     <option>E-Commerce Fashion & Retail Store</option>

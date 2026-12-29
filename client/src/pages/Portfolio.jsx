@@ -35,14 +35,14 @@ export default function Portfolio() {
       img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80",
     },
     {
-      service: "Graphic Designing",
+      service: "Graphic Design",
       title: "Promotional & Social Graphics",
       desc: "Cohesive promotional graphics, social cards, and marketing visuals.",
       points: ["Consistent color & typography", "Ready for digital & print use"],
       img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=80",
     },
     {
-      service: "Website Designing",
+      service: "Web Design",
       title: "Modern UI & Page Layouts",
       desc: "Clear visual layouts, typography, and section structure for websites.",
       points: ["Clean visual hierarchy", "Easy-to-read sections"],

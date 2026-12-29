@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Plus, Minus, Sparkles, CheckCircle2, Star } from "lucide-react";
+import Seo from "../components/Seo";
 
 const FALLBACK_MEDIA =
   "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=80";
@@ -63,8 +64,8 @@ export default function Home() {
     { title: "Website Development", img: "/separate_image_1.png" },
     { title: "Social Media Marketing", img: "/separate_image_2.png" },
     { title: "Mobile App Development", img: "/separate_image_3.png" },
-    { title: "Graphic Designing", img: "/separate_image_4.png" },
-    { title: "Website Designing", img: "/separate_image_5.png" },
+    { title: "Graphic Design", img: "/separate_image_4.png" },
+    { title: "Web Design", img: "/separate_image_5.png" },
     { title: "Social Media Management", img: "/separate_image_6.png" },
     { title: "Video Editing", img: "/separate_image_7.png" },
     { title: "E-Commerce Fashion & Retail Store", img: "/separate_image_8.png" },
@@ -101,12 +102,12 @@ export default function Home() {
       img: "/mobile-app.jpg",
     },
     {
-      title: "Graphic Designing",
+      title: "Graphic Design",
       desc: "Clear, modern social posts, banners, flyers, and visual creatives tailored to your brand.",
       img: "/graphic-design.jpg",
     },
     {
-      title: "Website Designing",
+      title: "Web Design",
       desc: "Structured, attractive page layouts and clear visual hierarchy that visitors easily understand.",
       img: "/web-design.jpg",
     },
@@ -237,6 +238,20 @@ export default function Home() {
 
   return (
     <div className="overflow-x-hidden">
+      <Seo
+        title="Arxolon Technologies | Web Design & Digital Marketing Agency in Lahore, Pakistan"
+        description="Arxolon Technologies is a digital agency in Lahore, Pakistan offering website development, web design, social media marketing, mobile apps, graphic design, video editing and e-commerce stores."
+        path="/"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
       {/* 1. HERO SECTION (Centered Main Heading & Content) */}
       <section className="bg-gradient-to-br from-[#051836] via-[#09295B] to-[#0E3A7A] text-white pt-28 pb-24 lg:pt-36 lg:pb-28">
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10 text-center flex flex-col items-center">
@@ -251,11 +266,11 @@ export default function Home() {
               <Sparkles className="w-4 h-4 text-sky-300" /> Arxolon Technologies
             </div>
             <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold leading-tight max-w-4xl mx-auto">
-              Creative Digital & Tech Agency That{" "}
+              Web Design & Digital Marketing Agency in Lahore That{" "}
               <span className="text-sky-300">Grows Your Business.</span>
             </h1>
             <p className="mt-5 text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl mx-auto">
-              We build modern websites and mobile apps, design standout logos, edit engaging videos, and manage your social media—all in simple, stress-free steps.
+              Arxolon Technologies builds modern websites and mobile apps, designs standout logos, edits engaging videos, and manages social media for businesses in Lahore and across Pakistan — all in simple, stress-free steps.
             </p>
             <div
               className={`mt-8 flex flex-wrap justify-center gap-4 transition-all duration-700 ease-out delay-500 ${
@@ -288,8 +303,8 @@ export default function Home() {
           >
             <div className="rounded-3xl overflow-visible border border-sky-300/25 shadow-2xl bg-[#07214A] p-2">
               <img
-                src="https://img.magnific.com/free-photo/business-woman-talking-with-two-businessmen_1262-806.jpg?semt=ais_hybrid&w=740&q=80"
-                alt="Digital Workspace"
+                src="/hero-team.jpg"
+                alt="Arxolon Technologies digital agency team in Lahore, Pakistan"
                 onError={handleImgError}
                 onClick={() => setHeroZoomed(!heroZoomed)}
                 className={`w-full h-72 sm:h-96 object-cover rounded-2xl hero-motion-img ${

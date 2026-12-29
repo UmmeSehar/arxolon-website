@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Bot, X, Send, MessageCircle } from "lucide-react";
+import { Bot, X, Send, MessageCircle, Phone, PhoneOff } from "lucide-react";
 
 // Arxolon Technologies — free smart FAQ chatbot (no paid API, all in code)
 // Select Language: English (default), Roman Urdu, Spanish, Arabic, Turkish, French, German.
@@ -18,6 +18,90 @@ const LANGS = [
   { id: "fr", label: "Français" },
   { id: "de", label: "Deutsch" },
 ];
+
+// Voice call mode: free browser speech recognition + speech synthesis (no paid API).
+const VOICE_LOCALE = {
+  en: "en-US",
+  ur: "ur-PK",
+  es: "es-ES",
+  ar: "ar-SA",
+  tr: "tr-TR",
+  fr: "fr-FR",
+  de: "de-DE",
+};
+
+const CALL_STR = {
+  en: {
+    call: "Voice call",
+    endCall: "End Call",
+    listening: "Listening… speak now",
+    speaking: "Speaking…",
+    unsupported:
+      "Voice call is not supported in this browser. Please use Chrome, or type your question below.",
+    denied:
+      "Microphone access was blocked. Please allow the microphone, or type your question below.",
+  },
+  ur: {
+    call: "Voice call",
+    endCall: "Call Khatam Karein",
+    listening: "Sun raha hoon… boliye",
+    speaking: "Bol raha hoon…",
+    unsupported:
+      "Is browser mein voice call support nahi hai. Chrome use karein, ya neeche apna sawal type karein.",
+    denied:
+      "Microphone ki permission block ho gayi hai. Microphone allow karein, ya neeche sawal type karein.",
+  },
+  es: {
+    call: "Llamada de voz",
+    endCall: "Finalizar llamada",
+    listening: "Escuchando… habla ahora",
+    speaking: "Hablando…",
+    unsupported:
+      "La llamada de voz no es compatible con este navegador. Usa Chrome o escribe tu pregunta abajo.",
+    denied:
+      "El acceso al micrófono fue bloqueado. Permite el micrófono o escribe tu pregunta abajo.",
+  },
+  ar: {
+    call: "مكالمة صوتية",
+    endCall: "إنهاء المكالمة",
+    listening: "أستمع… تحدث الآن",
+    speaking: "أتحدث…",
+    unsupported:
+      "المكالمة الصوتية غير مدعومة في هذا المتصفح. استخدم Chrome أو اكتب سؤالك بالأسفل.",
+    denied:
+      "تم حظر الوصول إلى الميكروفون. اسمح بالميكروفون أو اكتب سؤالك بالأسفل.",
+  },
+  tr: {
+    call: "Sesli arama",
+    endCall: "Aramayı Bitir",
+    listening: "Dinliyorum… şimdi konuşun",
+    speaking: "Konuşuyorum…",
+    unsupported:
+      "Sesli arama bu tarayıcıda desteklenmiyor. Lütfen Chrome kullanın veya sorunuzu aşağıya yazın.",
+    denied:
+      "Mikrofon erişimi engellendi. Lütfen mikrofona izin verin veya sorunuzu aşağıya yazın.",
+  },
+  fr: {
+    call: "Appel vocal",
+    endCall: "Terminer l'appel",
+    listening: "À l'écoute… parlez maintenant",
+    speaking: "Je parle…",
+    unsupported:
+      "L'appel vocal n'est pas pris en charge dans ce navigateur. Utilisez Chrome ou écrivez votre question ci-dessous.",
+    denied:
+      "L'accès au microphone a été bloqué. Autorisez le microphone ou écrivez votre question ci-dessous.",
+  },
+  de: {
+    call: "Sprachanruf",
+    endCall: "Anruf beenden",
+    listening: "Ich höre zu… sprechen Sie jetzt",
+    speaking: "Ich spreche…",
+    unsupported:
+      "Sprachanrufe werden in diesem Browser nicht unterstützt. Bitte verwenden Sie Chrome oder schreiben Sie Ihre Frage unten.",
+    denied:
+      "Der Mikrofonzugriff wurde blockiert. Bitte erlauben Sie das Mikrofon oder schreiben Sie Ihre Frage unten.",
+  },
+};
 
 function waLink(topic) {
   return `${WA}?text=${encodeURIComponent(`Hello Arxolon Technologies! ${topic}`)}`;
@@ -473,8 +557,18 @@ export default function Chatbot() {
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [messages, setMessages] = useState([{ from: "bot", text: STR.en.welcome }]);
+  const [callActive, setCallActive] = useState(false);
+  const [callStatus, setCallStatus] = useState("listening"); // listening | speaking | unsupported
   const scrollRef = useRef(null);
+  const recognitionRef = useRef(null);
+  const callActiveRef = useRef(false);
+  const langRef = useRef(lang);
   const s = STR[lang];
+  const cs = CALL_STR[lang];
+
+  useEffect(() => {
+    langRef.current = lang;
+  }, [lang]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -482,8 +576,139 @@ export default function Chatbot() {
     }
   }, [messages, typing, open]);
 
+// ---- Voice call mode (free browser speech APIs, no paid service) ----
+  const speak = (text, onDone) => {
+    if (!("speechSynthesis" in window)) {
+      onDone && onDone();
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = VOICE_LOCALE[langRef.current] || "en-US";
+    const voice = window.speechSynthesis
+      .getVoices()
+      .find((v) => v.lang && v.lang.toLowerCase().startsWith(utter.lang.slice(0, 2)));
+    if (voice) utter.voice = voice;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      onDone && onDone();
+    };
+    utter.onend = finish;
+    utter.onerror = finish;
+    window.speechSynthesis.speak(utter);
+  };
+
+  const startListening = () => {
+    if (!callActiveRef.current) return;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    const recognition = new SR();
+    recognitionRef.current = recognition;
+    recognition.lang = VOICE_LOCALE[langRef.current] || "en-US";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    let gotResult = false;
+    let fatalError = false;
+
+    recognition.onresult = (event) => {
+      gotResult = true;
+      const transcript = event.results[0][0].transcript.trim();
+      if (!transcript) {
+        startListening();
+        return;
+      }
+      setMessages((m) => [...m, { from: "user", text: transcript }]);
+      const reply = answer(transcript, langRef.current);
+      setMessages((m) => [...m, { from: "bot", ...reply }]);
+      setCallStatus("speaking");
+      speak(reply.text, () => {
+        if (callActiveRef.current) {
+          setCallStatus("listening");
+          startListening();
+        }
+      });
+    };
+
+    recognition.onerror = (event) => {
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        fatalError = true;
+        callActiveRef.current = false;
+        setCallActive(false);
+        setMessages((m) => [
+          ...m,
+          { from: "bot", text: CALL_STR[langRef.current].denied },
+        ]);
+      }
+      // "no-speech" / "aborted" / network: onend restarts listening.
+    };
+
+    recognition.onend = () => {
+      if (!callActiveRef.current || gotResult || fatalError) return;
+      // Nothing heard yet — keep the call loop going.
+      setTimeout(() => {
+        if (callActiveRef.current) startListening();
+      }, 400);
+    };
+
+    setCallStatus("listening");
+    try {
+      recognition.start();
+    } catch (e) {
+      // Already started; ignore.
+    }
+  };
+
+  const endCall = () => {
+    callActiveRef.current = false;
+    setCallActive(false);
+    if (recognitionRef.current) {
+      try {
+        recognitionRef.current.stop();
+      } catch (e) {}
+      recognitionRef.current = null;
+    }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  };
+
+  const startCall = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      setCallStatus("unsupported");
+      setCallActive(true);
+      setMessages((m) => [...m, { from: "bot", text: cs.unsupported }]);
+      return;
+    }
+    callActiveRef.current = true;
+    setCallActive(true);
+    setCallStatus("speaking");
+    speak(s.welcome, () => {
+      if (callActiveRef.current) startListening();
+    });
+  };
+
+  // Stop the call when the chat closes or the component unmounts.
+  useEffect(() => {
+    if (!open && callActiveRef.current) endCall();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
+    return () => {
+      callActiveRef.current = false;
+      if (recognitionRef.current) {
+        try {
+          recognitionRef.current.stop();
+        } catch (e) {}
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    };
+  }, []);
+
   const changeLang = (id) => {
     if (id === lang) return;
+    if (callActiveRef.current) endCall();
     setLang(id);
     // Reset conversation in the newly selected language.
     setMessages([{ from: "bot", text: STR[id].welcome }]);
@@ -613,6 +838,36 @@ export default function Chatbot() {
             ))}
           </div>
 
+          {callActive && (
+            <div className="px-3 py-2.5 bg-[#051836] text-white flex items-center justify-between gap-2">
+              <span className="flex items-center gap-2 text-[12px] font-bold">
+                <span
+                  className={
+                    "w-2.5 h-2.5 rounded-full " +
+                    (callStatus === "listening"
+                      ? "bg-emerald-400 animate-pulse"
+                      : callStatus === "speaking"
+                        ? "bg-sky-400 animate-pulse"
+                        : "bg-amber-400")
+                  }
+                />
+                {callStatus === "listening"
+                  ? cs.listening
+                  : callStatus === "speaking"
+                    ? cs.speaking
+                    : cs.unsupported}
+              </span>
+              <button
+                type="button"
+                onClick={endCall}
+                aria-label={cs.endCall}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-[11px] font-extrabold transition shrink-0"
+              >
+                <PhoneOff className="w-3.5 h-3.5" /> {cs.endCall}
+              </button>
+            </div>
+          )}
+
           <form
             className="p-3 flex items-center gap-2 bg-white"
             onSubmit={(e) => {
@@ -620,6 +875,17 @@ export default function Chatbot() {
               send();
             }}
           >
+            {!callActive && (
+              <button
+                type="button"
+                onClick={startCall}
+                aria-label={cs.call}
+                title={cs.call}
+                className="w-10 h-10 shrink-0 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition"
+              >
+                <Phone className="w-4 h-4" />
+              </button>
+            )}
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}

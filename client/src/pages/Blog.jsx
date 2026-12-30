@@ -23,7 +23,7 @@ export default function Blog() {
         {posts.map((post) => (
           <article key={post.slug} className="bg-white rounded-3xl border border-blue-100 shadow-md overflow-hidden flex flex-col">
             <Link to={`/blog/${post.slug}`}>
-              <img src={post.img} alt={post.imgAlt} className="w-full h-48 object-cover" loading="lazy" />
+              <img src={post.img} alt={post.imgAlt} width="640" height="352" decoding="async" className="w-full h-48 object-cover" loading="lazy" />
             </Link>
             <div className="p-6 flex flex-col flex-grow">
               <p className="text-xs font-bold text-slate-500 mb-2">

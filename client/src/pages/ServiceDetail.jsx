@@ -103,7 +103,7 @@ export default function ServiceDetail() {
           <span>{service.name}</span>
         </nav>
         <div className="rounded-3xl overflow-hidden border border-blue-100 shadow-lg mb-10">
-          <img src={service.img} alt={service.imgAlt} className="w-full h-72 sm:h-96 object-cover" loading="lazy" />
+          <img src={service.img} alt={service.imgAlt} width="1280" height="720" decoding="async" className="w-full h-72 sm:h-96 object-cover" loading="lazy" />
         </div>
 
         {service.body.map((para, i) => (
@@ -176,7 +176,7 @@ export default function ServiceDetail() {
               className="bg-white rounded-2xl border border-blue-100 overflow-hidden hover:border-[#0B5ED7] transition"
             >
               <Link to={`/blog/${post.slug}`} className="block">
-                <img src={post.img} alt={post.imgAlt} className="w-full h-44 object-cover" loading="lazy" />
+                <img src={post.img} alt={post.imgAlt} width="640" height="352" decoding="async" className="w-full h-44 object-cover" loading="lazy" />
               </Link>
               <div className="p-5">
                 <p className="text-xs font-bold text-slate-500 mb-2">

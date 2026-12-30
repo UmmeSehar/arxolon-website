@@ -551,6 +551,95 @@ export const posts = [
       },
     ],
   },
+  {
+    slug: "google-business-profile-pakistan-guide",
+    title: "Google Business Profile in Pakistan: How Local Customers Find You on Google Maps",
+    metaTitle: "Google Business Profile in Pakistan — Local SEO Guide | Arxolon Technologies",
+    metaDescription:
+      "Google Business Profile in Pakistan: set up your Maps listing correctly, add services and photos, collect genuine reviews and turn local searches into calls and WhatsApp messages.",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    img: "/web-design.jpg",
+    imgAlt: "Google Business Profile and Google Maps listing for a local business in Lahore, Pakistan",
+    excerpt:
+      "When someone nearby searches for your service, your Google Maps listing is often the first thing they see. Here is how businesses in Pakistan can set it up properly and keep it working.",
+    relatedService: "website-development",
+    sections: [
+      {
+        h: "Why your Maps listing matters as much as your website",
+        p: [
+          "Many customers in Lahore and across Pakistan do not start with a website. They open Google, search for a service near them, and compare the businesses that appear on the map. They look at the name, category, photos, opening hours, reviews and how quickly they can call or message. If your business is missing, incomplete or hard to contact at that moment, the customer usually chooses a competitor who is easier to reach, even if your actual work is better.",
+          "A complete Google Business Profile works together with your website and social pages. The profile helps nearby customers discover you, while your website gives them the full picture: services, examples of work, answers to common questions and a clear way to contact you. Businesses that keep all three consistent — same name, phone number, address and services — look more trustworthy to customers and clearer to Google.",
+        ],
+      },
+      {
+        h: "Set up the basics correctly, once",
+        p: [
+          "Start with the exact business name customers know, the most accurate primary category, and a real address or service area. Add your correct phone and WhatsApp number, opening hours, website link and a short description that says what you do, where you work and who you help. Choose additional categories only when they genuinely match services you offer; stuffing unrelated categories can confuse customers and weaken trust.",
+          "Add clear, real photos: your logo, shop or office, team at work, products and finished projects. Businesses often upload one blurry logo and stop, but customers use photos to judge whether a business is active and professional. Update hours for holidays, add new services when you launch them, and check the listing every month so old information does not send customers to the wrong place or number.",
+        ],
+      },
+      {
+        h: "Reviews must be genuine — and answered",
+        p: [
+          "Reviews influence whether a customer calls you, so ask happy customers politely to share their honest experience on Google. Never buy reviews, write them yourself or offer rewards for positive ratings. Fake reviews can be removed, can damage your profile, and customers are getting better at spotting them. A smaller number of real, detailed reviews is worth far more than a perfect score nobody believes.",
+          "Reply to reviews in a calm, helpful way, including the critical ones. Thank the customer, address the issue without arguing, and invite them to contact you directly so you can resolve it. Future customers read these replies to see how you behave when something goes wrong. That response often matters as much as the star rating itself.",
+        ],
+      },
+      {
+        h: "Turn local searches into enquiries",
+        p: [
+          "Make contacting you effortless. Your website link should open a fast, mobile-friendly page that explains your services and shows a WhatsApp button clearly. If your profile promises a service but the website never mentions it, visitors hesitate. Keep service pages, blog guides and social posts aligned with what you list on Google, so every click confirms the customer is in the right place.",
+          "Arxolon Technologies builds websites and manages social media for businesses in Lahore and across Pakistan, with local search basics planned from the start. If customers cannot find you on Google Maps, or your listing and website tell different stories, message us on WhatsApp and we will help you put both in order.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "whatsapp-business-website-pakistan-guide",
+    title: "WhatsApp Business + Website in Pakistan: Turning Chats into Confirmed Orders",
+    metaTitle: "WhatsApp Business and Website in Pakistan — Guide | Arxolon Technologies",
+    metaDescription:
+      "How businesses in Pakistan can combine WhatsApp Business with a proper website: catalogue, quick replies, product pages and follow-up that turns enquiries into confirmed orders.",
+    date: "2026-12-30",
+    readTime: "5 min read",
+    img: "/social-marketing.jpg",
+    imgAlt: "WhatsApp Business chats and website working together for a small business in Pakistan",
+    excerpt:
+      "WhatsApp is where Pakistani customers ask, negotiate and confirm. A website is where they check you are real. Here is how to connect both so fewer enquiries are lost.",
+    relatedService: "social-media-marketing",
+    sections: [
+      {
+        h: "Customers chat on WhatsApp, but they verify on your website",
+        p: [
+          "For many businesses in Pakistan, the sale happens on WhatsApp. Customers ask about availability, delivery, sizes or booking, then confirm in chat. But before messaging an unknown number, careful buyers look for proof: a website, a Google listing, active social pages and consistent contact details. If they find nothing except a phone number, hesitation grows and many simply move to a seller who looks more established.",
+          "That is why WhatsApp and a website should be planned as one system. Your website explains services or products in detail, answers common questions and builds trust at any hour. WhatsApp then handles the personal conversation. Every service page, product page and blog guide should make the next step obvious with a clear WhatsApp button that opens a chat with a helpful pre-filled message.",
+        ],
+      },
+      {
+        h: "Set up WhatsApp Business like a proper shop counter",
+        p: [
+          "Use WhatsApp Business rather than a personal account where possible. Add your logo, business name, description, address or service area, opening hours, website and social links. Build a small catalogue of your main services or best-selling products with clear photos and descriptions, so customers can browse before asking. A tidy catalogue saves repeated questions and makes your business look organised from the first tap.",
+          "Prepare quick replies for the questions you receive every day: delivery areas, ordering steps, booking process, location and how to get a quotation. Quick replies should still sound human — personalise the greeting and answer the actual question. Also set a polite away message for closed hours that tells customers when you will reply, instead of leaving them wondering whether anyone saw their message.",
+        ],
+      },
+      {
+        h: "Reduce lost enquiries with simple follow-up",
+        p: [
+          "Most lost sales are not rejections; they are conversations that went quiet. Use labels in WhatsApp Business to organise chats — new enquiry, waiting for reply, order confirmed, delivered — so nobody is forgotten during a busy day. A short, polite follow-up the next day, referring to what the customer asked about, often restarts a conversation that would otherwise disappear under newer chats.",
+          "Keep records of confirmed orders outside the chat as well, even if it is a simple spreadsheet. Note the customer name, item or service, address, amount and delivery status. When a question or complaint arrives later, you can answer quickly and professionally instead of scrolling through hundreds of messages trying to reconstruct what was agreed.",
+        ],
+      },
+      {
+        h: "Connect your website, social pages and WhatsApp",
+        p: [
+          "Put the same WhatsApp number everywhere: website header and footer, contact page, Google Business Profile, Instagram bio and Facebook page. Link social posts to the relevant website page, and let that page carry the WhatsApp button. This way a customer who discovers you on Instagram, checks your website for details and then chats on WhatsApp experiences one consistent business, not three disconnected accounts.",
+          "Arxolon Technologies builds websites and runs social media marketing for businesses in Lahore and across Pakistan, with WhatsApp enquiry flow planned into every page. If your chats are busy but orders still slip away, message us on WhatsApp and tell us how customers reach you today — we will suggest a practical setup for your business.",
+        ],
+      },
+    ],
+  },
+
 ];
 
 export const postBySlug = (slug) => posts.find((p) => p.slug === slug);

@@ -6,8 +6,9 @@ const path = require('path');
 const app = express();
 const PORT = 5000;
 
-app.use(cors());
-app.use(express.json());
+app.disable('x-powered-by');
+app.use(cors({ origin: ['https://www.arxolontechnologies.com', 'https://arxolontechnologies.com'] }));
+app.use(express.json({ limit: '10kb' }));
 
 const LEADS_FILE = path.join(__dirname, 'leads.json');
 
@@ -49,6 +50,9 @@ app.post('/api/leads', (req, res) => {
 
 // GET: Fetch all leads for Admin Dashboard
 app.get('/api/leads', (req, res) => {
+  if (!process.env.ADMIN_TOKEN || req.headers['x-admin-token'] !== process.env.ADMIN_TOKEN) {
+    return res.status(401).json({ success: false, message: 'Unauthorized.' });
+  }
   const leads = JSON.parse(fs.readFileSync(LEADS_FILE));
   res.json({ success: true, leads });
 });

@@ -640,6 +640,139 @@ export const posts = [
     ],
   },
 
+  {
+    slug: "website-for-laptop-computer-shop-guide",
+    title: "Website for a Laptop & Computer Shop: What Buyers Check Before They Visit",
+    metaTitle: "Website for Laptop & Computer Shops — Guide | Arxolon Technologies",
+    metaDescription:
+      "A practical guide for laptop and computer shops: live stock with clear prices, model pages buyers can share on WhatsApp, repair and upgrade services, and local Google visibility that brings walk-in customers.",
+    date: "2026-12-31",
+    readTime: "6 min read",
+    img: "/web-dev.jpg",
+    imgAlt: "Laptop shop website showing models, prices and WhatsApp enquiry for buyers",
+    excerpt:
+      "Laptop buyers compare models and prices on their phones before visiting any shop. Here is how a computer shop website turns those comparisons into calls, WhatsApp chats and walk-in sales.",
+    relatedService: "website-development",
+    sections: [
+      {
+        h: "Buyers shortlist on the phone, then visit one shop",
+        p: [
+          "A customer buying a laptop rarely walks into the first shop they see. They search for models, compare processor, RAM, storage and price, ask friends, and only then visit the shop that looked clear and trustworthy online. If your shop has no website, you are invisible during that shortlisting stage, and the customer arrives at a competitor already half-decided. Social media posts help, but old posts bury current stock, and buyers cannot search or filter them by budget or brand.",
+          "A proper shop website solves this with a simple catalogue: each laptop with photos, key specifications, condition, warranty information and a clear price. Buyers can open one model page, share it on WhatsApp with family or office colleagues, and message you about that exact machine. That single shareable page does more selling than a week of random posts, because it reaches the customer at the exact moment of decision.",
+        ],
+      },
+      {
+        h: "What a computer shop website must show",
+        p: [
+          "Start with the catalogue and keep it honest. Show real photos of the actual machines where possible, state clearly whether a laptop is new, used or refurbished, and mention battery health, charger inclusion and testing or warranty terms in plain words. Buyers fear hidden faults more than they fear a slightly higher price, so transparency about condition builds the confidence that closes sales. Mark sold items as sold instead of deleting them, so visitors see your shop is active and stock moves.",
+          "Add the services around the sale: repairs, RAM and SSD upgrades, screen and keyboard replacement, data recovery guidance, and rental options if you offer them. Many customers first come for a repair or upgrade and later buy their next machine from the same trusted shop. A budget filter or simple price-range sections also help students and office buyers who know their limit before they know the model they want.",
+        ],
+      },
+      {
+        h: "Make WhatsApp the checkout counter",
+        p: [
+          "Most laptop enquiries in Pakistan and India still finish on WhatsApp, so every model page should carry a WhatsApp button that opens a chat naming that laptop. The customer does not have to type the model name, and you immediately know which machine they mean. Add your shop address with a Google Maps link, opening hours and a call button for buyers who prefer talking before travelling across the city.",
+          "Keep the catalogue updated from your phone or a simple admin panel. Stale stock is the fastest way to lose trust: a buyer who travels for a laptop that sold last week will not return. Even updating prices and availability twice a week keeps the website believable, and each update gives Google fresh content that supports your local rankings.",
+        ],
+      },
+      {
+        h: "Get found by nearby buyers on Google",
+        p: [
+          "Pair the website with a complete Google Business Profile: correct category, photos of the shop and stock, opening hours and genuine customer reviews. When someone nearby searches for a laptop shop, your map listing and website should tell the same story with the same phone number. Pages for popular searches, such as student laptops, business laptops or gaming laptops in your city, help Google match you with buyers who describe their need rather than a model number.",
+          "Arxolon Technologies builds fast, mobile-first websites for shops and service businesses, with catalogues that are easy to update and WhatsApp enquiry built into every product page. If your customers are comparing laptops online but never finding your shop, message us on WhatsApp and tell us what you sell — we will suggest a practical website structure for your store.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "restaurant-cafe-website-pakistan-guide",
+    title: "Restaurant & Cafe Website in Pakistan: Menus, Bookings and Orders Without the Phone Chaos",
+    metaTitle: "Restaurant & Cafe Website in Pakistan — Guide | Arxolon Technologies",
+    metaDescription:
+      "How restaurants and cafes in Pakistan can use a website with a clear menu, WhatsApp ordering, table bookings, location and photos to turn hungry searchers into confirmed customers.",
+    date: "2026-12-31",
+    readTime: "5 min read",
+    img: "/graphic-design.jpg",
+    imgAlt: "Restaurant and cafe website with menu, photos and WhatsApp ordering in Pakistan",
+    excerpt:
+      "Hungry customers decide in minutes. A clear menu, real food photos and one-tap WhatsApp ordering turn Google and Instagram visitors into bookings and orders.",
+    relatedService: "web-design",
+    sections: [
+      {
+        h: "The menu is your most visited page",
+        p: [
+          "When someone searches for a restaurant or cafe, the first questions are always the same: what is on the menu, what does it cost, where is it, and is it open now. If those answers hide inside blurry photos on social media, customers give up and choose the place that answered clearly. A website menu page that loads fast on mobile, with categories, dish names, short descriptions and current prices, removes that friction at the exact moment of hunger.",
+          "Keep the menu honest and current. Remove dishes you no longer serve, mark seasonal specials, and note portion sizes or spice levels where it helps families decide. A menu that matches what the waiter says builds trust, while outdated prices create arguments at billing time and bad reviews afterwards. Updating one web page is far easier than reprinting cards or reposting photos every week.",
+        ],
+      },
+      {
+        h: "Photos that make people hungry, honestly",
+        p: [
+          "Food is visual, so real photos of your actual dishes, seating and ambience sell better than stock images customers will never see on their plate. Photograph signature dishes in natural light, show family seating and parking if you have it, and refresh photos when the interior or menu changes. Consistent, appetising photography also lifts your Google Maps listing and Instagram profile, because the same images can work everywhere.",
+          "Short videos of dishes being prepared, tea being poured or the evening rush give visitors a feeling of the place before they arrive. A website can host these clips alongside the menu so a customer who found you on Google gets the full picture in one place, instead of hunting across three apps. That confidence is often the difference between saving your page for later and booking today.",
+        ],
+      },
+      {
+        h: "Bookings and orders through WhatsApp",
+        p: [
+          "Most restaurants in Pakistan do not need a complicated ordering system to start. A WhatsApp button on the menu page, opening a chat where customers can send their order or booking details, handles the majority of enquiries with tools your staff already know. Add simple guidance in the chat: name, number of guests, time, or delivery address and items, so orders arrive complete instead of needing ten follow-up questions during the dinner rush.",
+          "Show delivery areas, minimum order expectations and opening hours clearly on the website, and keep a polite away message ready for closed hours. Customers forgive a closed kitchen; they do not forgive silence. When the website, Google listing and social pages all show the same hours and number, fewer calls are wasted and more enquiries convert into confirmed tables and orders.",
+        ],
+      },
+      {
+        h: "Local search brings the nearest customers",
+        p: [
+          "Restaurants live on nearby demand, so local visibility matters more than national reach. A complete Google Business Profile with correct category, menu link, photos and genuine reviews puts you in front of people searching for food near them right now. Your website supports that listing with the full menu, location page and answers about family seating, events or catering, which helps Google understand exactly what you offer.",
+          "Arxolon Technologies designs restaurant and cafe websites with fast menus, real photography and WhatsApp ordering, and manages social media so your posts and website promote the same dishes. If customers keep asking for your menu in chats instead of finding it online, message us on WhatsApp and we will plan a simple website for your restaurant.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "local-seo-lahore-small-business-guide",
+    title: "Local SEO in Lahore: How Small Businesses Get Found by Nearby Customers",
+    metaTitle: "Local SEO in Lahore for Small Businesses — Guide | Arxolon Technologies",
+    metaDescription:
+      "Local SEO in Lahore explained for small businesses: Google Business Profile, location pages, genuine reviews, consistent contact details and a fast website that turns nearby searches into calls and WhatsApp enquiries.",
+    date: "2026-12-31",
+    readTime: "6 min read",
+    img: "/brand-logo.jpg",
+    imgAlt: "Local SEO in Lahore helping small businesses appear in nearby Google searches",
+    excerpt:
+      "Most small business customers search nearby first. Here is the practical local SEO checklist Lahore businesses can follow to appear on Google Maps and in local results.",
+    relatedService: "social-media-marketing",
+    sections: [
+      {
+        h: "Nearby searches are buying searches",
+        p: [
+          "When a customer in Lahore searches for a service with a location in mind, they usually intend to call, message or visit the same day. Google understands this and shows map listings and local businesses before national websites. For a small business, appearing in those local results is often worth more than ranking for a broad keyword across the whole country, because the visitor is close, ready and comparing only a handful of nearby options.",
+          "Local SEO is the work of making your business the obvious choice in that moment. It combines your Google Business Profile, your website, reviews and consistent information across the internet. None of it requires paid ads, but all of it requires accuracy and regular attention. Businesses that treat their listing as a one-time setup slowly fall behind competitors who update photos, services and hours every month.",
+        ],
+      },
+      {
+        h: "Your Google Business Profile is the front door",
+        p: [
+          "Claim and complete your profile with the exact business name, the most accurate category, real address or service area, correct phone and WhatsApp number, opening hours and a link to your website. Add services with short descriptions, upload clear photos of your premises, team and work, and answer the questions customers ask in the profile where the feature is available. Every completed field helps Google match you to the right searches and helps customers choose you with confidence.",
+          "Keep the profile alive. Post updates about new services or seasonal offers, refresh photos, and correct holiday hours before customers arrive at a closed door. Check the listing monthly for suggested edits or wrong information, because anyone can suggest changes to a public listing. A profile that looks active signals a business that is open, responsive and safe to contact.",
+        ],
+      },
+      {
+        h: "Reviews and consistency build local trust",
+        p: [
+          "Genuine reviews are the strongest trust signal a local business can earn. Ask satisfied customers politely, make it easy with a direct review link, and reply to every review calmly and helpfully. Never buy reviews or write them yourself; fake praise risks removal and damages the reputation you are trying to build. A steady flow of real reviews mentioning your service and area also reinforces your relevance for local searches.",
+          "Consistency matters just as much. Your business name, address and phone number should match exactly across your website, Google profile, Facebook, Instagram and any directory that lists you. When details conflict, customers hesitate and Google trusts the information less. Fix old numbers and addresses wherever they appear, especially after moving premises or changing your WhatsApp number.",
+        ],
+      },
+      {
+        h: "Your website must confirm what the map promised",
+        p: [
+          "The map listing wins the click; the website wins the enquiry. Service pages should describe what you offer, the areas you serve and how to contact you, with a clear WhatsApp button on mobile. Location-focused content, such as a guide for customers in your city or answers to common local questions, helps Google connect your pages with nearby searches without keyword stuffing. Fast loading matters too, because local searchers are usually on phones and will not wait for a heavy page.",
+          "Arxolon Technologies is a Lahore-based digital agency that builds websites and manages social media with local search basics planned from the start. If nearby customers cannot find you on Google, or find outdated information when they do, message us on WhatsApp and tell us about your business — we will suggest practical next steps for your local visibility.",
+        ],
+      },
+    ],
+  },
+
 ];
 
 export const postBySlug = (slug) => posts.find((p) => p.slug === slug);

@@ -60,10 +60,10 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
         <Link to="/" onClick={() => setOpen(false)} className="flex items-center shrink-0">
           <img
-            src="/logo.png"
+            src="/logo.svg"
             alt="Arxolon Technologies"
-            width="2172"
-            height="724"
+            width="600"
+            height="200"
             loading="eager"
             decoding="async"
             className="h-12 sm:h-[60px] md:h-[64px] w-auto object-contain contrast-110 brightness-105 drop-shadow-[0_1px_4px_rgba(56,189,248,0.25)] live-motion-img"

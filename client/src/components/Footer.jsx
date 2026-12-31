@@ -94,10 +94,10 @@ export default function Footer() {
           >
             <Link to="/" className="inline-flex justify-center mb-4">
               <img
-                src="/logo.png"
+                src="/logo.svg"
                 alt="Arxolon Technologies"
-                width="2172"
-                height="724"
+                width="600"
+                height="200"
                 loading="lazy"
                 decoding="async"
                 className="h-14 sm:h-16 w-auto object-contain mx-auto"

@@ -73,6 +73,7 @@ export default function Home() {
     { title: "Logos & Brand Identity", slug: "logos-brand-identity", img: "/separate_image_9.png" },
     { title: "SEO Services", slug: "seo-services", img: "/seo-services.svg" },
     { title: "AI Video Generation", slug: "ai-video-generation", img: "/ai-video-generation.svg" },
+    { title: "AI Chatbot & WhatsApp Automation", slug: "ai-chatbot-whatsapp-automation", img: "/ai-chatbot-whatsapp-automation.svg" },
   ];
 
   useEffect(() => {
@@ -154,6 +155,12 @@ export default function Home() {
       slug: "ai-video-generation",
       desc: "Attractive AI product videos, Reels and story-style videos with voiceover and captions.",
       img: "/ai-video-generation.svg",
+    },
+    {
+      title: "AI Chatbot & WhatsApp Automation",
+      slug: "ai-chatbot-whatsapp-automation",
+      desc: "24/7 website chatbot and WhatsApp auto replies in English, Urdu and Arabic that capture leads while you sleep.",
+      img: "/ai-chatbot-whatsapp-automation.svg",
     },
   ];
 
@@ -326,18 +333,18 @@ export default function Home() {
                 to="/services"
                 className="px-7 py-3.5 rounded-full bg-sky-400 hover:bg-sky-300 text-[#051836] font-extrabold text-sm sm:text-base transition"
               >
-                Explore 11 Services
+                Explore 12 Services
               </Link>
             </div>
           </div>
 
           <div className="mt-7 flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm font-bold text-sky-100">
-            {["Based in Lahore, working worldwide","English & Urdu communication","Websites · SEO · AI Video · Social Media","Reply on WhatsApp, no obligation"].map((t) => (
+            {["Based in Lahore, working worldwide","English & Urdu communication","Websites · SEO · AI Video · AI Chatbot · Social Media","Reply on WhatsApp, no obligation"].map((t) => (
               <span key={t} className="px-3.5 py-1.5 rounded-full bg-white/10 border border-sky-300/25">{t}</span>
             ))}
           </div>
           <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-extrabold">
-            {[["Website Development","website-development"],["SEO Services","seo-services"],["AI Video Generation","ai-video-generation"],["Social Media Marketing","social-media-marketing"],["E-Commerce Store","ecommerce-fashion-retail"]].map(([t,slug]) => (
+            {[["Website Development","website-development"],["SEO Services","seo-services"],["AI Video Generation","ai-video-generation"],["AI Chatbot & WhatsApp","ai-chatbot-whatsapp-automation"],["Social Media Marketing","social-media-marketing"],["E-Commerce Store","ecommerce-fashion-retail"]].map(([t,slug]) => (
               <Link key={slug} to={`/services/${slug}`} className="px-3.5 py-1.5 rounded-full bg-sky-400/15 border border-sky-300/40 text-sky-200 hover:bg-sky-400 hover:text-[#051836] transition">{t}</Link>
             ))}
           </div>
@@ -377,7 +384,7 @@ export default function Home() {
               Our Services
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[#051836] mt-2">
-              11 Core Services
+              12 Core Services
             </h2>
             <p className="text-slate-700 mt-3 text-base sm:text-lg leading-relaxed">
               Simple, practical solutions designed for easy understanding and steady business growth.

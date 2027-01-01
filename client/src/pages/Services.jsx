@@ -18,6 +18,7 @@ import {
   Award,
   Search,
   Clapperboard,
+  Bot,
 } from "lucide-react";
 import Seo from "../components/Seo";
 
@@ -264,6 +265,27 @@ export default function Services() {
         "Captions, Subtitles & On-Screen Text",
         "Logo, Colours & Brand Styling",
         "Multiple Sizes for Every Platform",
+      ],
+    },
+    {
+      id: "ai-chatbot-whatsapp-automation",
+      name: "AI Chatbot & WhatsApp Automation",
+      shortName: "AI Chatbot",
+      icon: Bot,
+      img: "/ai-chatbot-whatsapp-automation.svg",
+      description:
+        "Customers message at all hours, and the business that replies first usually wins the enquiry. We build AI chatbots for websites and WhatsApp automation trained on your own services, products, timings and common questions, replying instantly in English, Urdu or Arabic, day and night.",
+      subDescription:
+        "The chatbot captures leads and order enquiries for your team and politely hands sensitive or price questions to a human on WhatsApp. You can try a live example: the chatbot on this website.",
+      points: [
+        "AI Chatbot for Your Website",
+        "WhatsApp Auto Replies & Greeting Flows",
+        "English, Urdu & Arabic Conversations",
+        "24/7 Instant Answers to Common Questions",
+        "Lead Capture: Name, Number & Requirement",
+        "Product, Service & Timing Information",
+        "Order & Booking Enquiry Handling",
+        "Human Handover on WhatsApp When Needed",
       ],
     }
   ];

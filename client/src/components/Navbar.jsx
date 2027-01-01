@@ -17,6 +17,7 @@ import {
   Award,
   Search,
   Clapperboard,
+  Bot,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -43,6 +44,7 @@ export default function Navbar() {
     { name: "Logos & Brand Identity", id: "logos-brand-identity", icon: Award },
     { name: "SEO Services", id: "seo-services", icon: Search },
     { name: "AI Video Generation", id: "ai-video-generation", icon: Clapperboard },
+    { name: "AI Chatbot & WhatsApp Automation", id: "ai-chatbot-whatsapp-automation", icon: Bot },
   ];
 
   const navLinks = [

@@ -43,6 +43,7 @@ export default function Footer() {
     { name: "Logos & Brand Identity", slug: "logos-brand-identity" },
     { name: "SEO Services", slug: "seo-services" },
     { name: "AI Video Generation", slug: "ai-video-generation" },
+    { name: "AI Chatbot & WhatsApp Automation", slug: "ai-chatbot-whatsapp-automation" },
   ];
 
   const socialLinks = [
@@ -150,7 +151,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: All 11 Services (Neeche se slide ho kar center mein static) */}
+          {/* Column 3: All 12 Services (Neeche se slide ho kar center mein static) */}
           <div
             style={{ transitionDelay: "240ms" }}
             className={`w-full flex flex-col items-center text-center transition-all duration-700 ease-out ${
@@ -161,7 +162,7 @@ export default function Footer() {
           >
             <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center justify-center gap-2">
               <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
-              11 Services
+              12 Services
               <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
             </h3>
             <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300 text-center">

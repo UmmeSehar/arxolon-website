@@ -224,6 +224,7 @@ export default function Contact() {
                     <option>Logos & Brand Identity</option>
                     <option>SEO Services</option>
                     <option>AI Video Generation</option>
+                    <option>AI Chatbot &amp; WhatsApp Automation</option>
                   </select>
                 </div>
               </div>

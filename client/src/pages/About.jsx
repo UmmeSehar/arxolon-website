@@ -42,6 +42,7 @@ export default function About() {
     "Logos & Brand Identity",
     "SEO Services",
     "AI Video Generation",
+    "AI Chatbot & WhatsApp Automation",
   ];
 
   const pillars = [
@@ -151,7 +152,7 @@ export default function About() {
 
             <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md text-center">
               <p className="text-3xl sm:text-4xl font-extrabold text-[#0B5ED7]">
-                11 Core
+                12 Core
               </p>
               <p className="text-sm font-bold text-slate-600 mt-2">
                 All-in-One Creative & Tech Services

@@ -13,8 +13,27 @@ export default function ServiceDetail() {
   if (!service) return <Navigate to="/services" replace />;
 
   const others = services.filter((s) => s.slug !== slug).slice(0, 3);
-  const relatedPosts = posts.filter((p) => p.relatedService === slug);
-  const relatedArticles = relatedPosts.length > 0 ? relatedPosts : [...posts].slice(-2).reverse();
+  // Curated related guides per service so every page shows articles that
+  // actually match the service (never a generic fallback like the newest posts).
+  const RELATED_GUIDES = {
+    "website-development": ["website-cost-in-pakistan", "why-your-business-needs-a-website", "website-for-laptop-computer-shop-guide", "google-business-profile-pakistan-guide"],
+    "social-media-marketing": ["social-media-marketing-small-business-pakistan", "social-media-marketing-agency-pakistan", "digital-marketing-agency-lahore-how-to-choose"],
+    "mobile-app-development": ["mobile-app-development-pakistan-guide", "why-your-business-needs-a-website"],
+    "graphic-design": ["graphic-design-services-pakistan-guide", "logo-design-guide-small-business"],
+    "web-design": ["website-design-company-lahore-guide", "why-your-business-needs-a-website"],
+    "social-media-management": ["social-media-management-pakistan-guide", "social-media-marketing-small-business-pakistan"],
+    "video-editing": ["video-editing-for-brands-reels-guide", "social-media-marketing-small-business-pakistan"],
+    "ecommerce-fashion-retail": ["start-online-store-pakistan-guide", "ecommerce-fashion-store-pakistan-guide"],
+    "logos-brand-identity": ["logo-design-guide-small-business", "graphic-design-services-pakistan-guide"],
+    "seo-services": ["local-seo-lahore-small-business-guide", "google-business-profile-pakistan-guide"],
+    "ai-video-generation": ["video-editing-for-brands-reels-guide", "social-media-marketing-small-business-pakistan"],
+    "ai-chatbot-whatsapp-automation": ["whatsapp-business-website-pakistan-guide", "why-your-business-needs-a-website"],
+  };
+  const curated = (RELATED_GUIDES[slug] || [])
+    .map((postSlug) => posts.find((p) => p.slug === postSlug))
+    .filter(Boolean);
+  const tagged = posts.filter((p) => p.relatedService === slug);
+  const relatedArticles = (curated.length > 0 ? curated : tagged).slice(0, 4);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -163,11 +182,11 @@ export default function ServiceDetail() {
           <Link to="/blog" className="text-[#0B5ED7] font-extrabold">digital marketing blog</Link>, learn more{" "}
           <Link to="/about" className="text-[#0B5ED7] font-extrabold">about Arxolon Technologies</Link>, or{" "}
           <Link to="/contact" className="text-[#0B5ED7] font-extrabold">contact our Lahore team</Link>{" "}
-          for a clear quote on {service.name.toLowerCase()} for your business in Pakistan or anywhere in the world.
+          for a clear quote on {service.name} for your business in Pakistan or anywhere in the world.
         </p>
 
         <h2 className="text-2xl sm:text-3xl font-extrabold mb-5">
-          Related articles on {service.name.toLowerCase()} in Pakistan
+          Related articles on {service.name} in Pakistan
         </h2>
         <div className="grid sm:grid-cols-2 gap-4 mb-14">
           {relatedArticles.map((post) => (
@@ -192,7 +211,7 @@ export default function ServiceDetail() {
                   to={`/blog/${post.slug}`}
                   className="text-sm font-extrabold text-[#0B5ED7] hover:underline"
                 >
-                  Read our {service.name.toLowerCase()} guide for businesses in Pakistan →
+                  Read this guide for businesses in Pakistan →
                 </Link>
               </div>
             </article>

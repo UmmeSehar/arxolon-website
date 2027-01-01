@@ -71,6 +71,8 @@ export default function Home() {
     { title: "Video Editing", slug: "video-editing", img: "/separate_image_7.png" },
     { title: "E-Commerce Fashion & Retail Store", slug: "ecommerce-fashion-retail", img: "/separate_image_8.png" },
     { title: "Logos & Brand Identity", slug: "logos-brand-identity", img: "/separate_image_9.png" },
+    { title: "SEO Services", slug: "seo-services", img: "/seo-services.svg" },
+    { title: "AI Video Generation", slug: "ai-video-generation", img: "/ai-video-generation.svg" },
   ];
 
   useEffect(() => {
@@ -140,6 +142,18 @@ export default function Home() {
       slug: "logos-brand-identity",
       desc: "Distinctive logos, color palettes, and cohesive visual identity elements for lasting recognition.",
       img: "/brand-logo.jpg",
+    },
+    {
+      title: "SEO Services",
+      slug: "seo-services",
+      desc: "On-page, technical and local SEO that helps customers find your business on Google.",
+      img: "/seo-services.svg",
+    },
+    {
+      title: "AI Video Generation",
+      slug: "ai-video-generation",
+      desc: "Attractive AI product videos, Reels and story-style videos with voiceover and captions.",
+      img: "/ai-video-generation.svg",
     },
   ];
 
@@ -287,11 +301,11 @@ export default function Home() {
               <Sparkles className="w-4 h-4 text-sky-300" /> Arxolon Technologies
             </div>
             <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-extrabold leading-tight max-w-4xl mx-auto">
-              Web Design & Digital Marketing Agency in Lahore That{" "}
-              <span className="text-sky-300">Grows Your Business.</span>
+              Websites, SEO & AI Videos That{" "}
+              <span className="text-sky-300">Bring You Customers.</span>
             </h1>
             <p className="mt-5 text-base sm:text-lg text-blue-100 leading-relaxed max-w-2xl mx-auto">
-              Arxolon Technologies builds modern websites and mobile apps, designs standout logos, edits engaging videos, and manages social media for businesses in Lahore and across Pakistan — all in simple, stress-free steps.
+              Arxolon Technologies is a digital agency in Lahore, Pakistan working with businesses locally and abroad. We build fast websites, do SEO so Google finds you, generate AI videos and Reels, and manage social media — clear communication, simple steps, and direct WhatsApp contact with our team.
             </p>
             <div
               className={`mt-8 flex flex-wrap justify-center gap-4 transition-all duration-700 ease-out delay-500 ${
@@ -300,19 +314,32 @@ export default function Home() {
                   : "opacity-0 translate-y-8"
               }`}
             >
+              <a
+                href="https://wa.me/923241282633?text=Assalam%20o%20Alaikum%2C%20I%20want%20to%20discuss%20my%20project"
+                target="_blank"
+                rel="noreferrer"
+                className="px-7 py-3.5 rounded-full bg-green-500 hover:bg-green-400 text-white font-extrabold text-sm sm:text-base transition"
+              >
+                Chat on WhatsApp — Free Advice
+              </a>
               <Link
                 to="/services"
                 className="px-7 py-3.5 rounded-full bg-sky-400 hover:bg-sky-300 text-[#051836] font-extrabold text-sm sm:text-base transition"
               >
-                Explore Services
-              </Link>
-              <Link
-                to="/contact"
-                className="px-7 py-3.5 rounded-full border border-sky-200/50 text-white hover:bg-white/10 font-bold text-sm sm:text-base transition"
-              >
-                Contact Us
+                Explore 11 Services
               </Link>
             </div>
+          </div>
+
+          <div className="mt-7 flex flex-wrap justify-center gap-2.5 text-xs sm:text-sm font-bold text-sky-100">
+            {["Based in Lahore, working worldwide","English & Urdu communication","Websites · SEO · AI Video · Social Media","Reply on WhatsApp, no obligation"].map((t) => (
+              <span key={t} className="px-3.5 py-1.5 rounded-full bg-white/10 border border-sky-300/25">{t}</span>
+            ))}
+          </div>
+          <div className="mt-5 flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-extrabold">
+            {[["Website Development","website-development"],["SEO Services","seo-services"],["AI Video Generation","ai-video-generation"],["Social Media Marketing","social-media-marketing"],["E-Commerce Store","ecommerce-fashion-retail"]].map(([t,slug]) => (
+              <Link key={slug} to={`/services/${slug}`} className="px-3.5 py-1.5 rounded-full bg-sky-400/15 border border-sky-300/40 text-sky-200 hover:bg-sky-400 hover:text-[#051836] transition">{t}</Link>
+            ))}
           </div>
 
           <div
@@ -350,7 +377,7 @@ export default function Home() {
               Our Services
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[#051836] mt-2">
-              9 Core Services
+              11 Core Services
             </h2>
             <p className="text-slate-700 mt-3 text-base sm:text-lg leading-relaxed">
               Simple, practical solutions designed for easy understanding and steady business growth.

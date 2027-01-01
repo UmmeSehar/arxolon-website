@@ -7,16 +7,44 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+<script>
+  // Arxolon visitor behaviour events (free, via existing Google Tag Manager)
+  (function(){
+    window.dataLayer = window.dataLayer || [];
+    function pushEvent(name, data){ window.dataLayer.push(Object.assign({event:name, page_path:location.pathname}, data||{})); }
+    var start = Date.now(), sentScroll = {};
+    window.addEventListener('scroll', function(){
+      var h = document.documentElement;
+      var pct = Math.round((h.scrollTop + innerHeight) / h.scrollHeight * 100);
+      [25,50,75,90].forEach(function(m){ if(pct>=m && !sentScroll[m]){ sentScroll[m]=1; pushEvent('scroll_depth',{scroll_percent:m}); } });
+    }, {passive:true});
+    document.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a,button');
+      if(!a) return;
+      var href = a.href || '';
+      var label = (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0,80);
+      if(href.indexOf('wa.me')>-1) pushEvent('whatsapp_click',{click_label:label});
+      else if(href.indexOf('/services/')>-1) pushEvent('service_click',{click_label:label, click_url:href});
+      else if(href.indexOf('/contact')>-1) pushEvent('contact_click',{click_label:label});
+      else pushEvent('link_click',{click_label:label, click_url:href});
+    });
+    [15,30,60,120].forEach(function(sec){ setTimeout(function(){ pushEvent('time_on_page',{seconds:sec}); }, sec*1000); });
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState==='hidden') pushEvent('page_engagement_time',{seconds:Math.round((Date.now()-start)/1000)});
+    });
+  })();
+</script>
+
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Arxolon Technologies | Web Design & Digital Marketing Agency in Lahore, Pakistan</title>
-    <meta name="description" content="Arxolon Technologies is a digital agency in Lahore, Pakistan offering website development, web design, social media marketing, mobile apps, graphic design, video editing and e-commerce stores." />
+    <meta name="description" content="Arxolon Technologies is a digital agency in Lahore, Pakistan offering website development, web design, social media marketing, SEO services, AI video generation, mobile apps, graphic design, video editing and e-commerce stores." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#051836" />
     <meta name="author" content="Arxolon Technologies" />
     <link rel="canonical" href="https://www.arxolontechnologies.com/" />
     <meta property="og:title" content="Arxolon Technologies | Web Design & Digital Marketing Agency in Lahore, Pakistan" />
-    <meta property="og:description" content="Websites, social media marketing, mobile apps, graphic design, video editing and e-commerce stores for growing businesses in Pakistan." />
+    <meta property="og:description" content="Websites, social media marketing, SEO services, AI video generation, mobile apps, graphic design, video editing and e-commerce stores for growing businesses in Pakistan." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.arxolontechnologies.com/" />
     <meta property="og:image" content="https://www.arxolontechnologies.com/logo.png" />
@@ -25,7 +53,7 @@
     <meta property="og:image:alt" content="Arxolon Technologies — web design and digital marketing agency in Lahore, Pakistan" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Arxolon Technologies | Web Design & Digital Marketing Agency in Lahore, Pakistan" />
-    <meta name="twitter:description" content="Websites, social media marketing, mobile apps, graphic design, video editing and e-commerce stores for growing businesses in Pakistan." />
+    <meta name="twitter:description" content="Websites, social media marketing, SEO services, AI video generation, mobile apps, graphic design, video editing and e-commerce stores for growing businesses in Pakistan." />
     <meta name="twitter:image" content="https://www.arxolontechnologies.com/logo.png" />
     <meta name="twitter:image:alt" content="Arxolon Technologies logo" />
     <meta name="geo.region" content="PK-PB" />
@@ -42,7 +70,7 @@
       "url": "https://www.arxolontechnologies.com/",
       "logo": "https://www.arxolontechnologies.com/logo.png",
       "image": "https://www.arxolontechnologies.com/logo.png",
-      "description": "Digital agency in Lahore, Pakistan offering website development, web design, social media marketing, mobile app development, graphic design, video editing, e-commerce stores and brand identity.",
+      "description": "Digital agency in Lahore, Pakistan offering website development, web design, social media marketing, SEO services, AI video generation, mobile app development, graphic design, video editing, e-commerce stores and brand identity.",
       "telephone": "+92-324-1282633",
       "email": "info.arxolontech@gmail.com",
       "address": {

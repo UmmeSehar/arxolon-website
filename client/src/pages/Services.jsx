@@ -16,6 +16,8 @@ import {
   Video,
   ShoppingBag,
   Award,
+  Search,
+  Clapperboard,
 } from "lucide-react";
 import Seo from "../components/Seo";
 
@@ -221,7 +223,49 @@ export default function Services() {
         "Transparent PNG & Print-Ready Formats",
         "Editable Vector Source Files (AI/SVG/PDF)",
       ],
+    },,
+    {
+      id: "seo-services",
+      name: "SEO Services",
+      shortName: "SEO",
+      icon: Search,
+      img: "/seo-services.svg",
+      description:
+        "SEO helps customers find your business when they search on Google. Arxolon Technologies provides on-page, technical and local SEO for businesses in Lahore and across Pakistan, fixing titles, headings, content, sitemap and indexing so your pages rank for searches that bring real enquiries.",
+      subDescription:
+        "We report progress in simple words and use only safe, white-hat methods, with no fake traffic or false ranking promises.",
+      points: [
+        "Complete Website SEO Audit",
+        "Keyword Research for Your Market",
+        "On-Page SEO: Titles, Headings, Content",
+        "Technical SEO: Sitemap, Speed, Indexing",
+        "Local SEO & Google Business Profile",
+        "Blog & Service Page Content Planning",
+        "Internal Linking & Image Optimisation",
+        "Monthly Progress Reporting",
+      ],
     },
+    {
+      id: "ai-video-generation",
+      name: "AI Video Generation",
+      shortName: "AI Videos",
+      icon: Clapperboard,
+      img: "/ai-video-generation.svg",
+      description:
+        "AI video generation lets your business publish attractive videos without a full camera shoot every time. We create AI-assisted product videos, Reels, advertisements and story-style videos with scripts, Urdu or English voiceover, captions and your branding, ready for Instagram, Facebook, TikTok and YouTube.",
+      subDescription:
+        "Scenes are planned around your real products and customers, then finished with professional editing so videos feel natural, not generic.",
+      points: [
+        "AI Product & Promotional Videos",
+        "Reels, TikTok & YouTube Shorts",
+        "Story-Style Brand Videos",
+        "Ad Creatives for Meta & TikTok",
+        "Urdu & English Voiceover",
+        "Captions, Subtitles & On-Screen Text",
+        "Logo, Colours & Brand Styling",
+        "Multiple Sizes for Every Platform",
+      ],
+    }
   ];
 
   useEffect(() => {

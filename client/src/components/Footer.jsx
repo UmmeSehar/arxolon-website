@@ -31,7 +31,7 @@ export default function Footer() {
     { label: "Blog", to: "/blog" },
   ];
 
-  const nineServices = [
+  const allServices = [
     { name: "Website Development", slug: "website-development" },
     { name: "Social Media Marketing", slug: "social-media-marketing" },
     { name: "Mobile App Development", slug: "mobile-app-development" },
@@ -41,6 +41,8 @@ export default function Footer() {
     { name: "Video Editing", slug: "video-editing" },
     { name: "E-Commerce Fashion & Retail Store", slug: "ecommerce-fashion-retail" },
     { name: "Logos & Brand Identity", slug: "logos-brand-identity" },
+    { name: "SEO Services", slug: "seo-services" },
+    { name: "AI Video Generation", slug: "ai-video-generation" },
   ];
 
   const socialLinks = [
@@ -148,7 +150,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: All 9 Services (Neeche se slide ho kar center mein static) */}
+          {/* Column 3: All 11 Services (Neeche se slide ho kar center mein static) */}
           <div
             style={{ transitionDelay: "240ms" }}
             className={`w-full flex flex-col items-center text-center transition-all duration-700 ease-out ${
@@ -159,11 +161,11 @@ export default function Footer() {
           >
             <h3 className="text-sm font-extrabold uppercase tracking-wider text-sky-300 mb-4 flex items-center justify-center gap-2">
               <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
-              9 Services
+              11 Services
               <span className="w-3 h-0.5 bg-sky-400 inline-block"></span>
             </h3>
             <ul className="space-y-1.5 text-xs sm:text-sm text-slate-300 text-center">
-              {nineServices.map((srv) => (
+              {allServices.map((srv) => (
                 <li key={srv.slug}>
                   <Link to={`/services/${srv.slug}`} className="hover:text-sky-300 transition">
                     {srv.name}

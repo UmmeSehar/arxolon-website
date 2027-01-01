@@ -30,7 +30,7 @@ export default function About() {
     }
   };
 
-  const nineServices = [
+  const allServices = [
     "Website Development",
     "Social Media Marketing",
     "Mobile App Development",
@@ -40,6 +40,8 @@ export default function About() {
     "Video Editing",
     "E-Commerce Fashion & Retail Store",
     "Logos & Brand Identity",
+    "SEO Services",
+    "AI Video Generation",
   ];
 
   const pillars = [
@@ -149,7 +151,7 @@ export default function About() {
 
             <div className="bg-white rounded-2xl p-7 border border-blue-200/90 shadow-md text-center">
               <p className="text-3xl sm:text-4xl font-extrabold text-[#0B5ED7]">
-                9 Core
+                11 Core
               </p>
               <p className="text-sm font-bold text-slate-600 mt-2">
                 All-in-One Creative & Tech Services
@@ -235,7 +237,7 @@ export default function About() {
             />
           </div>
           <div className="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-bold text-[#082A5E] text-left">
-            {nineServices.map((srv) => (
+            {allServices.map((srv) => (
               <div key={srv} className="flex items-center gap-1.5 bg-white/70 px-3.5 py-2 rounded-lg">
                 <CheckCircle2 className="w-4 h-4 text-[#0B5ED7] shrink-0" />
                 <span>{srv}</span>

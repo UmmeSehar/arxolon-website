@@ -8,7 +8,7 @@ export const posts = [
       "What does a business website cost in Pakistan? Arxolon Technologies explains price factors, hidden costs to watch for, and how to choose the right package.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/web-dev.jpg",
+    img: "/blog/website-cost-in-pakistan.svg",
     imgAlt: "Website development cost guide for small businesses in Pakistan",
     excerpt:
       "Website prices in Pakistan vary wildly. Here is what actually decides the cost, what hidden charges to watch for, and how to get a website that earns its money back.",
@@ -45,7 +45,7 @@ export const posts = [
       "Social media marketing for small businesses in Pakistan: choosing platforms, posting consistently, and running ads that bring WhatsApp enquiries.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/social-marketing.jpg",
+    img: "/blog/social-media-marketing-small-business-pakistan.svg",
     imgAlt: "Social media marketing guide for small businesses in Pakistan",
     excerpt:
       "You do not need to be on every platform or post every day. Here is a realistic starting plan for Pakistani small businesses that want enquiries, not just likes.",
@@ -82,7 +82,7 @@ export const posts = [
       "Relying only on Instagram or Facebook? Arxolon Technologies explains why Pakistani businesses still need a website for Google search, trust and growth.",
     date: "2026-12-30",
     readTime: "4 min read",
-    img: "/web-design.jpg",
+    img: "/blog/why-your-business-needs-a-website.svg",
     imgAlt: "Why businesses in Pakistan need a website alongside Instagram",
     excerpt:
       "Your Instagram page is rented space. A website is property you own — and it is where Google sends customers who are ready to buy.",
@@ -119,7 +119,7 @@ export const posts = [
       "Choosing a website design company in Lahore? Judge portfolios, process, mobile design, SEO basics and ownership before you hire. Guide by Arxolon Technologies.",
     date: "2026-12-30",
     readTime: "4 min read",
-    img: "/web-design.jpg",
+    img: "/blog/website-design-company-lahore-guide.svg",
     imgAlt: "Website design company in Lahore guide for choosing a web design agency in Pakistan",
     excerpt:
       "Every agency promises a beautiful website. Here is how Lahore business owners can judge portfolio, process, technical quality and ownership before choosing a website design company.",
@@ -163,7 +163,7 @@ export const posts = [
       "What does a social media marketing agency in Pakistan do? Content, design, Reels, ads, community management and reporting, explained by Arxolon Technologies.",
     date: "2026-12-30",
     readTime: "4 min read",
-    img: "/social-marketing.jpg",
+    img: "/blog/social-media-marketing-agency-pakistan.svg",
     imgAlt: "Social media marketing agency in Pakistan managing content, ads and WhatsApp enquiries",
     excerpt:
       "Posting pictures is only a small part of the job. Here is what a social media marketing agency in Pakistan should plan, create, manage and report for your business.",
@@ -207,7 +207,7 @@ export const posts = [
       "Logo design guide for small businesses: simplicity, versatility, colour, typography and process, from Arxolon Technologies, brand identity agency in Pakistan.",
     date: "2026-12-30",
     readTime: "4 min read",
-    img: "/brand-logo.jpg",
+    img: "/blog/logo-design-guide-small-business.svg",
     imgAlt: "Logo design and brand identity guide for small businesses in Pakistan",
     excerpt:
       "A logo has to work on a shop sign, a phone screen and a delivery box. Here is what makes a small business logo simple, memorable and professional.",
@@ -251,7 +251,7 @@ export const posts = [
       "Start an online store in Pakistan: Shopify vs WooCommerce, cash on delivery, courier delivery and launch checks, explained by Arxolon Technologies.",
     date: "2026-12-30",
     readTime: "4 min read",
-    img: "/ecommerce-store.jpg",
+    img: "/blog/start-online-store-pakistan-guide.svg",
     imgAlt: "Starting an online store in Pakistan with Shopify or WooCommerce, COD and delivery",
     excerpt:
       "Platform choice is only one part of selling online in Pakistan. Here is how to compare Shopify and WooCommerce, plan cash on delivery, and organise delivery properly.",
@@ -295,7 +295,7 @@ export const posts = [
       "Video editing for brands: how Reels and short videos bring enquiries with clear storytelling and brand consistency, by Arxolon Technologies in Pakistan.",
     date: "2026-12-30",
     readTime: "4 min read",
-    img: "/video-editing.jpg",
+    img: "/blog/video-editing-for-brands-reels-guide.svg",
     imgAlt: "Video editing for brands creating Reels and short videos that bring customers",
     excerpt:
       "Raw clips sitting in your phone gallery cannot sell anything. Here is how edited Reels and short videos help customers understand, trust and contact your brand.",
@@ -339,7 +339,7 @@ export const posts = [
       "Choosing a digital marketing agency in Lahore? Check services, process, communication and honest reporting before you sign, with this practical guide.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/social-marketing.jpg",
+    img: "/blog/digital-marketing-agency-lahore-how-to-choose.svg",
     imgAlt: "Digital marketing agency in Lahore planning social media and website growth for a business",
     excerpt:
       "Every agency promises growth. This guide shows Lahore business owners what to actually check — services, process, communication and reporting — before choosing a digital marketing partner.",
@@ -383,7 +383,7 @@ export const posts = [
       "Mobile app development in Pakistan explained: when an Android or iOS app makes sense, what affects cost and time, and how to start the right way.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/mobile-app.jpg",
+    img: "/blog/mobile-app-development-pakistan-guide.svg",
     imgAlt: "Mobile app development in Pakistan for Android and iOS business apps",
     excerpt:
       "An app can bring repeat customers back with one tap — or become an expensive icon nobody opens. Here is how Pakistani businesses should decide, and what shapes cost and timeline.",
@@ -427,7 +427,7 @@ export const posts = [
       "Graphic design services in Pakistan for social media posts, banners and branding: what to include, how to judge quality, explained by Arxolon Technologies.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/graphic-design.jpg",
+    img: "/blog/graphic-design-services-pakistan-guide.svg",
     imgAlt: "Graphic design services in Pakistan for social media posts, banners and business branding",
     excerpt:
       "Good design is not decoration. Here is what graphic design services in Pakistan should cover for a small business, and how to judge quality before you hire a designer.",
@@ -471,7 +471,7 @@ export const posts = [
       "E-commerce for fashion stores in Pakistan: product photos, size guides, COD, returns and Instagram traffic that sells, explained by Arxolon Technologies.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/ecommerce-store.jpg",
+    img: "/blog/ecommerce-fashion-store-pakistan-guide.svg",
     imgAlt: "E-commerce fashion store in Pakistan selling clothes online with cash on delivery",
     excerpt:
       "Fashion sells on trust, fit and presentation. Here is how clothing stores in Pakistan can build an online store that turns Instagram visitors into confirmed orders.",
@@ -515,7 +515,7 @@ export const posts = [
       "Social media management in Pakistan: content calendars, daily posting, comments, Reels and monthly reporting for busy businesses, by Arxolon Technologies.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/social-management.jpg",
+    img: "/blog/social-media-management-pakistan-guide.svg",
     imgAlt: "Social media management in Pakistan with content calendar, posting and community management",
     excerpt:
       "Running a business leaves little time for daily posting. Here is what social media management in Pakistan should include, from content calendars to honest monthly reporting.",
@@ -559,7 +559,7 @@ export const posts = [
       "Google Business Profile in Pakistan: set up your Maps listing correctly, add services and photos, collect genuine reviews and turn local searches into calls and WhatsApp messages.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/web-design.jpg",
+    img: "/blog/google-business-profile-pakistan-guide.svg",
     imgAlt: "Google Business Profile and Google Maps listing for a local business in Lahore, Pakistan",
     excerpt:
       "When someone nearby searches for your service, your Google Maps listing is often the first thing they see. Here is how businesses in Pakistan can set it up properly and keep it working.",
@@ -603,7 +603,7 @@ export const posts = [
       "How businesses in Pakistan can combine WhatsApp Business with a proper website: catalogue, quick replies, product pages and follow-up that turns enquiries into confirmed orders.",
     date: "2026-12-30",
     readTime: "5 min read",
-    img: "/social-marketing.jpg",
+    img: "/blog/whatsapp-business-website-pakistan-guide.svg",
     imgAlt: "WhatsApp Business chats and website working together for a small business in Pakistan",
     excerpt:
       "WhatsApp is where Pakistani customers ask, negotiate and confirm. A website is where they check you are real. Here is how to connect both so fewer enquiries are lost.",
@@ -648,7 +648,7 @@ export const posts = [
       "A practical guide for laptop and computer shops: live stock with clear prices, model pages buyers can share on WhatsApp, repair and upgrade services, and local Google visibility that brings walk-in customers.",
     date: "2026-12-31",
     readTime: "6 min read",
-    img: "/web-dev.jpg",
+    img: "/blog/website-for-laptop-computer-shop-guide.svg",
     imgAlt: "Laptop shop website showing models, prices and WhatsApp enquiry for buyers",
     excerpt:
       "Laptop buyers compare models and prices on their phones before visiting any shop. Here is how a computer shop website turns those comparisons into calls, WhatsApp chats and walk-in sales.",
@@ -692,7 +692,7 @@ export const posts = [
       "How restaurants and cafes in Pakistan can use a website with a clear menu, WhatsApp ordering, table bookings, location and photos to turn hungry searchers into confirmed customers.",
     date: "2026-12-31",
     readTime: "5 min read",
-    img: "/graphic-design.jpg",
+    img: "/blog/restaurant-cafe-website-pakistan-guide.svg",
     imgAlt: "Restaurant and cafe website with menu, photos and WhatsApp ordering in Pakistan",
     excerpt:
       "Hungry customers decide in minutes. A clear menu, real food photos and one-tap WhatsApp ordering turn Google and Instagram visitors into bookings and orders.",
@@ -736,7 +736,7 @@ export const posts = [
       "Local SEO in Lahore explained for small businesses: Google Business Profile, location pages, genuine reviews, consistent contact details and a fast website that turns nearby searches into calls and WhatsApp enquiries.",
     date: "2026-12-31",
     readTime: "6 min read",
-    img: "/brand-logo.jpg",
+    img: "/blog/local-seo-lahore-small-business-guide.svg",
     imgAlt: "Local SEO in Lahore helping small businesses appear in nearby Google searches",
     excerpt:
       "Most small business customers search nearby first. Here is the practical local SEO checklist Lahore businesses can follow to appear on Google Maps and in local results.",

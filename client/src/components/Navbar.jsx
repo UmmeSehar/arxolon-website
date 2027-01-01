@@ -15,6 +15,8 @@ import {
   Video,
   ShoppingBag,
   Award,
+  Search,
+  Clapperboard,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -39,6 +41,8 @@ export default function Navbar() {
     { name: "Video Editing", id: "video-editing", icon: Video },
     { name: "E-Commerce Fashion & Retail Store", id: "ecommerce-fashion-retail", icon: ShoppingBag },
     { name: "Logos & Brand Identity", id: "logos-brand-identity", icon: Award },
+    { name: "SEO Services", id: "seo-services", icon: Search },
+    { name: "AI Video Generation", id: "ai-video-generation", icon: Clapperboard },
   ];
 
   const navLinks = [

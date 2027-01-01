@@ -222,6 +222,8 @@ export default function Contact() {
                     <option>Video Editing</option>
                     <option>E-Commerce Fashion & Retail Store</option>
                     <option>Logos & Brand Identity</option>
+                    <option>SEO Services</option>
+                    <option>AI Video Generation</option>
                   </select>
                 </div>
               </div>

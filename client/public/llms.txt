@@ -1,6 +1,6 @@
 # Arxolon Technologies
 
-> Arxolon Technologies is a digital agency in Model Town, Lahore, Pakistan, offering website development, web design, social media marketing and management, mobile app development, graphic design, video editing, e-commerce stores, and logos & brand identity for businesses in Pakistan and abroad.
+> Arxolon Technologies is a digital agency in Model Town, Lahore, Pakistan, offering website development, web design, social media marketing and management, SEO services, AI video generation, mobile app development, graphic design, video editing, e-commerce stores, and logos & brand identity for businesses in Pakistan and abroad.
 
 Contact: WhatsApp/phone +92 324 1282633, email info.arxolontech@gmail.com. Website: https://www.arxolontechnologies.com/
 
@@ -14,6 +14,8 @@ Contact: WhatsApp/phone +92 324 1282633, email info.arxolontech@gmail.com. Websi
 - [Video Editing](https://www.arxolontechnologies.com/services/video-editing)
 - [E-Commerce Fashion & Retail Stores](https://www.arxolontechnologies.com/services/ecommerce-fashion-retail)
 - [Logos & Brand Identity](https://www.arxolontechnologies.com/services/logos-brand-identity)
+- [SEO Services](https://www.arxolontechnologies.com/services/seo-services)
+- [AI Video Generation](https://www.arxolontechnologies.com/services/ai-video-generation)
 
 ## Guides
 - [Blog](https://www.arxolontechnologies.com/blog): practical guides for businesses in Pakistan on websites, social media, e-commerce, Google Business Profile, WhatsApp Business, local SEO, laptop shop websites and restaurant websites.

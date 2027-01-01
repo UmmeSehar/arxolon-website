@@ -740,7 +740,7 @@ export const posts = [
     imgAlt: "Local SEO in Lahore helping small businesses appear in nearby Google searches",
     excerpt:
       "Most small business customers search nearby first. Here is the practical local SEO checklist Lahore businesses can follow to appear on Google Maps and in local results.",
-    relatedService: "social-media-marketing",
+    relatedService: "seo-services",
     sections: [
       {
         h: "Nearby searches are buying searches",
@@ -768,6 +768,139 @@ export const posts = [
         p: [
           "The map listing wins the click; the website wins the enquiry. Service pages should describe what you offer, the areas you serve and how to contact you, with a clear WhatsApp button on mobile. Location-focused content, such as a guide for customers in your city or answers to common local questions, helps Google connect your pages with nearby searches without keyword stuffing. Fast loading matters too, because local searchers are usually on phones and will not wait for a heavy page.",
           "Arxolon Technologies is a Lahore-based digital agency that builds websites and manages social media with local search basics planned from the start. If nearby customers cannot find you on Google, or find outdated information when they do, message us on WhatsApp and tell us about your business — we will suggest practical next steps for your local visibility.",
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: "ai-chatbot-whatsapp-automation-business-guide",
+    title: "AI Chatbot & WhatsApp Automation for Businesses in Pakistan: A Practical Guide",
+    metaTitle: "AI Chatbot & WhatsApp Automation for Business in Pakistan | Arxolon Technologies",
+    metaDescription:
+      "How an AI chatbot with WhatsApp automation helps businesses in Pakistan answer customers instantly, in English and Urdu, capture enquiries after hours and turn website visitors into WhatsApp conversations.",
+    date: "2027-01-01",
+    readTime: "6 min read",
+    img: "/blog/ai-chatbot-whatsapp-automation-business-guide.svg",
+    imgAlt: "Business owner in Pakistan checking customer chats handled with AI chatbot and WhatsApp automation",
+    excerpt:
+      "Customers message at midnight and expect an answer in minutes. Here is how an AI chatbot on your website, connected to WhatsApp, replies instantly and hands serious enquiries to you.",
+    relatedService: "ai-chatbot-whatsapp-automation",
+    sections: [
+      {
+        h: "Slow replies quietly lose customers",
+        p: [
+          "Most enquiries in Pakistan now start with a message, not a phone call. A customer finds your shop or service on Google or Instagram, sends a question, and waits. If the reply comes hours later, they have usually already messaged two competitors and bought from whoever answered first. This is not about price; it is about speed and confidence. The business that replies first feels active, professional and safe to deal with.",
+          "The problem is that owners cannot sit on their phone all day. Messages arrive during busy shop hours, late at night, on holidays and while travelling. An AI chatbot fills exactly that gap. It greets every visitor immediately, answers the common questions about your services, location, timings and process, and keeps the conversation moving until you or your team can take over personally.",
+        ],
+      },
+      {
+        h: "What a good business chatbot actually does",
+        p: [
+          "A useful chatbot is trained on your real business information: what you sell, which areas you serve, how ordering or booking works, and which questions should go straight to a human. In Pakistan it should also handle the language customers actually use, which is often a mix of English and Roman Urdu. A visitor who writes in Urdu should be answered in Urdu, and a visitor who writes in English should stay in English, without being forced through a language menu.",
+          "The chatbot's real job is qualification, not replacing you. It answers routine questions, collects the customer's name, requirement and contact details, and then moves serious enquiries to your WhatsApp with the context already gathered. Pricing and negotiation stay with you: a well-set-up assistant politely directs price questions to WhatsApp instead of guessing numbers that could bind you later.",
+        ],
+      },
+      {
+        h: "Website chat plus WhatsApp works best together",
+        p: [
+          "Your website is where Google sends ready-to-buy visitors, and WhatsApp is where Pakistani customers prefer to close the deal. Connecting the two means a visitor can ask questions on the website at any hour and continue the same conversation on WhatsApp with one tap. The owner receives a warm enquiry with details, instead of a cold 'price?' message with no context.",
+          "Automation can also handle the repetitive follow-ups: confirming an enquiry was received, sharing your location or catalogue link, and reminding a customer who went quiet. Done politely and sparingly, this feels like good service rather than spam, and it frees your staff from typing the same answers fifty times a day.",
+        ],
+      },
+      {
+        h: "Setting it up without losing the human touch",
+        p: [
+          "Start with your twenty most common customer questions and write honest, helpful answers in your own tone. Decide clearly which topics the assistant may answer and which must always reach a human, such as complaints, custom orders and final prices. Review real conversations in the first weeks and improve the answers; a chatbot gets better the more genuine questions it is trained on.",
+          "Arxolon Technologies builds AI chatbots and WhatsApp automation for businesses in Lahore and across Pakistan, trained on your services and speaking your customers' language. If enquiries are slipping away because replies come too late, message us on WhatsApp and we will show you how an assistant on your own website would handle your customers.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ai-video-generation-business-marketing-guide",
+    title: "AI Video Generation for Business Marketing: How Small Brands Can Use It Well",
+    metaTitle: "AI Video Generation for Business Marketing in Pakistan | Arxolon Technologies",
+    metaDescription:
+      "AI video generation explained for small businesses in Pakistan: product videos, reels and ads without a full shoot, where AI video works, where real footage still wins, and how to keep quality high.",
+    date: "2027-01-01",
+    readTime: "6 min read",
+    img: "/blog/ai-video-generation-business-marketing-guide.svg",
+    imgAlt: "Small business owner creating a product marketing video with AI video generation tools",
+    excerpt:
+      "Video sells, but shoots are expensive and slow. Here is where AI-generated video genuinely helps a small business, and where real footage of your product still matters more.",
+    relatedService: "ai-video-generation",
+    sections: [
+      {
+        h: "Why video decides so many purchases now",
+        p: [
+          "Customers scrolling Instagram, TikTok and Facebook decide in seconds. A clear short video showing a product in use, a shop's atmosphere or a service being delivered answers questions that ten photos cannot. Businesses that post video regularly look active and trustworthy, and platforms reward that consistency with more reach. The barrier has never been belief; it has been production. Cameras, locations, models and editing time are hard for a small team to arrange every week.",
+          "AI video generation lowers that barrier. From a script, product photos and brand colours, it can produce polished short clips for reels, ads and website banners in days instead of weeks. Used well, it lets a small business publish at the pace of a much larger competitor without hiring a full production crew.",
+        ],
+      },
+      {
+        h: "Where AI video works best",
+        p: [
+          "AI video shines for concept and lifestyle content: a travel agency showing destinations, a clothing brand presenting seasonal moods, a restaurant setting an evening scene, or a software company explaining a feature with animated visuals. It is also excellent for variations, where one idea becomes several versions for different audiences, languages or offers, so you can test which opening line earns the most enquiries.",
+          "Explainer and announcement videos are another strong use. New service launches, sale announcements, event invitations and how-it-works clips can be produced quickly with consistent branding, voiceover and captions. Captions matter in Pakistan, where many people watch with the sound off; a video that reads clearly without audio will always travel further.",
+        ],
+      },
+      {
+        h: "Where real footage still wins",
+        p: [
+          "Honesty matters. If customers are buying a specific product, they want to see the actual item: its real colour, size, stitching, finish and packaging. AI visuals should support your real product footage, not replace it where accuracy decides trust. The strongest small-business feeds mix both: real phone footage of products and people, lifted by AI-generated scenes, transitions and voiceovers that make the whole feed feel premium.",
+          "Quality control is the difference between impressive and obviously artificial. Scripts should sound like a human speaking to a customer, scenes must match what the voiceover mentions, and details like geography must be correct; a mountain town reached by road should never be shown with an aeroplane landing in it. Review every clip as your customer would before it goes live.",
+        ],
+      },
+      {
+        h: "A practical starting plan",
+        p: [
+          "Begin with one goal, such as WhatsApp enquiries for a single product or service, and produce a small set of short videos around it. Post them consistently for a few weeks, watch which hooks hold attention, and put more effort behind the style that works. Keep your logo, colours and contact details consistent so viewers recognise your brand instantly in a crowded feed.",
+          "Arxolon Technologies creates AI-generated marketing videos alongside social media management for businesses in Pakistan, combining generated scenes with your real products and offers. If your competitors are winning attention with video while your page stays static, message us on WhatsApp and we will plan your first set of clips.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "website-for-jewellery-shop-guide",
+    title: "Website for a Jewellery Shop: How Gold and Diamond Stores Win Customers Online",
+    metaTitle: "Website for Jewellery Shops in Pakistan — Guide | Arxolon Technologies",
+    metaDescription:
+      "Why jewellery shops in Pakistan need a website: online catalogues with weight and purity details, trust for high-value purchases, Google visibility in Lahore, Karachi and Islamabad, and WhatsApp enquiries.",
+    date: "2027-01-01",
+    readTime: "6 min read",
+    img: "/blog/website-for-jewellery-shop-guide.svg",
+    imgAlt: "Customer browsing a jewellery shop website catalogue beside gold jewellery displays",
+    excerpt:
+      "Jewellery is a high-trust, high-value purchase. A proper website with a clear catalogue helps families shortlist designs at home and walk into your shop ready to buy.",
+    relatedService: "website-development",
+    sections: [
+      {
+        h: "Families shortlist jewellery at home now",
+        p: [
+          "Buying gold or diamond jewellery is rarely an impulse decision. Families compare designs, discuss budgets and often travel across the city, or from another city entirely, before choosing a shop. Increasingly that shortlisting happens on phones at home: screenshots shared in family groups, Instagram pages compared, and Google searches for jewellery shops in Lahore, Karachi or Islamabad. A shop with no website is invisible in the Google part of that research, no matter how good its reputation on its own street.",
+          "A website gives your shop a permanent, organised showroom that works after closing hours. Bridal sets, daily-wear gold, diamond rings and men's collections can each have their own pages, so a customer searching for a specific item lands exactly on relevant designs instead of scrolling months of social media posts.",
+        ],
+      },
+      {
+        h: "A catalogue that builds trust, not just beauty",
+        p: [
+          "Jewellery customers care about details that photos alone cannot show: gold purity in karats, approximate weight, stone details, and whether a design can be made to order in a different size. Listing these honestly beside clear photographs answers the questions that decide whether a family visits your shop or a competitor's. Because gold rates change daily, many shops show weight and purity and invite customers to confirm the day's price on WhatsApp, which keeps information accurate and starts a conversation.",
+          "Trust pages matter as much as product pages. Your shop's history, branch locations, exchange and buy-back policy, certification practices and genuine customer reviews reassure buyers spending serious money. A professional website with these details signals an established business, which is exactly what a family handing over savings for a wedding set wants to see.",
+        ],
+      },
+      {
+        h: "From browsing to a WhatsApp conversation",
+        p: [
+          "Most jewellery enquiries in Pakistan will still close in person or on WhatsApp, and that is fine. The website's job is to bring the right customer to that conversation with a design already chosen. A WhatsApp button on every product page, opening a chat that mentions the design name, saves the customer from describing it and saves your staff from guessing which screenshot they mean.",
+          "Seasonal collections deserve their own promotion. Wedding season, Eid and new arrivals can be announced on the website, your Google Business Profile and social media together, all pointing to the same catalogue pages. Customers who save a design link can return to it weeks later, long after a social media post has disappeared down the feed.",
+        ],
+      },
+      {
+        h: "Getting found by nearby and overseas buyers",
+        p: [
+          "Local search brings customers who are ready to visit, so your Google Business Profile, map listing and website must agree on your name, address, phone number and hours. Overseas Pakistanis are another valuable audience: they often buy jewellery during visits home and research shops online beforehand. A fast, mobile-friendly website that loads well abroad and shows your collections clearly puts your shop on their list before they land.",
+          "Arxolon Technologies builds elegant, fast websites for jewellery and other high-value retail businesses in Pakistan, with organised catalogues and WhatsApp enquiries built in. If families in your city are shortlisting designs online and your shop is not in that conversation, message us on WhatsApp and we will plan your online showroom.",
         ],
       },
     ],

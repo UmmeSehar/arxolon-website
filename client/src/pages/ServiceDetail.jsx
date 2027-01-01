@@ -16,7 +16,7 @@ export default function ServiceDetail() {
   // Curated related guides per service so every page shows articles that
   // actually match the service (never a generic fallback like the newest posts).
   const RELATED_GUIDES = {
-    "website-development": ["website-cost-in-pakistan", "why-your-business-needs-a-website", "website-for-laptop-computer-shop-guide", "google-business-profile-pakistan-guide"],
+    "website-development": ["website-cost-in-pakistan", "website-for-jewellery-shop-guide", "website-for-laptop-computer-shop-guide", "google-business-profile-pakistan-guide"],
     "social-media-marketing": ["social-media-marketing-small-business-pakistan", "social-media-marketing-agency-pakistan", "digital-marketing-agency-lahore-how-to-choose"],
     "mobile-app-development": ["mobile-app-development-pakistan-guide", "why-your-business-needs-a-website"],
     "graphic-design": ["graphic-design-services-pakistan-guide", "logo-design-guide-small-business"],
@@ -26,8 +26,8 @@ export default function ServiceDetail() {
     "ecommerce-fashion-retail": ["start-online-store-pakistan-guide", "ecommerce-fashion-store-pakistan-guide"],
     "logos-brand-identity": ["logo-design-guide-small-business", "graphic-design-services-pakistan-guide"],
     "seo-services": ["local-seo-lahore-small-business-guide", "google-business-profile-pakistan-guide"],
-    "ai-video-generation": ["video-editing-for-brands-reels-guide", "social-media-marketing-small-business-pakistan"],
-    "ai-chatbot-whatsapp-automation": ["whatsapp-business-website-pakistan-guide", "why-your-business-needs-a-website"],
+    "ai-video-generation": ["ai-video-generation-business-marketing-guide", "video-editing-for-brands-reels-guide", "social-media-marketing-small-business-pakistan"],
+    "ai-chatbot-whatsapp-automation": ["ai-chatbot-whatsapp-automation-business-guide", "whatsapp-business-website-pakistan-guide", "why-your-business-needs-a-website"],
   };
   const curated = (RELATED_GUIDES[slug] || [])
     .map((postSlug) => posts.find((p) => p.slug === postSlug))

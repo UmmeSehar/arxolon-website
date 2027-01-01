@@ -122,7 +122,7 @@ export default function ServiceDetail() {
           <span>{service.name}</span>
         </nav>
         <div className="rounded-3xl overflow-hidden border border-blue-100 shadow-lg mb-10">
-          <img src={service.img} alt={service.imgAlt} width="1280" height="720" decoding="async" className="w-full h-72 sm:h-96 object-cover" loading="lazy" />
+          <img src={service.img} alt={service.imgAlt} width="1280" height="853" decoding="async" className="w-full aspect-[3/2] object-cover" loading="lazy" />
         </div>
 
         {service.body.map((para, i) => (

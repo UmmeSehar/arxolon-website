@@ -338,7 +338,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* 2. CLICKABLE 9-SERVICE ICON TAB STRIP */}
+      {/* 2. CLICKABLE 12-SERVICE ICON TAB STRIP */}
       <div className="bg-white border-b border-slate-200 shadow-sm sticky top-[68px] sm:top-[76px] z-30 no-reveal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-start lg:justify-between gap-2 overflow-x-auto py-3 no-scrollbar">
@@ -371,7 +371,7 @@ export default function Services() {
         </div>
       </div>
 
-      {/* 3. ALL 9 SERVICES VERTICAL DETAILED SHOWCASE SECTIONS (Centered Headings) */}
+      {/* 3. ALL 12 SERVICES VERTICAL DETAILED SHOWCASE SECTIONS (Centered Headings) */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
         {serviceList.map((item, idx) => (
           <section
@@ -381,7 +381,7 @@ export default function Services() {
           >
             <div className="max-w-3xl mx-auto">
               <span className="inline-block px-3.5 py-1 rounded-full bg-[#EBF4FF] text-[#0B5ED7] text-xs font-extrabold uppercase tracking-wider mb-3">
-                Service 0{idx + 1}
+                Service {String(idx + 1).padStart(3, "0")}
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[#051836] mb-4">
                 {item.name}

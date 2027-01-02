@@ -82,7 +82,7 @@ export const services = [
     slug: "social-media-marketing",
     name: "Social Media Marketing",
     keyword: "social media marketing agency in Lahore",
-    img: "/social-marketing.jpg",
+    img: "/social-marketing.svg",
     imgAlt: "Social media marketing campaigns by Arxolon Technologies, Lahore",
     metaTitle: "Social Media Marketing Agency in Lahore, Pakistan | Arxolon Technologies",
     metaDescription:
@@ -159,7 +159,7 @@ export const services = [
     slug: "mobile-app-development",
     name: "Mobile App Development",
     keyword: "mobile app development company in Lahore",
-    img: "/mobile-app.jpg",
+    img: "/mobile-app.svg",
     imgAlt: "Mobile app development for Android and iOS by Arxolon Technologies",
     metaTitle: "Mobile App Development Company in Lahore, Pakistan | Arxolon Technologies",
     metaDescription:
@@ -390,7 +390,7 @@ export const services = [
     slug: "social-media-management",
     name: "Social Media Account Management",
     keyword: "social media management services in Pakistan",
-    img: "/social-management.jpg",
+    img: "/social-management.svg",
     imgAlt: "Social media account management services in Pakistan by Arxolon Technologies",
     metaTitle: "Social Media Management Services in Pakistan | Arxolon Technologies",
     metaDescription:
@@ -544,7 +544,7 @@ export const services = [
     slug: "ecommerce-fashion-retail",
     name: "E-Commerce Fashion & Retail Store",
     keyword: "ecommerce website development in Pakistan",
-    img: "/ecommerce-store.jpg",
+    img: "/ecommerce-store.svg",
     imgAlt: "E-commerce fashion and retail store development in Pakistan by Arxolon Technologies",
     metaTitle: "E-Commerce Website Development in Pakistan | Arxolon Technologies",
     metaDescription:
@@ -621,7 +621,7 @@ export const services = [
     slug: "logos-brand-identity",
     name: "Logos & Brand Identity",
     keyword: "logo design services in Lahore",
-    img: "/brand-logo.jpg",
+    img: "/brand-logo.svg",
     imgAlt: "Logo design and brand identity services in Lahore by Arxolon Technologies",
     metaTitle: "Logo Design & Brand Identity in Lahore, Pakistan | Arxolon Technologies",
     metaDescription:

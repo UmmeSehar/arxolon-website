@@ -16,7 +16,7 @@ export default function ServiceDetail() {
   // Curated related guides per service so every page shows articles that
   // actually match the service (never a generic fallback like the newest posts).
   const RELATED_GUIDES = {
-    "website-development": ["website-cost-in-pakistan", "website-for-jewellery-shop-guide", "website-for-laptop-computer-shop-guide", "google-business-profile-pakistan-guide"],
+    "website-development": ["website-cost-in-pakistan", "website-for-furniture-shop-guide", "website-for-car-showroom-guide", "website-for-electronics-mobile-shop-guide"],
     "social-media-marketing": ["social-media-marketing-small-business-pakistan", "social-media-marketing-agency-pakistan", "digital-marketing-agency-lahore-how-to-choose"],
     "mobile-app-development": ["mobile-app-development-pakistan-guide", "why-your-business-needs-a-website"],
     "graphic-design": ["graphic-design-services-pakistan-guide", "logo-design-guide-small-business"],

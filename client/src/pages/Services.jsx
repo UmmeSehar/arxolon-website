@@ -62,7 +62,7 @@ export default function Services() {
       name: "Social Media Marketing",
       shortName: "Social Marketing",
       icon: Megaphone,
-      img: "/social-marketing.jpg",
+      img: "/social-marketing.svg",
       description:
         "Reach your ideal customers where they spend the most time and turn social engagement into real business inquiries. Our social media marketing team designs data-driven paid ad campaigns, audience retargeting funnels, and conversion-focused creatives across Facebook, Instagram, and TikTok.",
       subDescription:
@@ -83,7 +83,7 @@ export default function Services() {
       name: "Mobile App Development",
       shortName: "Mobile Apps",
       icon: Smartphone,
-      img: "/mobile-app.jpg",
+      img: "/mobile-app.svg",
       description:
         "Mobile applications put your business directly into your customers' hands with instant convenience. We design and develop intuitive, high-performance Android and iOS mobile apps built around smooth navigation, clean screens, and reliable backend connectivity.",
       subDescription:
@@ -146,7 +146,7 @@ export default function Services() {
       name: "Social Media Account Management",
       shortName: "Social Management",
       icon: Share2,
-      img: "/social-management.jpg",
+      img: "/social-management.svg",
       description:
         "Keep your brand active, consistent, and professional across social platforms without the daily hassle of managing everything yourself. Our team handles content calendars, regular post publishing, profile optimization, and coordinated multi-account care.",
       subDescription:
@@ -188,7 +188,7 @@ export default function Services() {
       name: "E-Commerce Fashion & Retail Store",
       shortName: "E-Commerce Store",
       icon: ShoppingBag,
-      img: "/ecommerce-store.jpg",
+      img: "/ecommerce-store.svg",
       description:
         "Turn your fashion, apparel, or retail brand into a 24/7 online storefront designed for effortless shopping. We build clean, product-focused e-commerce stores where customers can browse collections, select sizes or colors, and place orders smoothly.",
       subDescription:
@@ -209,7 +209,7 @@ export default function Services() {
       name: "Logos & Brand Identity",
       shortName: "Logos & Branding",
       icon: Award,
-      img: "/brand-logo.jpg",
+      img: "/brand-logo.svg",
       description:
         "Your logo and visual identity are the face of your company across every website, social page, invoice, and storefront. We design distinctive, timeless logos alongside cohesive color palettes, typography pairings, and brand stationery.",
       subDescription:

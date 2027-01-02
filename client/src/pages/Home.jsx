@@ -62,15 +62,15 @@ export default function Home() {
   }, []);
 
   const featuredWorks = [
-    { title: "Website Development", slug: "website-development", img: "/separate_image_1.png" },
-    { title: "Social Media Marketing", slug: "social-media-marketing", img: "/separate_image_2.png" },
-    { title: "Mobile App Development", slug: "mobile-app-development", img: "/separate_image_3.png" },
-    { title: "Graphic Design", slug: "graphic-design", img: "/separate_image_4.png" },
-    { title: "Web Design", slug: "web-design", img: "/separate_image_5.png" },
-    { title: "Social Media Management", slug: "social-media-management", img: "/separate_image_6.png" },
-    { title: "Video Editing", slug: "video-editing", img: "/separate_image_7.png" },
-    { title: "E-Commerce Fashion & Retail Store", slug: "ecommerce-fashion-retail", img: "/separate_image_8.png" },
-    { title: "Logos & Brand Identity", slug: "logos-brand-identity", img: "/separate_image_9.png" },
+    { title: "Website Development", slug: "website-development", img: "/separate_image_1.svg" },
+    { title: "Social Media Marketing", slug: "social-media-marketing", img: "/separate_image_2.svg" },
+    { title: "Mobile App Development", slug: "mobile-app-development", img: "/separate_image_3.svg" },
+    { title: "Graphic Design", slug: "graphic-design", img: "/separate_image_4.svg" },
+    { title: "Web Design", slug: "web-design", img: "/separate_image_5.svg" },
+    { title: "Social Media Management", slug: "social-media-management", img: "/separate_image_6.svg" },
+    { title: "Video Editing", slug: "video-editing", img: "/separate_image_7.svg" },
+    { title: "E-Commerce Fashion & Retail Store", slug: "ecommerce-fashion-retail", img: "/separate_image_8.svg" },
+    { title: "Logos & Brand Identity", slug: "logos-brand-identity", img: "/separate_image_9.svg" },
     { title: "SEO Services", slug: "seo-services", img: "/seo-services.svg" },
     { title: "AI Video Generation", slug: "ai-video-generation", img: "/ai-video-generation.svg" },
     { title: "AI Chatbot & WhatsApp Automation", slug: "ai-chatbot-whatsapp-automation", img: "/ai-chatbot-whatsapp-automation.svg" },
@@ -100,13 +100,13 @@ export default function Home() {
       title: "Social Media Marketing",
       slug: "social-media-marketing",
       desc: "Targeted campaigns on social platforms to reach real audiences, inquiries, and brand growth.",
-      img: "/social-marketing.jpg",
+      img: "/social-marketing.svg",
     },
     {
       title: "Mobile App Development",
       slug: "mobile-app-development",
       desc: "Clean, user-friendly mobile applications crafted for everyday customer convenience.",
-      img: "/mobile-app.jpg",
+      img: "/mobile-app.svg",
     },
     {
       title: "Graphic Design",
@@ -124,7 +124,7 @@ export default function Home() {
       title: "Social Media Account Management",
       slug: "social-media-management",
       desc: "Consistent posting, profile care, and multi-account handling across Instagram, Facebook, and TikTok.",
-      img: "/social-management.jpg",
+      img: "/social-management.svg",
     },
     {
       title: "Video Editing",
@@ -136,13 +136,13 @@ export default function Home() {
       title: "E-Commerce Fashion & Retail Store",
       slug: "ecommerce-fashion-retail",
       desc: "Online storefronts for fashion and retail brands with clean product displays and easy shopping flow.",
-      img: "/ecommerce-store.jpg",
+      img: "/ecommerce-store.svg",
     },
     {
       title: "Logos & Brand Identity",
       slug: "logos-brand-identity",
       desc: "Distinctive logos, color palettes, and cohesive visual identity elements for lasting recognition.",
-      img: "/brand-logo.jpg",
+      img: "/brand-logo.svg",
     },
     {
       title: "SEO Services",
@@ -740,10 +740,10 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-6 sm:px-8 lg:px-10">
           <RevealBox direction="up" className="w-full mb-8 flex justify-center">
             <img
-              src="/cta-visual.jpg"
+              src="/cta-visual.svg"
               alt="Arxolon Technologies digital agency team partnering with businesses in Lahore, Pakistan"
-              width="1280"
-              height="696"
+              width="1024"
+              height="557"
               loading="lazy"
               decoding="async"
               onError={handleImgError}

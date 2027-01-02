@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://www.arxolontechnologies.com/</loc><lastmod>2026-12-31</lastmod><priority>1.0</priority><image:image><image:loc>https://www.arxolontechnologies.com/hero-team.jpg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/</loc><lastmod>2027-01-02</lastmod><priority>1.0</priority><image:image><image:loc>https://www.arxolontechnologies.com/hero-team.jpg</image:loc></image:image></url>
   <url><loc>https://www.arxolontechnologies.com/services</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.arxolontechnologies.com/about</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.arxolontechnologies.com/contact</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
-  <url><loc>https://www.arxolontechnologies.com/blog</loc><lastmod>2027-01-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.arxolontechnologies.com/blog</loc><lastmod>2027-01-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.arxolontechnologies.com/services/website-development</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/web-dev.jpg</image:loc></image:image></url>
-  <url><loc>https://www.arxolontechnologies.com/services/social-media-marketing</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/social-marketing.jpg</image:loc></image:image></url>
-  <url><loc>https://www.arxolontechnologies.com/services/mobile-app-development</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/mobile-app.jpg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/services/social-media-marketing</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/social-marketing.svg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/services/mobile-app-development</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/mobile-app.svg</image:loc></image:image></url>
   <url><loc>https://www.arxolontechnologies.com/services/graphic-design</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/graphic-design.jpg</image:loc></image:image></url>
   <url><loc>https://www.arxolontechnologies.com/services/web-design</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/web-design.jpg</image:loc></image:image></url>
-  <url><loc>https://www.arxolontechnologies.com/services/social-media-management</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/social-management.jpg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/services/social-media-management</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/social-management.svg</image:loc></image:image></url>
   <url><loc>https://www.arxolontechnologies.com/services/video-editing</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/video-editing.jpg</image:loc></image:image></url>
-  <url><loc>https://www.arxolontechnologies.com/services/ecommerce-fashion-retail</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/ecommerce-store.jpg</image:loc></image:image></url>
-  <url><loc>https://www.arxolontechnologies.com/services/logos-brand-identity</loc><lastmod>2026-12-30</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/brand-logo.jpg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/services/ecommerce-fashion-retail</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/ecommerce-store.svg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/services/logos-brand-identity</loc><lastmod>2027-01-02</lastmod><priority>0.9</priority><image:image><image:loc>https://www.arxolontechnologies.com/brand-logo.svg</image:loc></image:image></url>
   <url><loc>https://www.arxolontechnologies.com/blog/website-cost-in-pakistan</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.arxolontechnologies.com/blog/social-media-marketing-small-business-pakistan</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.arxolontechnologies.com/blog/why-your-business-needs-a-website</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
@@ -38,4 +38,7 @@
   <url><loc>https://www.arxolontechnologies.com/blog/ai-chatbot-whatsapp-automation-business-guide</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority><image:image><image:loc>https://www.arxolontechnologies.com/blog/ai-chatbot-whatsapp-automation-business-guide.svg</image:loc></image:image></url>
   <url><loc>https://www.arxolontechnologies.com/blog/ai-video-generation-business-marketing-guide</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority><image:image><image:loc>https://www.arxolontechnologies.com/blog/ai-video-generation-business-marketing-guide.svg</image:loc></image:image></url>
   <url><loc>https://www.arxolontechnologies.com/blog/website-for-jewellery-shop-guide</loc><lastmod>2027-01-01</lastmod><priority>0.7</priority><image:image><image:loc>https://www.arxolontechnologies.com/blog/website-for-jewellery-shop-guide.svg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/blog/website-for-furniture-shop-guide</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority><image:image><image:loc>https://www.arxolontechnologies.com/blog/website-for-furniture-shop-guide.svg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/blog/website-for-car-showroom-guide</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority><image:image><image:loc>https://www.arxolontechnologies.com/blog/website-for-car-showroom-guide.svg</image:loc></image:image></url>
+  <url><loc>https://www.arxolontechnologies.com/blog/website-for-electronics-mobile-shop-guide</loc><lastmod>2027-01-02</lastmod><priority>0.7</priority><image:image><image:loc>https://www.arxolontechnologies.com/blog/website-for-electronics-mobile-shop-guide.svg</image:loc></image:image></url>
 </urlset>

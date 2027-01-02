@@ -906,6 +906,139 @@ export const posts = [
     ],
   },
 
+  {
+    slug: "website-for-furniture-shop-guide",
+    title: "Website for a Furniture Shop: How Furniture Stores in Pakistan Sell More Online",
+    metaTitle: "Website for Furniture Shops in Pakistan — Guide | Arxolon Technologies",
+    metaDescription:
+      "Why furniture shops in Pakistan need a website: online catalogues for sofa sets, beds and dining sets, custom order enquiries, Google visibility in Lahore and Karachi, and WhatsApp leads.",
+    date: "2027-01-02",
+    readTime: "6 min read",
+    img: "/blog/website-for-furniture-shop-guide.svg",
+    imgAlt: "Customer browsing a furniture shop website catalogue inside a wooden furniture showroom in Pakistan",
+    excerpt:
+      "Furniture is bought slowly and compared carefully. A proper catalogue website lets families shortlist sofa sets, beds and dining sets at home and visit your showroom ready to decide.",
+    relatedService: "website-development",
+    sections: [
+      {
+        h: "Furniture decisions start on the phone, not in the showroom",
+        p: [
+          "Nobody buys a sofa set or a bedroom set on impulse. Families measure rooms, compare designs, share screenshots in family groups and discuss budgets for days before visiting a showroom. That research now happens on phones: Instagram pages, Google searches for furniture shops in Lahore, Karachi or Islamabad, and links shared by relatives. A furniture shop with no website is missing from the Google part of that research completely, even if its showroom is full of beautiful work.",
+          "A website turns your showroom into a permanent catalogue that never closes. Sofa sets, beds, dining sets, wardrobes and office furniture each get their own pages, so a customer searching for a specific item lands on relevant designs instead of scrolling months of social media posts. Families can shortlist at midnight and walk in the next day already knowing which three sets they want to sit on.",
+        ],
+      },
+      {
+        h: "A catalogue that answers real furniture questions",
+        p: [
+          "Furniture buyers ask practical questions before they visit: what wood is it, what are the dimensions, is the fabric washable, can the colour or size be changed, how long does a custom order take, and do you deliver to my area? Listing dimensions, materials and customisation options honestly beside clear photographs answers those questions early and filters in serious buyers. Customers who arrive informed decide faster and negotiate with more confidence.",
+          "Photography decides whether the catalogue works. Each set deserves several clear angles in good light, ideally shown in a room setting so buyers can judge scale. A website also gives you space for the trust details a high-value purchase needs: your workshop or showroom history, warranty and after-sales support, delivery areas and genuine customer reviews from completed homes.",
+        ],
+      },
+      {
+        h: "Custom orders and WhatsApp enquiries",
+        p: [
+          "Much of Pakistan's furniture trade is made to order, and a website supports that beautifully. A customer finds a design they like, taps the WhatsApp button on that product page, and the chat opens mentioning the exact set. From there you discuss size, polish, fabric and timeline with a shared reference instead of vague descriptions. This one feature alone saves hours of back-and-forth and prevents the classic problem of a customer describing a set you cannot identify.",
+          "Seasonal demand deserves its own pages too. Wedding season bedroom sets, new arrivals and clearance pieces can be announced on the website, your Google Business Profile and social media together, all pointing to the same catalogue. A saved product link keeps working for weeks, long after a social post has disappeared down the feed, which matters for purchases families plan over a month or more.",
+        ],
+      },
+      {
+        h: "Getting found by nearby and overseas buyers",
+        p: [
+          "Local search brings customers ready to visit, so your Google Business Profile, map listing and website must agree on your name, address, phone number and hours, with the website linked from the profile. Overseas Pakistanis furnishing homes back home are another valuable audience: they research shops online long before they travel, and a fast mobile-friendly catalogue puts your showroom on their list before they land.",
+          "Arxolon Technologies builds elegant, fast catalogue websites for furniture and other high-value retail businesses in Pakistan, with WhatsApp enquiries built into every product page. If families in your city are shortlisting furniture online and your showroom is not in that conversation, message us on WhatsApp and we will plan your online catalogue.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "website-for-car-showroom-guide",
+    title: "Website for a Car Showroom: How Car Dealers in Pakistan Get More Buyers",
+    metaTitle: "Website for Car Showrooms in Pakistan — Guide | Arxolon Technologies",
+    metaDescription:
+      "Why car showrooms in Pakistan need their own website: searchable car listings with photos and specs, trust for high-value purchases, Google visibility and WhatsApp enquiries from serious buyers.",
+    date: "2027-01-02",
+    readTime: "6 min read",
+    img: "/blog/website-for-car-showroom-guide.svg",
+    imgAlt: "Buyer checking car showroom listings on a smartphone beside cars in a showroom in Pakistan",
+    excerpt:
+      "Car buyers compare listings for weeks before visiting. Your own website keeps your stock searchable, builds trust and brings serious buyers straight to your WhatsApp.",
+    relatedService: "website-development",
+    sections: [
+      {
+        h: "Buyers shortlist cars online long before they visit",
+        p: [
+          "Buying a car is one of the biggest purchases a family makes, and the research is thorough: model comparisons, fuel average discussions, resale value, and dozens of listings compared side by side. Marketplaces capture much of that attention, but they also place your cars directly beside every competitor's, charge for visibility, and keep the customer relationship on their platform. A showroom with its own website owns its listings, its brand and its enquiries.",
+          "Your website is also where Google sends buyers who search for a car showroom in Lahore, Karachi or Islamabad, or for a specific model near them. Without a website, those searches land on marketplaces and rival showrooms. With one, your available stock, location and reputation are presented exactly the way you want, twenty-four hours a day.",
+        ],
+      },
+      {
+        h: "Listings that answer a buyer's real questions",
+        p: [
+          "A good car listing is honest and complete: model year, variant, transmission, mileage, fuel type, registration city, condition notes and clear photographs from every angle, including the interior and engine bay. Buyers who find complete information trust the showroom more and waste less of your time on basic questions. Sold cars should be marked sold promptly; nothing damages trust faster than travelling across the city for a car that left last week.",
+          "Trust pages matter as much as listings. Your showroom's history, how you inspect cars before buying them, whether you help with transfer paperwork, and genuine buyer reviews all reassure someone about to hand over serious money. A professional website signals an established business, which is exactly what a cautious buyer is looking for before a test drive.",
+        ],
+      },
+      {
+        h: "From listing page to WhatsApp and test drive",
+        p: [
+          "Most car enquiries in Pakistan will still close in person, and that is fine. The website's job is to deliver a serious buyer to that conversation. A WhatsApp button on every listing, opening a chat that names the exact car, lets the buyer ask about availability, exchange options or a test drive time without describing which listing they saw. Your team replies with context already in hand.",
+          "New arrivals deserve quick promotion. When fresh stock lands, it can go on the website first, then be shared to your Google Business Profile and social media with links back to the full listing. Buyers who save a listing link can return to it days later and share it with family, which is how most car decisions actually get made.",
+        ],
+      },
+      {
+        h: "Standing out in a crowded market",
+        p: [
+          "Local search decides who gets visited, so your Google Business Profile, map listing and website must agree on name, address, phone and hours, with the website linked from the profile and updated stock keeping both fresh. Helpful content, such as a simple guide to buying a used car or explaining transfer steps, also brings in buyers early in their research and positions your showroom as the honest expert.",
+          "Arxolon Technologies builds fast, mobile-friendly websites for car showrooms and other high-value businesses in Pakistan, with searchable listings and WhatsApp enquiries built in. If buyers in your city are comparing cars online and your stock is not in that comparison, message us on WhatsApp and we will plan your showroom website.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "website-for-electronics-mobile-shop-guide",
+    title: "Website for an Electronics & Mobile Shop: Sell TVs, Appliances and Phones Online",
+    metaTitle: "Website for Electronics & Mobile Shops in Pakistan | Arxolon Technologies",
+    metaDescription:
+      "Why electronics and mobile shops in Pakistan need a website: online catalogues for TVs, refrigerators, ACs and smartphones, instalment enquiries, Google visibility and WhatsApp orders.",
+    date: "2027-01-02",
+    readTime: "6 min read",
+    img: "/blog/website-for-electronics-mobile-shop-guide.svg",
+    imgAlt: "Customer comparing electronics and mobile phones on a smartphone inside an electronics shop in Pakistan",
+    excerpt:
+      "Customers compare models, specs and instalment options online before buying electronics. A catalogue website puts your shop in that comparison and turns searches into WhatsApp enquiries.",
+    relatedService: "website-development",
+    sections: [
+      {
+        h: "Electronics buyers compare before they visit",
+        p: [
+          "Whether it is a smart TV, a refrigerator, an air conditioner or a new smartphone, customers research models online first: screen sizes, inverter technology, storage, camera quality and warranty terms. They compare your shop against large chains and online stores without leaving home. An electronics shop with no website simply does not appear in that comparison, no matter how competitive its prices or how good its service.",
+          "A website gives your shop an organised catalogue that works after closing hours. TVs, refrigerators, washing machines, ACs, kitchen appliances and mobiles each get their own sections, so a customer searching for a specific product in Lahore, Karachi or Islamabad lands on your relevant models instead of a competitor's page.",
+        ],
+      },
+      {
+        h: "Specs, warranty and instalments, explained clearly",
+        p: [
+          "Electronics purchases turn on details: capacity in litres or tons, energy ratings, official warranty or shop warranty, and whether instalment plans are available and on what terms. Listing these clearly beside each product answers the questions that decide where a family buys. Where prices change often, many shops show the model and invite customers to confirm the latest price and instalment plan on WhatsApp, keeping information accurate and starting a conversation at the same time.",
+          "Trust is the other half of the sale. Your shop's history, authorised dealer status where applicable, after-sales support, delivery and installation services, and genuine customer reviews reassure buyers spending serious money on appliances they will use for years. A professional website presents all of that in one place, unlike scattered social media posts.",
+        ],
+      },
+      {
+        h: "WhatsApp ordering and seasonal campaigns",
+        p: [
+          "Most electronics enquiries in Pakistan close on WhatsApp or in store, and a website feeds both. A WhatsApp button on every product page opens a chat naming the exact model, so your team can confirm stock, price and delivery without guessing which screenshot the customer means. For mobiles, the same flow handles variant, colour and PTA-related questions quickly.",
+          "Seasonal campaigns deserve their own promotion: summer AC offers, wedding-season appliance packages, Eid sales and new phone launches. Announced on the website, your Google Business Profile and social media together, they all point to the same catalogue pages. Customers who save a product link can return weeks later, long after a social post has vanished down the feed.",
+        ],
+      },
+      {
+        h: "Getting found by nearby buyers",
+        p: [
+          "Local search brings customers ready to buy today, so your Google Business Profile, map listing and website must agree on name, address, phone number and hours, with the website linked from the profile. Helpful buying guides, such as choosing the right AC tonnage or refrigerator size for a family, also attract early-stage researchers and position your shop as the knowledgeable local option.",
+          "Arxolon Technologies builds fast, mobile-friendly catalogue websites for electronics, mobile and other high-value retail businesses in Pakistan, with WhatsApp enquiries built into every product page. If customers in your city are comparing appliances online and your shop is not in that comparison, message us on WhatsApp and we will plan your online catalogue.",
+        ],
+      },
+    ],
+  },
+
 ];
 
 export const postBySlug = (slug) => posts.find((p) => p.slug === slug);
